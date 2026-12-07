@@ -67,7 +67,7 @@ export const GITHUB = MANIFEST.repository;
 export const SOURCE_BRANCH = 'master';
 /** Where this site's MDX lives, for "Edit on GitHub" links. */
 export const SITE_SOURCE =
-  'https://github.com/pstefanou12/pstefanou12.github.io/edit/main/apps/delphi-docs/src/content';
+  'https://github.com/ocular-ai/pstefanou12.github.io/edit/main/apps/delphi-docs/src/content';
 
 /**
  * Package names whose sections come first in a part, in this order; the
