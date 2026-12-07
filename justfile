@@ -2,7 +2,7 @@
 # Author: pstefanou12@
 #
 # Task runner for pstefanou12.github.io. Every recipe wraps npm, tsc or
-# python, so local runs and CI (.github/workflows/pages.yml) do the same thing.
+# python, so local runs and CI (.github/workflows/release.yml) do the same thing.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 set positional-arguments
@@ -54,7 +54,7 @@ test *ARGS:
     npm run test --workspaces --if-present -- "$@"
 
 # Browser smoke test of the assembled site.
-e2e: site
+smoke: site
     npx playwright test -c apps/delphi-docs/playwright.config.ts
 
 # Everything CI checks before building.

@@ -55,4 +55,4 @@ What is written by hand here:
 | `src/content/packages/<package>.mdx` | Optional prose for a section's overview. |
 | `src/content/papers.ts` | Papers per class, until delphi.ai declares `references`. |
 | `src/components/` | Class, package and guide page templates, API tables. |
-| `e2e/` | The Playwright smoke test of the assembled site (`just e2e`). |
+| `smoke_tests/` | The Playwright smoke test of the assembled site (`just smoke`). |

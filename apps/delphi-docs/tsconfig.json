@@ -10,7 +10,7 @@
   },
   "include": [
     "src",
-    "e2e",
+    "smoke_tests",
     "vite.config.ts",
     "vitest.config.ts",
     "playwright.config.ts"

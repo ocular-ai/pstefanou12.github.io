@@ -8,20 +8,6 @@
 import {Table} from 'pat-components';
 
 import {MANIFEST} from '../../api';
-import type {Estimator} from '../../api';
-
-// TODO(pstefanou12): Delete once constants.Estimator documents its members
-// (delphi.ai#76); the manifest's descriptions are then never empty.
-const INTERIM_DESCRIPTIONS: Readonly<Record<string, string>> = {
-  avg: 'Mean of the iterates after the burn-in. The one the guarantees are about; use this.',
-  ema: 'Bias-corrected exponential moving average of the iterates.',
-  final: 'The last iterate.',
-  best: 'The iterate with the lowest validation loss.',
-};
-
-function describe(estimator: Estimator): string {
-  return estimator.description || (INTERIM_DESCRIPTIONS[estimator.name] ?? '');
-}
 
 /** Props of EstimateList. */
 export interface EstimateListProps {
@@ -57,7 +43,7 @@ export function EstimateList({estimates}: EstimateListProps) {
                 </code>
               </td>
             ))}
-            <td>{describe(estimator)}</td>
+            <td>{estimator.description}</td>
           </tr>
         ))}
       </tbody>

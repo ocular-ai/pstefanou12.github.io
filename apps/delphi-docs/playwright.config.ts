@@ -15,7 +15,7 @@ const executablePath = process.env.CHROMIUM_PATH || undefined;
 
 // Playwright reads its config from the default export.
 export default defineConfig({
-  testDir: './e2e',
+  testDir: './smoke_tests',
   testMatch: '*_test.ts',
   reporter: 'list',
   use: {

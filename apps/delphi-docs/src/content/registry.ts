@@ -113,19 +113,7 @@ const PART_SPECS: readonly PartSpec[] = [
   {package: 'delphi.transformations'},
   {package: 'delphi.learning'},
   {package: 'delphi.pu_learning'},
-  {
-    id: 'torchnomials',
-    title: 'torchnomials',
-    summary:
-      'Orthogonal polynomial families in torch: Hermite, Laguerre and empirical.',
-    guides: [
-      guide(
-        'torchnomials',
-        'torchnomials',
-        'Hermite, Laguerre and empirical orthonormal families in torch.',
-      ),
-    ],
-  },
+  {package: 'delphi.torchnomials'},
   {
     id: 'notes',
     title: 'Developer notes',

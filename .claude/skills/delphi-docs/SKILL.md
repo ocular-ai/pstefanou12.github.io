@@ -27,7 +27,7 @@ description: Update the delphi.ai documentation in apps/delphi-docs: refresh the
 
 ## Check and preview
 
-- `just check`, then `just e2e`, then `just preview` and read the page at
+- `just check`, then `just smoke`, then `just preview` and read the page at
   `http://localhost:8000/delphi/#/<slug>` in both themes and at phone width.
 - Follow `CLAUDE.md`: file headers, named exports, no hard-coded facts that
   delphi.ai owns.

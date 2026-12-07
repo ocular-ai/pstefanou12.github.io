@@ -13,19 +13,19 @@
  "estimators": [
   {
    "name": "avg",
-   "description": ""
+   "description": "Mean of the iterates after the burn-in. The one the guarantees are about; use this."
   },
   {
    "name": "ema",
-   "description": ""
+   "description": "Bias-corrected exponential moving average of the iterates."
   },
   {
    "name": "final",
-   "description": ""
+   "description": "The last iterate."
   },
   {
    "name": "best",
-   "description": ""
+   "description": "The iterate with the lowest validation loss."
   }
  ],
  "packages": {
@@ -409,7 +409,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_beta.py",
     "line": 17
@@ -579,7 +582,10 @@
     }
    ],
    "config": "TruncatedGammaUnknownConcentrationConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_beta_prime.py",
     "line": 16
@@ -757,7 +763,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_binomial.py",
     "line": 18
@@ -926,7 +935,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_boolean_product.py",
     "line": 16
@@ -1095,7 +1107,10 @@
     }
    ],
    "config": "WarmStartedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_chi2.py",
     "line": 17
@@ -1264,7 +1279,10 @@
     }
    ],
    "config": "WarmStartedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_continuous_bernoulli.py",
     "line": 16
@@ -1433,7 +1451,10 @@
     }
    ],
    "config": "WarmStartedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_dirichlet.py",
     "line": 17
@@ -1602,7 +1623,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_exponential.py",
     "line": 17
@@ -1780,7 +1804,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_gamma.py",
     "line": 18
@@ -1950,7 +1977,10 @@
     }
    ],
    "config": "TruncatedGammaUnknownConcentrationConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_gamma_unknown_concentration.py",
     "line": 17
@@ -2119,7 +2149,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_geometric.py",
     "line": 17
@@ -2297,7 +2330,10 @@
     }
    ],
    "config": "TruncatedGumbelConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_gumbel.py",
     "line": 16
@@ -2466,7 +2502,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_half_normal.py",
     "line": 17
@@ -2644,7 +2683,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_inverse_gamma.py",
     "line": 19
@@ -2814,7 +2856,10 @@
     }
    ],
    "config": "TruncatedGammaUnknownConcentrationConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_inverse_gamma_unknown_concentration.py",
     "line": 18
@@ -2984,7 +3029,10 @@
     }
    ],
    "config": "TruncatedInverseGaussianConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_inverse_gaussian.py",
     "line": 18
@@ -3160,7 +3208,10 @@
     }
    ],
    "config": "TruncatedGammaUnknownConcentrationConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_inverse_wishart.py",
     "line": 19
@@ -3338,7 +3389,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_laplace.py",
     "line": 18
@@ -3516,7 +3570,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_levy.py",
     "line": 19
@@ -3686,7 +3743,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_log_normal.py",
     "line": 18
@@ -3855,7 +3915,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_logarithmic.py",
     "line": 20
@@ -4024,7 +4087,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_maxwell.py",
     "line": 17
@@ -4202,7 +4268,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_multinomial.py",
     "line": 18
@@ -4294,10 +4363,14 @@
    ],
    "properties": [],
    "config": null,
-   "references": [],
+   "references": [
+    "dgtz18",
+    "ktz19",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_multivariate_normal.py",
-    "line": 48
+    "line": 49
    }
   },
   "delphi.distributions.truncated.truncated_negative_binomial.TruncatedNegativeBinomial": {
@@ -4472,7 +4545,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_negative_binomial.py",
     "line": 18
@@ -4650,10 +4726,15 @@
     }
    ],
    "config": "TruncatedMultivariateNormalConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24",
+    "dgtz18",
+    "ktz19"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_normal.py",
-    "line": 10
+    "line": 11
    }
   },
   "delphi.distributions.truncated.truncated_normal_known_variance.TruncatedNormalKnownVariance": {
@@ -4827,7 +4908,10 @@
     }
    ],
    "config": "TruncatedMultivariateNormalConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_normal_known_variance.py",
     "line": 14
@@ -5005,7 +5089,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_pareto.py",
     "line": 19
@@ -5174,7 +5261,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_poisson.py",
     "line": 16
@@ -5343,7 +5433,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_rayleigh.py",
     "line": 17
@@ -5513,7 +5606,10 @@
     }
    ],
    "config": "WarmStartedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_von_mises.py",
     "line": 17
@@ -5691,7 +5787,10 @@
     }
    ],
    "config": "TruncatedExponentialFamilyDistributionConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_weibull.py",
     "line": 18
@@ -5867,7 +5966,10 @@
     }
    ],
    "config": "TruncatedGammaUnknownConcentrationConfig",
-   "references": [],
+   "references": [
+    "lwz23",
+    "lmz24"
+   ],
    "source": {
     "path": "delphi/distributions/truncated/truncated_wishart.py",
     "line": 43
@@ -10747,7 +10849,9 @@
     }
    ],
    "config": "TruncatedBinaryRegressionConfig",
-   "references": [],
+   "references": [
+    "izd20"
+   ],
    "source": {
     "path": "delphi/stats/truncated/truncated_binary_regression.py",
     "line": 21
@@ -11047,10 +11151,12 @@
     }
    ],
    "config": null,
-   "references": [],
+   "references": [
+    "izd20"
+   ],
    "source": {
     "path": "delphi/stats/truncated/truncated_classification.py",
-    "line": 34
+    "line": 35
    }
   },
   "delphi.stats.truncated.truncated_lasso_regression.TruncatedLassoRegression": {
@@ -11378,10 +11484,12 @@
     }
    ],
    "config": "TruncatedLassoRegressionConfig",
-   "references": [],
+   "references": [
+    "drz20"
+   ],
    "source": {
     "path": "delphi/stats/truncated/truncated_lasso_regression.py",
-    "line": 33
+    "line": 34
    }
   },
   "delphi.stats.truncated.truncated_linear_model.TruncatedLinearModel": {
@@ -12071,10 +12179,13 @@
     }
    ],
    "config": "TruncatedRegressionConfig",
-   "references": [],
+   "references": [
+    "dgtz19",
+    "dsyz21"
+   ],
    "source": {
     "path": "delphi/stats/truncated/truncated_linear_regression.py",
-    "line": 87
+    "line": 88
    }
   },
   "delphi.stats.truncated.truncated_logistic_regression.TruncatedLogisticRegression": {
@@ -12401,7 +12512,9 @@
     }
    ],
    "config": "TruncatedBinaryRegressionConfig",
-   "references": [],
+   "references": [
+    "izd20"
+   ],
    "source": {
     "path": "delphi/stats/truncated/truncated_logistic_regression.py",
     "line": 10
@@ -12974,7 +13087,9 @@
     }
    ],
    "config": "TruncatedMultinomialLogisticRegressionConfig",
-   "references": [],
+   "references": [
+    "izd20"
+   ],
    "source": {
     "path": "delphi/stats/truncated/truncated_multinomial_logistic_regression.py",
     "line": 32
@@ -13304,7 +13419,9 @@
     }
    ],
    "config": "TruncatedBinaryRegressionConfig",
-   "references": [],
+   "references": [
+    "izd20"
+   ],
    "source": {
     "path": "delphi/stats/truncated/truncated_probit_regression.py",
     "line": 10
@@ -25016,7 +25133,72 @@
    ]
   }
  },
- "references": {},
+ "references": {
+  "dgtz18": {
+   "key": "dgtz18",
+   "authors": "Constantinos Daskalakis, Themis Gouleakis, Christos Tzamos, Manolis Zampetakis",
+   "title": "Efficient Statistics, in High Dimensions, from Truncated Samples",
+   "venue": "FOCS",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1809.03986"
+  },
+  "dgtz19": {
+   "key": "dgtz19",
+   "authors": "Constantinos Daskalakis, Themis Gouleakis, Christos Tzamos, Manolis Zampetakis",
+   "title": "Computationally and Statistically Efficient Truncated Regression",
+   "venue": "COLT",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/2010.12000"
+  },
+  "drz20": {
+   "key": "drz20",
+   "authors": "Constantinos Daskalakis, Dhruv Rohatgi, Manolis Zampetakis",
+   "title": "Truncated Linear Regression in High Dimensions",
+   "venue": "NeurIPS",
+   "year": 2020,
+   "url": "https://arxiv.org/abs/2007.14539"
+  },
+  "dsyz21": {
+   "key": "dsyz21",
+   "authors": "Constantinos Daskalakis, Patroklos Stefanou, Rui Yao, Manolis Zampetakis",
+   "title": "Efficient Truncated Linear Regression with Unknown Noise Variance",
+   "venue": "NeurIPS",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2208.12042"
+  },
+  "izd20": {
+   "key": "izd20",
+   "authors": "Andrew Ilyas, Emmanouil Zampetakis, Constantinos Daskalakis",
+   "title": "A Theoretical and Practical Framework for Regression and Classification from Truncated Samples",
+   "venue": "AISTATS",
+   "year": 2020,
+   "url": "https://proceedings.mlr.press/v108/ilyas20a.html"
+  },
+  "ktz19": {
+   "key": "ktz19",
+   "authors": "Vasilis Kontonis, Christos Tzamos, Manolis Zampetakis",
+   "title": "Efficient Truncated Statistics with Unknown Truncation",
+   "venue": "FOCS",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1908.01034"
+  },
+  "lmz24": {
+   "key": "lmz24",
+   "authors": "Jane H. Lee, Anay Mehrotra, Manolis Zampetakis",
+   "title": "Efficient Statistics With Unknown Truncation, Polynomial Time Algorithms, Beyond Gaussians",
+   "venue": "arXiv",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2410.01656"
+  },
+  "lwz23": {
+   "key": "lwz23",
+   "authors": "Jane H. Lee, Andre Wibisono, Manolis Zampetakis",
+   "title": "Learning Exponential Families from Truncated Samples",
+   "venue": "NeurIPS",
+   "year": 2023,
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/6d5f304fb4ed0243851e41699dca4287-Abstract-Conference.html"
+  }
+ },
  "modules": [
   "delphi.adversarial",
   "delphi.adversarial.attack_steps",
@@ -25033,6 +25215,7 @@
   "delphi.adversarial.model_utils",
   "delphi.base",
   "delphi.base.errors",
+  "delphi.base.papers",
   "delphi.configs",
   "delphi.configs.base",
   "delphi.configs.dataset",

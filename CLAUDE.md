@@ -27,12 +27,12 @@ Everything runs through `just` (see `just --list`):
 just install     # npm ci
 just dev         # the delphi.ai docs with hot reload
 just check       # lint (gts + file headers), typecheck, unit tests
-just e2e         # build _site/ and run the browser smoke test
+just smoke       # build _site/ and run the browser smoke test
 just preview     # serve _site/, exactly what Pages deploys
 ```
 
-Run `just check` before every commit. CI (`.github/workflows/pages.yml`)
-runs `just check` and `just e2e` on every PR, and deploys `_site/` from
+Run `just check` before every commit. CI (`.github/workflows/release.yml`)
+runs `just check` and `just smoke` on every PR, and deploys `_site/` from
 `main`. Build output is never committed.
 
 ## TypeScript

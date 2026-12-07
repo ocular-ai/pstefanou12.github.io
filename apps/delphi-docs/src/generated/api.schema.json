@@ -358,14 +358,7 @@
      "description": "Python source of the default, or null when required."
     },
     "kind": {
-     "enum": [
-      "positional_only",
-      "positional_or_keyword",
-      "var_positional",
-      "keyword_only",
-      "var_keyword"
-     ],
-     "type": "string"
+     "$ref": "#/$defs/ParamKind"
     },
     "description": {
      "type": "string"
@@ -380,6 +373,18 @@
    ],
    "title": "Param",
    "type": "object"
+  },
+  "ParamKind": {
+   "description": "How a parameter binds, as ``inspect.Parameter.kind`` names it.",
+   "enum": [
+    "positional_only",
+    "positional_or_keyword",
+    "var_positional",
+    "keyword_only",
+    "var_keyword"
+   ],
+   "title": "ParamKind",
+   "type": "string"
   },
   "Property": {
    "additionalProperties": false,
