@@ -86,7 +86,11 @@ const PART_SPECS: readonly PartSpec[] = [
     title: 'Get started',
     summary: 'Install delphi.ai, fit a first model, and learn how fits work.',
     guides: [
-      guide('installation', 'Installation', 'Install delphi.ai with Poetry.'),
+      guide(
+        'installation',
+        'Installation',
+        'Install delphi.ai from PyPI or source.',
+      ),
       guide(
         'quickstart',
         'Quickstart',
@@ -107,6 +111,8 @@ const PART_SPECS: readonly PartSpec[] = [
   {package: 'delphi.distributions'},
   {package: 'delphi.stats'},
   {package: 'delphi.transformations'},
+  {package: 'delphi.learning'},
+  {package: 'delphi.pu_learning'},
   {
     id: 'torchnomials',
     title: 'torchnomials',

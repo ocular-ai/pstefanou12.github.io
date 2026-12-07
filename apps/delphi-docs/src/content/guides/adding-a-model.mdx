@@ -1,12 +1,14 @@
 A new model joins delphi.ai as a module, a config, tests and a page on this site,
 reviewed through a pull request against `master`. This page covers what each
 needs. The full style rules are in delphi.ai's
-[CLAUDE.md](https://github.com/pstefanou12/delphi.ai/blob/master/CLAUDE.md).
+[AGENTS.md](https://github.com/ocular-ai/delphi.ai/blob/master/AGENTS.md), and
+the pull request flow in its
+[CONTRIBUTING.md](https://github.com/ocular-ai/delphi.ai/blob/master/CONTRIBUTING.md).
 
 ## What a model needs
 
 **A module.** Models live by area: truncated distributions in
-`delphi/truncated/distributions/`, truncated regression and classification in
+`delphi/distributions/truncated/`, truncated regression and classification in
 `delphi/stats/truncated/`. One model per module, named after it
 (`truncated_poisson.py` holds `TruncatedPoisson`).
 
@@ -33,11 +35,11 @@ which refines that start to the untruncated MLE.
 
 ### A new distribution
 
-1. **Write the family class** in `delphi/exponential_family/`: its sufficient
+1. **Write the family class** in `delphi/probability/exponential_family/`: its sufficient
    statistic, `to_natural`, `to_canonical` and `log_prob`. Check that
    $\langle T(x), \theta \rangle + \log h(x) - \log p_\theta(x)$ is constant
    across samples.
-2. **Write the truncated model** in `delphi/truncated/distributions/`,
+2. **Write the truncated model** in `delphi/distributions/truncated/`,
    subclassing `TruncatedExponentialFamilyDistribution`, which supplies the
    truncated NLL, its Hessian, the projection and the phases. The family adds
    `_calc_emp_model` (the start), `_constraints` (the parameter domain) and

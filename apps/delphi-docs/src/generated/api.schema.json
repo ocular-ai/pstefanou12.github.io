@@ -517,6 +517,13 @@
     "$ref": "#/$defs/Reference"
    },
    "type": "object"
+  },
+  "modules": {
+   "description": "Every module of the package, tests excepted, so prose can be checked for paths that no longer exist.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
   }
  },
  "required": [
@@ -527,7 +534,8 @@
   "packages",
   "classes",
   "configs",
-  "references"
+  "references",
+  "modules"
  ],
  "title": "ApiManifest",
  "type": "object"

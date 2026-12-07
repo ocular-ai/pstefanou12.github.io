@@ -23,6 +23,10 @@ export interface ApiManifest {
   references: {
     [k: string]: Reference;
   };
+  /**
+   * Every module of the package, tests excepted, so prose can be checked for paths that no longer exist.
+   */
+  modules: string[];
 }
 /**
  * How to cite delphi.ai, from its CITATION.cff.

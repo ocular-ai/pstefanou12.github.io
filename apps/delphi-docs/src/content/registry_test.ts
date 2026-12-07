@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 
 import {describe, expect, it} from 'vitest';
 
-import {classDoc, packageDoc} from '../api';
+import {MANIFEST, classDoc, packageDoc} from '../api';
 import {PAPERS, pagesCiting} from './papers';
 import {CLASS_PAGES, PAGES, PARTS, classPage} from './registry';
 import type {MdxFolder} from './mdx';
@@ -79,6 +79,29 @@ describe('registry', () => {
         .map(slug => `${path} → /${slug}`),
     );
     expect(broken).toEqual([]);
+  });
+
+  it('only names delphi modules and packages that exist', () => {
+    // A dotted path is real if it is a module or a package above one. A
+    // path ending in "_", from a pattern such as truncated_<family>.py,
+    // only needs some module to start with it. delphi.ai is the repository.
+    const real = new Set<string>();
+    for (const module of MANIFEST.modules) {
+      const parts = module.split('.');
+      for (let depth = 1; depth <= parts.length; depth++) {
+        real.add(parts.slice(0, depth).join('.'));
+      }
+    }
+    const exists = (name: string) =>
+      real.has(name) ||
+      (name.endsWith('_') && MANIFEST.modules.some(m => m.startsWith(name)));
+    const missing = mdxTexts().flatMap(([path, text]) =>
+      [...text.matchAll(/\bdelphi(?:[./][a-z_][a-z0-9_]*)+/g)]
+        .map(match => match[0].replace(/\//g, '.').replace(/\.py$/, ''))
+        .filter(name => !name.startsWith('delphi.ai') && !exists(name))
+        .map(name => `${path} → ${name}`),
+    );
+    expect(missing).toEqual([]);
   });
 
   it('cites every paper from at least one page', () => {

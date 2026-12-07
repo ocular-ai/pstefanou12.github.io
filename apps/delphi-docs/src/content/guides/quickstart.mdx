@@ -82,7 +82,7 @@ Gaussian observed only where $x_0 + x_1 > 1$:
 ```python
 import torch.distributions
 
-from delphi.truncated.distributions import truncated_multivariate_normal
+from delphi.distributions.truncated import truncated_multivariate_normal
 
 ch.manual_seed(0)
 population = torch.distributions.MultivariateNormal(

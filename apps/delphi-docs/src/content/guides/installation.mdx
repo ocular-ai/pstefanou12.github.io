@@ -1,4 +1,13 @@
-delphi.ai needs Python 3.10 to 3.14, [Poetry](https://python-poetry.org) and
+delphi.ai needs Python 3.10 to 3.14. Install it from PyPI, where it is
+published as `delphi-ai`; the package it installs is `delphi`:
+
+```bash
+pip install delphi-ai
+```
+
+## From source
+
+To develop delphi.ai, you also need [Poetry](https://python-poetry.org) and
 [`just`](https://github.com/casey/just). Neither needs a version manager such
 as asdf.
 
@@ -13,7 +22,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -
 Then clone and install delphi.ai:
 
 ```bash
-git clone https://github.com/pstefanou12/delphi.ai.git
+git clone https://github.com/ocular-ai/delphi.ai.git
 cd delphi.ai
 just install    # poetry install --with dev
 just hooks      # pre-push hooks running just check

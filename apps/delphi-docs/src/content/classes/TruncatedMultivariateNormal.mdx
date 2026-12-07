@@ -36,7 +36,7 @@ A correlated Gaussian, observed only where $x_0 + x_1 > 1$:
 import torch as ch
 import torch.distributions
 
-from delphi.truncated.distributions import truncated_multivariate_normal
+from delphi.distributions.truncated import truncated_multivariate_normal
 
 ch.manual_seed(0)
 
@@ -97,7 +97,7 @@ uses SGD). Leave out `phi` to use it.
 import torch as ch
 import torch.distributions
 
-from delphi.truncated.distributions import truncated_multivariate_normal
+from delphi.distributions.truncated import truncated_multivariate_normal
 
 ch.manual_seed(0)
 
