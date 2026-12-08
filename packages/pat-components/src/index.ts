@@ -53,5 +53,13 @@ export {GitHubIcon, LinkIcon, MenuIcon} from './site/icons';
 export {SiteHeader} from './site/site_header';
 export type {Brand, SiteHeaderProps} from './site/site_header';
 export {ThemeToggle} from './theme/theme_toggle';
-export {DEFAULT_THEME, THEME_STORAGE_KEY, useTheme} from './theme/use_theme';
-export type {Theme, ThemeState} from './theme/use_theme';
+export {
+  DEFAULT_THEME,
+  THEMES,
+  THEME_STORAGE_KEY,
+  isTheme,
+  themeBootScript,
+} from './theme/theme_storage';
+export type {Theme} from './theme/theme_storage';
+export {useTheme} from './theme/use_theme';
+export type {ThemeState} from './theme/use_theme';

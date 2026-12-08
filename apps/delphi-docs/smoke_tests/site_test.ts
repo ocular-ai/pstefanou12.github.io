@@ -62,3 +62,12 @@ test('the transformations tab documents Pipeline', async ({page}) => {
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Pipeline');
   await expect(page.locator('#methods')).toBeVisible();
 });
+
+test('a light theme is applied before the app loads', async ({page}) => {
+  await page.goto('delphi/');
+  await page.evaluate(() => localStorage.setItem('pat-theme', 'light'));
+  // Block the app's scripts: only the inline boot script can set the theme.
+  await page.route('**/*.js', route => route.abort());
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});

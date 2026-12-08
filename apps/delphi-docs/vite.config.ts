@@ -5,12 +5,8 @@
  * Author: pstefanou12@
  */
 
-import mdx from '@mdx-js/rollup';
 import react from '@vitejs/plugin-react';
-import rehypeKatex from 'rehype-katex';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
-import remarkMath from 'remark-math';
+import {mdxPlugin, themeBootPlugin} from 'pat-components/vite';
 import {defineConfig} from 'vite';
 
 // The manifest and the libraries change on different schedules from the
@@ -22,20 +18,16 @@ function chunkFor(id: string): string | undefined {
   return undefined;
 }
 
+// pat-components/vite is TypeScript, so package.json runs Vite with
+// `--configLoader runner`, which transpiles imported workspace sources.
 // Vite reads its config from the default export, the one exception to the
 // named-exports rule.
 export default defineConfig({
   base: './',
   plugins: [
-    {
-      enforce: 'pre',
-      ...mdx({
-        providerImportSource: '@mdx-js/react',
-        remarkPlugins: [remarkGfm, remarkMath],
-        rehypePlugins: [rehypeSlug, rehypeKatex],
-      }),
-    },
+    mdxPlugin(),
     react({include: /\.(mdx|tsx|ts)$/}),
+    themeBootPlugin(),
   ],
   build: {
     outDir: 'dist',

@@ -9,7 +9,7 @@ import userEvent from '@testing-library/user-event';
 import {beforeEach, describe, expect, it} from 'vitest';
 
 import {ThemeToggle} from './theme_toggle';
-import {THEME_STORAGE_KEY} from './use_theme';
+import {THEME_STORAGE_KEY} from './theme_storage';
 
 describe('ThemeToggle', () => {
   beforeEach(() => {

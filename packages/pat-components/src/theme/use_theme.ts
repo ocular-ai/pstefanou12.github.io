@@ -7,8 +7,8 @@
 
 import {useCallback, useEffect, useState} from 'react';
 
-/** The two themes: Dracula (dark) and Alucard (light). */
-export type Theme = 'dark' | 'light';
+import {DEFAULT_THEME, THEME_STORAGE_KEY, isTheme} from './theme_storage';
+import type {Theme} from './theme_storage';
 
 /** The theme and a way to flip it. */
 export interface ThemeState {
@@ -16,16 +16,10 @@ export interface ThemeState {
   readonly toggle: () => void;
 }
 
-/** The localStorage key every app on the site shares. */
-export const THEME_STORAGE_KEY = 'pat-theme';
-
-/** The theme a first visit gets: the site's Dracula palette. */
-export const DEFAULT_THEME: Theme = 'dark';
-
 function readStoredTheme(): Theme {
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    return stored === 'light' || stored === 'dark' ? stored : DEFAULT_THEME;
+    return isTheme(stored) ? stored : DEFAULT_THEME;
   } catch {
     // Storage is blocked (private mode): start from the default.
     return DEFAULT_THEME;
