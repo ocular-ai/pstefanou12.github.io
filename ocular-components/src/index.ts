@@ -38,6 +38,8 @@ export {Callout} from './prose/callout';
 export type {CalloutKind, CalloutProps} from './prose/callout';
 export {CodeBlock} from './prose/code_block';
 export type {CodeBlockProps} from './prose/code_block';
+export {MdxBody} from './prose/mdx_body';
+export type {MdxBodyProps, MdxLoader, MdxModule} from './prose/mdx_body';
 export {PROSE_COMPONENTS} from './prose/prose_components';
 export {ResultTable} from './prose/result_table';
 export {
