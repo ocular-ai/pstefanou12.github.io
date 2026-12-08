@@ -19,7 +19,8 @@ async function loadRecapHeader() {
             }
             const posterElement = document.querySelector('.event-poster');
             if (posterElement) {
-                posterElement.src = card.poster;
+                // Posters are relative to mma/; this page sits in mma/db/<kind>/.
+                posterElement.src = `../../${card.poster}`;
                 posterElement.alt = `${card.title} Poster`;
             }
             const ratingFill = document.querySelector('.event-rating .rating-fill');

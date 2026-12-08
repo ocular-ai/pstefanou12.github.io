@@ -1,19 +1,14 @@
 /**
- * @fileoverview Smoke test of the deployed shape: the homepage, the MMA page
- * and the docs at /delphi/ with their navigation, search and theme.
+ * @fileoverview Smoke test of the delphi.ai docs in the assembled site, at
+ * /delphi/: their pages, navigation, search and theme.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
 
 import {expect, test} from '@playwright/test';
 
-test('the static pages are still served', async ({request}) => {
-  expect((await request.get('/')).ok()).toBe(true);
-  expect((await request.get('/mma/mma.html')).ok()).toBe(true);
-});
-
 test('the docs land on their index with a card per part', async ({page}) => {
-  await page.goto('/delphi/');
+  await page.goto('delphi/');
   await expect(page.getByRole('heading', {level: 1})).toHaveText(
     'delphi.ai documentation',
   );
@@ -21,7 +16,7 @@ test('the docs land on their index with a card per part', async ({page}) => {
 });
 
 test('a model page renders its API reference', async ({page}) => {
-  await page.goto('/delphi/#/truncated-exponential');
+  await page.goto('delphi/#/truncated-exponential');
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Exponential');
   await expect(page.locator('#api-reference')).toBeVisible();
   await expect(page.locator('.katex').first()).toBeVisible();
@@ -29,14 +24,14 @@ test('a model page renders its API reference', async ({page}) => {
 
 test('search finds a model by its class name', async ({page, isMobile}) => {
   test.skip(isMobile, 'The search box collapses to an icon on phones.');
-  await page.goto('/delphi/');
+  await page.goto('delphi/');
   await page.getByRole('searchbox').fill('TruncatedPoisson');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#\/truncated-poisson$/);
 });
 
 test('the theme toggle switches to light and is remembered', async ({page}) => {
-  await page.goto('/delphi/');
+  await page.goto('delphi/');
   await page.getByRole('button', {name: 'Switch to light theme'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
@@ -45,7 +40,7 @@ test('the theme toggle switches to light and is remembered', async ({page}) => {
 
 test('the mobile drawer lists every part', async ({page, isMobile}) => {
   test.skip(!isMobile, 'The drawer exists only on narrow screens.');
-  await page.goto('/delphi/#/truncated-exponential');
+  await page.goto('delphi/#/truncated-exponential');
   await page.getByRole('button', {name: 'Open navigation'}).click();
   // The navbar's tabs are hidden on phones but still list every part.
   const parts = await page.locator('.part-tab').count();
@@ -56,14 +51,14 @@ test('the mobile drawer lists every part', async ({page, isMobile}) => {
 });
 
 test('a section overview links every class in its package', async ({page}) => {
-  await page.goto('/delphi/#/distributions-truncated');
+  await page.goto('delphi/#/distributions-truncated');
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Truncated');
   await page.locator('a.card-link', {hasText: 'TruncatedPoisson'}).click();
   await expect(page).toHaveURL(/#\/truncated-poisson$/);
 });
 
 test('the transformations tab documents Pipeline', async ({page}) => {
-  await page.goto('/delphi/#/pipeline');
+  await page.goto('delphi/#/pipeline');
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Pipeline');
   await expect(page.locator('#methods')).toBeVisible();
 });

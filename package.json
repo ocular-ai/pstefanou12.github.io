@@ -4,22 +4,22 @@
   "description": "Resume Website",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc -p mma/tsconfig.build.json",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc -p . && npm run typecheck --workspaces --if-present",
     "lint": "eslint ."
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pstefanou12/pstefanou12.github.io.git"
+    "url": "git+https://github.com/ocular-ai/pstefanou12.github.io.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/pstefanou12/pstefanou12.github.io/issues"
+    "url": "https://github.com/ocular-ai/pstefanou12.github.io/issues"
   },
-  "homepage": "https://github.com/pstefanou12/pstefanou12.github.io#readme",
+  "homepage": "https://github.com/ocular-ai/pstefanou12.github.io#readme",
   "devDependencies": {
     "@mdx-js/react": "^3.1.0",
     "@mdx-js/rollup": "^3.1.0",

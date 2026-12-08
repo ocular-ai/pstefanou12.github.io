@@ -105,7 +105,7 @@ def run(args: SimpleNamespace, event_scraper: EventScraper):
         "subtitle": subtitle,
         "date": event_data['date'],
         "rating": None,
-        "poster": f"/mma/db/img/{card_id.replace('-', '_')}_poster.jpg",
+        "poster": f"db/img/{card_id.replace('-', '_')}_poster.jpg",
         "recapUrl": None,
         "previewUrl": f"db/previews/{card_id}.html",
         "location": event_data['location'],

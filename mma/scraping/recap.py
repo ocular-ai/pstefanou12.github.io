@@ -51,7 +51,7 @@ def _update_json_metadata(event_data, card_id, rating, fights=None, json_path=co
         "subtitle": subtitle,
         "date": event_data['date'],
         "rating": float(rating),
-        "poster": f"/mma/db/img/{card_id.replace('-', '_')}_poster.jpg",
+        "poster": f"db/img/{card_id.replace('-', '_')}_poster.jpg",
         "recapUrl": f"db/recaps/{card_id}.html",
         "previewUrl": None,
         "location": event_data['location'],
