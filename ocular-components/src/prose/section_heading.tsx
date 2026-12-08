@@ -11,8 +11,8 @@ import {useHref, useLocation, useNavigate} from 'react-router-dom';
 
 import {LinkIcon} from '../site/icons';
 
-/** How long the button says "Copied". */
-const COPIED_MS = 1500;
+/** How long the button says "Copied" unless told otherwise. */
+export const DEFAULT_COPIED_MS = 1500;
 
 /** The heading levels a section can have. */
 export type SectionLevel = 2 | 3 | 4;
@@ -20,6 +20,8 @@ export type SectionLevel = 2 | 3 | 4;
 /** Props of SectionHeading: a heading's own, plus its level. */
 export interface SectionHeadingProps extends ComponentProps<'h2'> {
   level: SectionLevel;
+  /** How long the link button says "Copied"; DEFAULT_COPIED_MS if omitted. */
+  copiedMs?: number;
 }
 
 /**
@@ -43,7 +45,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /** The button: copies the section's URL and puts it in the address bar. */
-function SectionLink({id}: {id: string}) {
+function SectionLink({id, copiedMs}: {id: string; copiedMs: number}) {
   const url = useSectionUrl(id);
   const navigate = useNavigate();
   const {pathname} = useLocation();
@@ -53,11 +55,11 @@ function SectionLink({id}: {id: string}) {
     if (!copied) return;
     const timer = window.setTimeout(() => {
       setCopied(false);
-    }, COPIED_MS);
+    }, copiedMs);
     return () => {
       window.clearTimeout(timer);
     };
-  }, [copied]);
+  }, [copied, copiedMs]);
 
   async function onClick() {
     // The address bar shows the section's URL even when copying fails.
@@ -85,6 +87,7 @@ function SectionLink({id}: {id: string}) {
 export function SectionHeading({
   level,
   id,
+  copiedMs = DEFAULT_COPIED_MS,
   children,
   ...rest
 }: SectionHeadingProps) {
@@ -92,7 +95,7 @@ export function SectionHeading({
   return (
     <Tag id={id} {...rest}>
       {children}
-      {id && <SectionLink id={id} />}
+      {id && <SectionLink id={id} copiedMs={copiedMs} />}
     </Tag>
   );
 }

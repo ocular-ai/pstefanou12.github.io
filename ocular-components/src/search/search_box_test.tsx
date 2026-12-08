@@ -45,6 +45,15 @@ describe('SearchBox', () => {
     );
   });
 
+  it('shows at most maxResults results', async () => {
+    const user = userEvent.setup();
+    renderAt(
+      <SearchBox entries={ENTRIES} label="Search events" maxResults={1} />,
+    );
+    await user.type(screen.getByRole('searchbox'), 'ufc');
+    expect(screen.getAllByRole('option')).toHaveLength(1);
+  });
+
   it('says so when nothing matches', async () => {
     const user = userEvent.setup();
     renderAt(<SearchBox entries={ENTRIES} label="Search events" />);

@@ -10,18 +10,18 @@ import {MemoryRouter} from 'react-router-dom';
 
 import {useScrollToSection} from './use_scroll_to_section';
 
-function Probe() {
-  useScrollToSection('content');
+function Probe({waitMs}: {waitMs?: number}) {
+  useScrollToSection('content', waitMs);
   return null;
 }
 
-function renderAtRoute(route: string) {
+function renderAtRoute(route: string, waitMs?: number) {
   return render(
     <MemoryRouter
       initialEntries={[route]}
       future={{v7_startTransition: true, v7_relativeSplatPath: true}}
     >
-      <Probe />
+      <Probe waitMs={waitMs} />
     </MemoryRouter>,
   );
 }
@@ -73,5 +73,24 @@ describe('useScrollToSection', () => {
       await Promise.resolve();
     });
     expect(scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives up on a section that has not appeared after waitMs', async () => {
+    vi.useFakeTimers();
+    try {
+      renderAtRoute('/truncated-normal#fit', 100);
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      await act(async () => {
+        const heading = document.createElement('h2');
+        heading.id = 'fit';
+        content().append(heading);
+        await Promise.resolve();
+      });
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

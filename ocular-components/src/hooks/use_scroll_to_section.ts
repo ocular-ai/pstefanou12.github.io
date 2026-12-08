@@ -8,15 +8,19 @@
 import {useEffect, useRef} from 'react';
 import {useLocation} from 'react-router-dom';
 
-/** How long to wait for a lazily loaded section to appear. */
+/** How long to wait for a lazily loaded section, unless told otherwise. */
 export const SECTION_WAIT_MS = 5000;
 
 /**
  * On every route change: if the route has a hash (`/slug#section`), scrolls
  * that element into view once it exists under `containerId`; otherwise, on a
- * new page, scrolls to the top. Within a page the scroll is smooth.
+ * new page, scrolls to the top. Within a page the scroll is smooth. It gives
+ * up on a section that has not appeared after `waitMs`.
  */
-export function useScrollToSection(containerId: string): void {
+export function useScrollToSection(
+  containerId: string,
+  waitMs: number = SECTION_WAIT_MS,
+): void {
   const {pathname, hash} = useLocation();
   const previousPathname = useRef<string | null>(null);
 
@@ -39,7 +43,7 @@ export function useScrollToSection(containerId: string): void {
     const observer = new MutationObserver(() => {
       if (scrollIfPresent()) stop();
     });
-    const timer = window.setTimeout(stop, SECTION_WAIT_MS);
+    const timer = window.setTimeout(stop, waitMs);
     function stop() {
       observer.disconnect();
       window.clearTimeout(timer);
@@ -49,5 +53,5 @@ export function useScrollToSection(containerId: string): void {
       subtree: true,
     });
     return stop;
-  }, [containerId, pathname, hash]);
+  }, [containerId, pathname, hash, waitMs]);
 }

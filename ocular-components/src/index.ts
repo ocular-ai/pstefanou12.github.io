@@ -41,6 +41,7 @@ export type {CodeBlockProps} from './prose/code_block';
 export {PROSE_COMPONENTS} from './prose/prose_components';
 export {ResultTable} from './prose/result_table';
 export {
+  DEFAULT_COPIED_MS,
   H2,
   H3,
   H4,
@@ -61,11 +62,18 @@ export {buildSearchIndex, searchEntries} from './search/search_index';
 export type {SearchEntry} from './search/search_index';
 export {Search} from './search/search';
 export type {SearchProps} from './search/search';
-export {SearchBox} from './search/search_box';
+export {DEFAULT_MAX_RESULTS, SearchBox} from './search/search_box';
 export type {SearchBoxProps} from './search/search_box';
 export {DocsShell} from './shell/docs_shell';
 export type {DocsShellProps} from './shell/docs_shell';
-export {GitHubIcon, LinkIcon, MenuIcon} from './site/icons';
+export {
+  GitHubIcon,
+  LinkIcon,
+  MenuIcon,
+  MoonIcon,
+  SearchIcon,
+  SunIcon,
+} from './site/icons';
 export {SiteHeader} from './site/site_header';
 export type {Brand, SiteHeaderProps} from './site/site_header';
 export {ThemeToggle} from './theme/theme_toggle';

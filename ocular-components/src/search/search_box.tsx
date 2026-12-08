@@ -9,11 +9,14 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import type {KeyboardEvent as ReactKeyboardEvent} from 'react';
 import {useNavigate} from 'react-router-dom';
 
+import {SearchIcon} from '../site/icons';
 import {searchEntries} from './search_index';
 import type {SearchEntry} from './search_index';
 
-const MAX_RESULTS = 8;
-// Lets a click on a result land before the list closes.
+/** How many results the list shows unless told otherwise. */
+export const DEFAULT_MAX_RESULTS = 8;
+// Keeps the list open for a moment after the input loses focus, so a tap on
+// a result still lands. An implementation detail, not a setting.
 const BLUR_CLOSE_DELAY_MS = 150;
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -23,45 +26,30 @@ function isTypingTarget(target: EventTarget | null): boolean {
   );
 }
 
-function SearchIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-      <circle
-        cx="7"
-        cy="7"
-        r="5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M11 11l3.5 3.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 /** Props of SearchBox. */
 export interface SearchBoxProps {
   /** What can be found; a result opens its entry's route. */
   entries: readonly SearchEntry[];
   /** The input's accessible name, e.g. "Search the docs". */
   label: string;
+  /** The most results the list shows; DEFAULT_MAX_RESULTS if omitted. */
+  maxResults?: number;
 }
 
 /** A search box whose results open the entries matching the query. */
-export function SearchBox({entries, label}: SearchBoxProps) {
+export function SearchBox({
+  entries,
+  label,
+  maxResults = DEFAULT_MAX_RESULTS,
+}: SearchBoxProps) {
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [highlighted, setHighlighted] = useState(0);
   const results = useMemo(
-    () => searchEntries(entries, query, MAX_RESULTS),
-    [entries, query],
+    () => searchEntries(entries, query, maxResults),
+    [entries, query, maxResults],
   );
 
   useEffect(() => {
