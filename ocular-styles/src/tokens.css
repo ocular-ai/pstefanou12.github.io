@@ -23,6 +23,12 @@
   --warning-soft: rgb(255 184 108 / 0.12);
   --tip: #50fa7b;
   --tip-soft: rgb(80 250 123 / 0.1);
+  /* Outcomes: a right or wrong call, money won or lost, a rating's scale. */
+  --success: #50fa7b;
+  --success-soft: rgb(80 250 123 / 0.12);
+  --danger: #ff5555;
+  --danger-soft: rgb(255 85 85 / 0.12);
+  --caution: #f1fa8c;
 
   --tok-keyword: #ff79c6;
   --tok-string: #f1fa8c;
@@ -68,6 +74,11 @@
   --warning-soft: rgb(163 77 20 / 0.08);
   --tip: #14710a;
   --tip-soft: rgb(20 113 10 / 0.08);
+  --success: #14710a;
+  --success-soft: rgb(20 113 10 / 0.1);
+  --danger: #cb3a2a;
+  --danger-soft: rgb(203 58 42 / 0.1);
+  --caution: #846e15;
 
   --tok-keyword: #a3144d;
   --tok-string: #846e15;

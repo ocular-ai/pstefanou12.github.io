@@ -70,3 +70,7 @@
   }
   .search:focus-within input { flex: 1; width: auto; }
 }
+
+/* Footer */
+.site-footer { display: flex; justify-content: center; padding: 32px 16px 40px; border-top: 1px solid var(--border); }
+.site-footer nav { display: flex; gap: 12px; }
