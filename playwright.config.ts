@@ -22,7 +22,7 @@ const executablePath = process.env.CHROMIUM_PATH || undefined;
 export default defineConfig({
   testDir: '.',
   testMatch: '**/smoke_tests/*_test.ts',
-  // _site/ and _serve/ hold the built site, which copies the static mma/.
+  // _site/ and _serve/ hold the built site, not tests.
   testIgnore: ['**/node_modules/**', '_site/**', '_serve/**'],
   reporter: 'list',
   use: {
@@ -45,7 +45,7 @@ export default defineConfig({
       `ln -s ../_site _serve/${SITE_PATH}`,
       `python3 -m http.server ${PORT} -d _serve`,
     ].join(' && '),
-    url: `http://localhost:${PORT}/${SITE_PATH}/delphi/`,
+    url: `http://localhost:${PORT}/${SITE_PATH}/`,
     reuseExistingServer: false,
   },
 });

@@ -15,15 +15,13 @@ const fileHeader = require('./tools/eslint/file_header_rule.js');
 module.exports = [
   {
     // Build output, generated code, and code that predates the style rule
-    // (mma/ but its smoke tests, js/), which adopts it when next changed.
+    // (js/), which adopts it when next changed.
     ignores: [
       '**/node_modules/',
       '**/dist/',
       '**/generated/',
       '_site/',
       '_serve/',
-      'mma/*',
-      '!mma/smoke_tests/',
       'js/',
     ],
   },
@@ -43,7 +41,6 @@ module.exports = [
       'apps/**/*.{ts,tsx}',
       '*.ts',
       'smoke_tests/**/*.ts',
-      'mma/smoke_tests/**/*.ts',
     ],
     languageOptions: {
       parserOptions: {

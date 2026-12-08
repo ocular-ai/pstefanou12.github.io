@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["playwright.config.ts", "smoke_tests", "mma/smoke_tests"]
+  "include": ["playwright.config.ts", "smoke_tests"]
 }

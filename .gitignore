@@ -1,6 +1,6 @@
 __pycache__
 .vscode
-mma/notes/
+apps/mma/notes/
 node_modules/
 _site/
 **/dist/
