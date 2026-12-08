@@ -1,8 +1,8 @@
 # delphi-docs
 
 The [delphi.ai](https://github.com/ocular-ai/delphi.ai) documentation,
-served at `/delphi/`. Built with Vite, React and MDX on `pat-components` and
-`pat-styles`.
+served at `/delphi/`. Built with Vite, React and MDX on `ocular-components` and
+`ocular-styles`.
 
 ```bash
 just dev          # hot reload at http://localhost:5173/

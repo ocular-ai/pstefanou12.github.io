@@ -11,8 +11,8 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "pat-components": "*",
-    "pat-styles": "*"
+    "ocular-components": "*",
+    "ocular-styles": "*"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

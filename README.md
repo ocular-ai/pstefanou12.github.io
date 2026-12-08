@@ -27,9 +27,9 @@ just preview     # build _site/ and serve it at http://localhost:8000/
 ## Layout
 
 ```
-packages/
-  pat-styles/       Shared CSS: Dracula/Alucard tokens, primitives, docs shell, prose
-  pat-components/   Shared React: shell, navigation, search, theme toggle, prose
+ocular-styles/      Shared CSS: Dracula/Alucard tokens, primitives, navbar, docs shell, prose
+ocular-components/  Shared React: navbar, search, theme toggle, docs shell, prose, and
+                    the Vite plugins every app builds with
 apps/
   delphi-docs/      The delphi.ai docs (Vite + React + MDX), built to /delphi/
 mma/                hardcore.MMA: pages, data (db/cards.json), images, scrapers
@@ -38,12 +38,13 @@ tools/eslint/       The file-header lint rule
 .claude/skills/     Repeatable workflows: MMA research/preview/recap, docs updates
 ```
 
-npm workspaces tie `packages/*` and `apps/*` together. Anything two apps
-could use belongs in `packages/`, not in an app. See each folder's README:
+npm workspaces tie `ocular-styles`, `ocular-components` and `apps/*`
+together. Anything two apps could use belongs in `ocular-components` or
+`ocular-styles`, not in an app. See each folder's README:
 
-- [`packages/pat-styles`](packages/pat-styles/README.md): tokens and CSS.
+- [`ocular-styles`](ocular-styles/README.md): tokens and CSS.
   Colors come only from tokens, so the light/dark switch works everywhere.
-- [`packages/pat-components`](packages/pat-components/README.md): React
+- [`ocular-components`](ocular-components/README.md): React
   components with no app-specific knowledge.
 - [`apps/delphi-docs`](apps/delphi-docs/README.md): how the docs read the
   delphi.ai API manifest.

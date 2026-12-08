@@ -1,7 +1,7 @@
 /**
  * @fileoverview Vite plugins every app on the site builds with: the shared
  * MDX pipeline, and the inline script that applies the stored theme before
- * the first paint. Imported from `pat-components/vite` by vite.config.ts.
+ * the first paint. Imported from `ocular-components/vite` by vite.config.ts.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -34,7 +34,7 @@ export function mdxPlugin(): Plugin {
 /** Inlines themeBootScript() at the top of every built page's <head>. */
 export function themeBootPlugin(): Plugin {
   return {
-    name: 'pat-theme-boot',
+    name: 'ocular-theme-boot',
     transformIndexHtml() {
       return [
         {tag: 'script', children: themeBootScript(), injectTo: 'head-prepend'},

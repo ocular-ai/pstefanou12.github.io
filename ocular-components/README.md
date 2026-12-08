@@ -1,11 +1,11 @@
-# pat-components
+# ocular-components
 
 React components the site's apps share. Generic: nothing here knows about
 delphi.ai or MMA; apps hand in their data (a typed `NavTree`, `SearchEntry[]`, a `Brand`).
 
 ```tsx
-import 'pat-styles';
-import {DocsShell, PROSE_COMPONENTS} from 'pat-components';
+import 'ocular-styles';
+import {DocsShell, PROSE_COMPONENTS} from 'ocular-components';
 
 const tree: NavTree = {parts: [{id: 'start', title: 'Get started', sections: [...]}]};
 
@@ -24,15 +24,15 @@ const tree: NavTree = {parts: [{id: 'start', title: 'Get started', sections: [..
 | `theme/` | `useTheme`, `ThemeToggle`, and `themeBootScript`; Dracula by default, one stored choice shared across apps |
 | `prose/` | What MDX prose renders with: `SectionHeading` (`H2`–`H4`, with a copy-link button), `CodeBlock`, `Callout`, `Table`, `Description`, `ResultTable`, `Tex`, `Anchor`, and `PROSE_COMPONENTS` |
 | `hooks/` | `useCurrentSlug`; `useScrollToSection`, which opens `/slug#section` links at their section |
-| `vite/` | Build plugins, imported from `pat-components/vite`: `mdxPlugin()` (the shared MDX pipeline) and `themeBootPlugin()` (applies the stored theme before first paint) |
+| `vite/` | Build plugins, imported from `ocular-components/vite`: `mdxPlugin()` (the shared MDX pipeline) and `themeBootPlugin()` (applies the stored theme before first paint) |
 
-Apps import `pat-components/vite` in their `vite.config.ts` and run Vite with
+Apps import `ocular-components/vite` in their `vite.config.ts` and run Vite with
 `--configLoader runner`, since the plugins are TypeScript sources.
 
-Styling comes from `pat-styles`; components only set class names.
+Styling comes from `ocular-styles`; components only set class names.
 Peer dependencies: React 18, React Router 6, prism-react-renderer, KaTeX.
 
 ```bash
-npm test -w pat-components        # Vitest + Testing Library
-npm run typecheck -w pat-components
+npm test -w ocular-components        # Vitest + Testing Library
+npm run typecheck -w ocular-components
 ```

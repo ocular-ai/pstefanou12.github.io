@@ -1,5 +1,5 @@
 /**
- * @fileoverview pat-components: the React pieces the site's apps share.
+ * @fileoverview ocular-components: the React pieces the site's apps share.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */

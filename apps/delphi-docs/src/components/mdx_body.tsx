@@ -6,7 +6,7 @@
  */
 
 import {MDXProvider} from '@mdx-js/react';
-import {PROSE_COMPONENTS} from 'pat-components';
+import {PROSE_COMPONENTS} from 'ocular-components';
 import {useEffect, useState} from 'react';
 import type {ComponentType} from 'react';
 

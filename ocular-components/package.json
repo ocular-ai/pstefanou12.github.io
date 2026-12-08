@@ -1,5 +1,5 @@
 {
-  "name": "pat-components",
+  "name": "ocular-components",
   "version": "0.1.0",
   "private": true,
   "description": "Shared React components for pstefanou12.github.io: the site header, search, theme, docs shell and prose, plus the Vite plugins every app builds with.",
@@ -16,7 +16,7 @@
   },
   "peerDependencies": {
     "katex": "^0.16.0",
-    "pat-styles": "*",
+    "ocular-styles": "*",
     "prism-react-renderer": "^2.4.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",

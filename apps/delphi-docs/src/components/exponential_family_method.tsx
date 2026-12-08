@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {SectionHeading, Tex} from 'pat-components';
+import {SectionHeading, Tex} from 'ocular-components';
 import {Link} from 'react-router-dom';
 
 /** Props of ExponentialFamilyMethod. */

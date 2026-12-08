@@ -1,5 +1,5 @@
 /**
- * @fileoverview Vitest for pat-components: jsdom, with Testing Library's
+ * @fileoverview Vitest for ocular-components: jsdom, with Testing Library's
  * matchers.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@

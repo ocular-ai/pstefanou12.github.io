@@ -9,7 +9,7 @@ import type {PrismTheme} from 'prism-react-renderer';
 import {isValidElement, useState} from 'react';
 import type {ReactNode} from 'react';
 
-// Token colours come from pat-styles (.token.keyword, ...), so they follow
+// Token colours come from ocular-styles (.token.keyword, ...), so they follow
 // the page's theme instead of being fixed inline.
 const CSS_THEME: PrismTheme = {plain: {}, styles: []};
 const COPIED_FEEDBACK_MS = 1500;

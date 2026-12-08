@@ -6,7 +6,12 @@
  * Author: pstefanou12@
  */
 
-import {CodeBlock, PrevNext, SectionHeading, breadcrumb} from 'pat-components';
+import {
+  CodeBlock,
+  PrevNext,
+  SectionHeading,
+  breadcrumb,
+} from 'ocular-components';
 import {Link} from 'react-router-dom';
 
 import {classDoc, configDoc} from '../api';

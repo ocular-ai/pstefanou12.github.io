@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {DocsShell, pageBySlug} from 'pat-components';
+import {DocsShell, pageBySlug} from 'ocular-components';
 import {Navigate, Route, Routes, useParams} from 'react-router-dom';
 
 import {MANIFEST} from './api';

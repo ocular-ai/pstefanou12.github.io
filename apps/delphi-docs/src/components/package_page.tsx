@@ -5,7 +5,12 @@
  * Author: pstefanou12@
  */
 
-import {PrevNext, SectionHeading, breadcrumb, sectionOf} from 'pat-components';
+import {
+  PrevNext,
+  SectionHeading,
+  breadcrumb,
+  sectionOf,
+} from 'ocular-components';
 import {Link} from 'react-router-dom';
 
 import {packageDoc} from '../api';

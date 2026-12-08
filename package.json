@@ -50,7 +50,8 @@
   },
   "private": true,
   "workspaces": [
-    "packages/*",
+    "ocular-components",
+    "ocular-styles",
     "apps/*"
   ]
 }

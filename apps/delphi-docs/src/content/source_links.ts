@@ -5,8 +5,8 @@
  * Author: pstefanou12@
  */
 
-import {pageBySlug} from 'pat-components';
-import type {SourceLink} from 'pat-components';
+import {pageBySlug} from 'ocular-components';
+import type {SourceLink} from 'ocular-components';
 
 import {classDoc} from '../api';
 import type {ClassDoc} from '../api';

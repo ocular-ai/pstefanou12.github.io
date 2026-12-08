@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {Description} from 'pat-components';
+import {Description} from 'ocular-components';
 
 import type {Method, Property} from '../../api';
 import {Inline} from '../doc';

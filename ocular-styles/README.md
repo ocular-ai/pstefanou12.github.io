@@ -1,10 +1,10 @@
-# pat-styles
+# ocular-styles
 
 Shared CSS for the React apps in this repo. Each app imports it once:
 
 ```ts
-import 'pat-styles';            // everything, in cascade order
-// or piecemeal: 'pat-styles/tokens.css', 'pat-styles/base.css', ...
+import 'ocular-styles';            // everything, in cascade order
+// or piecemeal: 'ocular-styles/tokens.css', 'ocular-styles/base.css', ...
 ```
 
 | File | What it holds |
@@ -12,7 +12,7 @@ import 'pat-styles';            // everything, in cascade order
 | `tokens.css` | Colors, fonts, radii, shadows, sizes. Dracula is the default; `[data-theme="light"]` switches to Alucard. |
 | `site.css` | The navbar every app shares (brand, navigation, search, repository link, theme toggle). |
 | `base.css` | Reset, `body`, and primitives: `.badge`, `.button`, `.card`, `.icon-button`, `.eyebrow`, `.lead`, `.muted`. |
-| `shell.css` | The docs shell from `pat-components`: sidebar, content, "On this page", prev/next, drawer. |
+| `shell.css` | The docs shell from `ocular-components`: sidebar, content, "On this page", prev/next, drawer. |
 | `prose.css` | Long-form content: headings and their copy-link buttons, code blocks and tokens, math, tables, `.disclosure`, callouts. |
 
 Colors come only from tokens; a component never hard-codes one. App-specific
