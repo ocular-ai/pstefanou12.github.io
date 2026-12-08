@@ -28,6 +28,8 @@
 
 .references { padding-left: 20px; font-size: 15px; }
 .citation cite { font-style: italic; }
+.paper-bibtex { margin: 4px 0 12px; }
+.paper-bibtex summary { cursor: pointer; font-size: 14px; }
 .paper-list li + li { margin-top: 10px; }
 .paper-pages { color: var(--fg-muted); font-size: 14px; }
 
