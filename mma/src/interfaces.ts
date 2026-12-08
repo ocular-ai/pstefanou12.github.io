@@ -27,6 +27,7 @@ export interface Card {
   date: string;
   location?: string;
   eventTime?: string;
+  /** The poster image, relative to mma/ (e.g. db/img/ufc_330_poster.jpg). */
   poster: string;
   rating?: number;
   recapUrl?: string;

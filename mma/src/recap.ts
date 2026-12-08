@@ -37,7 +37,8 @@ async function loadRecapHeader(): Promise<void> {
 
       const posterElement = document.querySelector<HTMLImageElement>('.event-poster');
       if (posterElement) {
-        posterElement.src = card.poster;
+        // Posters are relative to mma/; this page sits in mma/db/<kind>/.
+        posterElement.src = `../../${card.poster}`;
         posterElement.alt = `${card.title} Poster`;
       }
 
