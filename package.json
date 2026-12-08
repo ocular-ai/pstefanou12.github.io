@@ -11,15 +11,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pstefanou12/pstefanou12.github.io.git"
+    "url": "git+https://github.com/ocular-ai/pstefanou12.github.io.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/pstefanou12/pstefanou12.github.io/issues"
+    "url": "https://github.com/ocular-ai/pstefanou12.github.io/issues"
   },
-  "homepage": "https://github.com/pstefanou12/pstefanou12.github.io#readme",
+  "homepage": "https://github.com/ocular-ai/pstefanou12.github.io#readme",
   "devDependencies": {
     "@mdx-js/react": "^3.1.0",
     "@mdx-js/rollup": "^3.1.0",
