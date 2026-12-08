@@ -31,6 +31,7 @@ build:
 site: build
     rm -rf _site && mkdir _site
     cp -r {{static}} _site/
+    rm -rf _site/mma/smoke_tests
     cp -r apps/delphi-docs/dist _site/delphi
 
 # Serve _site/ at http://localhost:8000/ (the docs at /delphi/).
@@ -53,9 +54,9 @@ typecheck:
 test *ARGS:
     npm run test --workspaces --if-present -- "$@"
 
-# Browser smoke test of the assembled site.
+# Every app's browser smoke tests, against the assembled site.
 smoke: site
-    npx playwright test -c apps/delphi-docs/playwright.config.ts
+    npx playwright test
 
 # Everything CI checks before building.
 check: lint typecheck test

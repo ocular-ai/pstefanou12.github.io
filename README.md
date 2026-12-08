@@ -57,7 +57,7 @@ Everything runs through `just` (`just --list` shows them all):
 |---|---|
 | `just dev` | The delphi.ai docs with hot reload |
 | `just check` | Lint (gts and file headers), typecheck, unit tests. Run it before every commit. |
-| `just smoke` | Build `_site/` and run the Playwright smoke test, desktop and mobile |
+| `just smoke` | Build `_site/` and run every app's Playwright smoke tests (each in its `smoke_tests/` folder), desktop and mobile |
 | `just preview` | Serve `_site/`, which is exactly what Pages deploys |
 | `just fmt` | Apply ESLint and Prettier fixes |
 | `just docs-api` | Fetch the delphi.ai API manifest for the version pinned in `apps/delphi-docs/delphi-version` |

@@ -1,6 +1,7 @@
 /**
- * @fileoverview Playwright smoke test of the assembled site (`just site`),
- * served the way GitHub Pages serves it.
+ * @fileoverview Playwright smoke tests of the assembled site (`just site`),
+ * served the way GitHub Pages serves it. Each app keeps its own tests in its
+ * `smoke_tests/` folder.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -19,8 +20,10 @@ const executablePath = process.env.CHROMIUM_PATH || undefined;
 
 // Playwright reads its config from the default export.
 export default defineConfig({
-  testDir: './smoke_tests',
-  testMatch: '*_test.ts',
+  testDir: '.',
+  testMatch: '**/smoke_tests/*_test.ts',
+  // _site/ and _serve/ hold the built site, which copies the static mma/.
+  testIgnore: ['**/node_modules/**', '_site/**', '_serve/**'],
   reporter: 'list',
   use: {
     baseURL: `http://localhost:${PORT}/${SITE_PATH}/`,
@@ -42,7 +45,6 @@ export default defineConfig({
       `ln -s ../_site _serve/${SITE_PATH}`,
       `python3 -m http.server ${PORT} -d _serve`,
     ].join(' && '),
-    cwd: '../..',
     url: `http://localhost:${PORT}/${SITE_PATH}/delphi/`,
     reuseExistingServer: false,
   },

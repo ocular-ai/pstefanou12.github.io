@@ -4,9 +4,9 @@
   "description": "Resume Website",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc -p mma/tsconfig.build.json",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc -p . && npm run typecheck --workspaces --if-present",
     "lint": "eslint ."
   },
   "repository": {
