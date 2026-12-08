@@ -10,6 +10,23 @@
 .prose h3 { font-size: 1.12rem; margin: 32px 0 8px; }
 .prose h3 code { font-size: 0.9em; }
 .prose h4 { font-size: 1rem; margin: 24px 0 6px; }
+
+/* A heading's copy-link button: shown on hover or focus, "Copied" after a click. */
+.section-link {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; margin-left: 6px; padding: 0; vertical-align: middle;
+  border: 0; border-radius: var(--radius-sm); background: none; color: var(--fg-muted); cursor: pointer;
+  opacity: 0; transition: opacity 0.15s;
+}
+:is(h2, h3, h4):hover > .section-link, .section-link:focus-visible, .section-link[data-copied] { opacity: 1; }
+.section-link:hover { color: var(--accent); background: var(--accent-soft); }
+.section-link[data-copied] { color: var(--tip); }
+.section-link[data-copied]::after {
+  content: "Copied"; position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%);
+  padding: 1px 7px; border-radius: var(--radius-sm); background: var(--bg-raised); border: 1px solid var(--border);
+  font: 500 12px var(--font); letter-spacing: 0; color: var(--fg); white-space: nowrap;
+}
+@media (hover: none) { .section-link { opacity: 1; } }
 /* Cards set their own spacing, even inside prose. */
 .prose .card-title { margin: 0; }
 .prose .card-links { margin: 4px 0 0; }

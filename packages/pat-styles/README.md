@@ -10,9 +10,10 @@ import 'pat-styles';            // everything, in cascade order
 | File | What it holds |
 |---|---|
 | `tokens.css` | Colors, fonts, radii, shadows, sizes. Dracula is the default; `[data-theme="light"]` switches to Alucard. |
+| `site.css` | The navbar every app shares (brand, navigation, search, repository link, theme toggle). |
 | `base.css` | Reset, `body`, and primitives: `.badge`, `.button`, `.card`, `.icon-button`, `.eyebrow`, `.lead`, `.muted`. |
-| `shell.css` | The docs shell from `pat-components`: navbar, search, sidebar, content, "On this page", prev/next, drawer. |
-| `prose.css` | Long-form content: headings, code blocks and tokens, math, tables, `.disclosure`, callouts. |
+| `shell.css` | The docs shell from `pat-components`: sidebar, content, "On this page", prev/next, drawer. |
+| `prose.css` | Long-form content: headings and their copy-link buttons, code blocks and tokens, math, tables, `.disclosure`, callouts. |
 
 Colors come only from tokens; a component never hard-codes one. App-specific
 classes live in the app, not here.

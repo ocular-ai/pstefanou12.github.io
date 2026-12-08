@@ -63,6 +63,34 @@ test('the transformations tab documents Pipeline', async ({page}) => {
   await expect(page.locator('#methods')).toBeVisible();
 });
 
+test('a section URL opens the page at that section', async ({page}) => {
+  await page.goto('delphi/#/truncated-exponential#hyperparameters');
+  await expect(page.locator('#hyperparameters')).toBeInViewport();
+});
+
+test('a heading copies a link that reopens at its section', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('delphi/#/truncated-exponential');
+  const heading = page.locator('#hyperparameters');
+  await heading.hover();
+  await heading
+    .getByRole('button', {name: 'Copy link to this section'})
+    .click();
+  await expect(
+    heading.getByRole('button', {name: 'Link copied'}),
+  ).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toMatch(/\/delphi\/#\/truncated-exponential#hyperparameters$/);
+  await expect(page).toHaveURL(copied);
+
+  const reopened = await context.newPage();
+  await reopened.goto(copied);
+  await expect(reopened.locator('#hyperparameters')).toBeInViewport();
+});
+
 test('a light theme is applied before the app loads', async ({page}) => {
   await page.goto('delphi/');
   await page.evaluate(() => localStorage.setItem('pat-theme', 'light'));

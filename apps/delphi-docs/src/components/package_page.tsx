@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {PrevNext, breadcrumb, sectionOf} from 'pat-components';
+import {PrevNext, SectionHeading, breadcrumb, sectionOf} from 'pat-components';
 import {Link} from 'react-router-dom';
 
 import {packageDoc} from '../api';
@@ -37,7 +37,9 @@ export function PackagePage({entry}: PackagePageProps) {
       </div>
       {doc?.docstring && <Doc text={doc.docstring} />}
       {load && <MdxBody load={load} />}
-      <h2 id="classes">Classes</h2>
+      <SectionHeading level={2} id="classes">
+        Classes
+      </SectionHeading>
       <div className="card-grid">
         {classes.map(page => (
           <Link key={page.slug} className="card card-link" to={`/${page.slug}`}>

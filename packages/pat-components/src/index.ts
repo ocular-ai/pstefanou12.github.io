@@ -6,6 +6,10 @@
 
 export {useCurrentSlug} from './hooks/use_current_slug';
 export {
+  SECTION_WAIT_MS,
+  useScrollToSection,
+} from './hooks/use_scroll_to_section';
+export {
   allPages,
   breadcrumb,
   firstPageOf,
@@ -36,6 +40,18 @@ export {CodeBlock} from './prose/code_block';
 export type {CodeBlockProps} from './prose/code_block';
 export {PROSE_COMPONENTS} from './prose/prose_components';
 export {ResultTable} from './prose/result_table';
+export {
+  H2,
+  H3,
+  H4,
+  SectionHeading,
+  useSectionUrl,
+} from './prose/section_heading';
+export type {
+  FixedHeadingProps,
+  SectionHeadingProps,
+  SectionLevel,
+} from './prose/section_heading';
 export type {ResultRow, ResultTableProps} from './prose/result_table';
 export {Description, Table} from './prose/table';
 export type {DescriptionProps} from './prose/table';

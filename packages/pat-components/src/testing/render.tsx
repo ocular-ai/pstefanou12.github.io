@@ -11,10 +11,14 @@ import type {ReactElement} from 'react';
 import {MemoryRouter, Route, Routes, useLocation} from 'react-router-dom';
 
 function LocationProbe() {
-  return <output data-testid="location">{useLocation().pathname}</output>;
+  const {pathname, hash} = useLocation();
+  return <output data-testid="location">{pathname + hash}</output>;
 }
 
-/** Renders `ui` at `/<slug>`; `getByTestId('location')` shows the route. */
+/**
+ * Renders `ui` at `/<slug>`; `getByTestId('location')` shows the route and
+ * its hash.
+ */
 export function renderAt(ui: ReactElement, slug = ''): RenderResult {
   return render(
     <MemoryRouter

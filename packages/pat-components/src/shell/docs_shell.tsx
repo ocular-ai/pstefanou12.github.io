@@ -9,6 +9,7 @@ import {useEffect, useState} from 'react';
 import {Outlet} from 'react-router-dom';
 
 import {useCurrentSlug} from '../hooks/use_current_slug';
+import {useScrollToSection} from '../hooks/use_scroll_to_section';
 import {PartTabs} from '../nav/part_tabs';
 import {Sidebar} from '../nav/sidebar';
 import type {NavTree} from '../nav/nav_tree';
@@ -39,9 +40,9 @@ export function DocsShell({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const slug = useCurrentSlug();
 
-  // A new page starts at the top, with the mobile drawer closed.
+  useScrollToSection(CONTENT_ID);
+  // A new page starts with the mobile drawer closed.
   useEffect(() => {
-    window.scrollTo(0, 0);
     setDrawerOpen(false);
   }, [slug]);
 

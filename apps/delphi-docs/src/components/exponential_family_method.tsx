@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {Tex} from 'pat-components';
+import {SectionHeading, Tex} from 'pat-components';
 import {Link} from 'react-router-dom';
 
 /** Props of ExponentialFamilyMethod. */
@@ -23,7 +23,9 @@ export function ExponentialFamilyMethod({
 }: ExponentialFamilyMethodProps) {
   return (
     <section>
-      <h2 id="method">Method</h2>
+      <SectionHeading level={2} id="method">
+        Method
+      </SectionHeading>
       <p>
         The family is written in natural parameters,{' '}
         <Tex>{'p_\\theta(x) = h(x)\\exp(\\theta^\\top T(x) - A(\\theta))'}</Tex>

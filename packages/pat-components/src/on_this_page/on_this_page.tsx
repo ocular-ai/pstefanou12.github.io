@@ -7,6 +7,7 @@
  */
 
 import {useEffect, useState} from 'react';
+import {useHref, useLocation, useNavigate} from 'react-router-dom';
 
 import {useCurrentSlug} from '../hooks/use_current_slug';
 
@@ -40,12 +41,32 @@ function sameHeadings(a: readonly Heading[], b: readonly Heading[]): boolean {
   return a.length === b.length && a.every((h, i) => h.id === b[i].id);
 }
 
+// A heading's link: routes to /slug#id, which the shell scrolls to, so the
+// address bar always holds a link to the section being read.
+function HeadingLink({heading, active}: {heading: Heading; active: boolean}) {
+  const {pathname} = useLocation();
+  const navigate = useNavigate();
+  const href = useHref({pathname, hash: heading.id});
+  return (
+    <a
+      href={href}
+      className={active ? 'active' : undefined}
+      onClick={e => {
+        e.preventDefault();
+        navigate({pathname, hash: heading.id}, {replace: true});
+      }}
+    >
+      {heading.text}
+    </a>
+  );
+}
+
 /** Props of OnThisPage. */
 export interface OnThisPageProps {
   links?: readonly SourceLink[];
 }
 
-/** The right-hand column. Its links scroll, since the router owns the hash. */
+/** The right-hand column: the page's headings and its source links. */
 export function OnThisPage({links = []}: OnThisPageProps) {
   const slug = useCurrentSlug();
   const [headings, setHeadings] = useState<Heading[]>([]);
@@ -93,18 +114,7 @@ export function OnThisPage({links = []}: OnThisPageProps) {
           <ul>
             {headings.map(heading => (
               <li key={heading.id} className={`otp-level-${heading.level}`}>
-                <a
-                  href={`#${heading.id}`}
-                  className={active === heading.id ? 'active' : undefined}
-                  onClick={e => {
-                    e.preventDefault();
-                    document
-                      .getElementById(heading.id)
-                      ?.scrollIntoView({behavior: 'smooth'});
-                  }}
-                >
-                  {heading.text}
-                </a>
+                <HeadingLink heading={heading} active={active === heading.id} />
               </li>
             ))}
           </ul>
