@@ -12,6 +12,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['src/**/*_test.{ts,tsx}'],
-    setupFiles: ['../../packages/pat-components/vitest.setup.ts'],
+    setupFiles: ['../../ocular-components/vitest.setup.ts'],
   },
 });

@@ -6,7 +6,12 @@
  * Author: pstefanou12@
  */
 
-import {CodeBlock, PrevNext, breadcrumb} from 'pat-components';
+import {
+  CodeBlock,
+  PrevNext,
+  SectionHeading,
+  breadcrumb,
+} from 'ocular-components';
 import {Link} from 'react-router-dom';
 
 import {classDoc, configDoc} from '../api';
@@ -58,8 +63,12 @@ function ApiReference({doc}: ReferenceProps) {
   const raises = Object.entries(doc.raises);
   return (
     <>
-      <h2 id="api-reference">API reference</h2>
-      <h3 id="constructor">Constructor</h3>
+      <SectionHeading level={2} id="api-reference">
+        API reference
+      </SectionHeading>
+      <SectionHeading level={3} id="constructor">
+        Constructor
+      </SectionHeading>
       <Signature doc={doc} />
       <ParamTable params={doc.params} />
       {raises.length > 0 && (
@@ -74,28 +83,36 @@ function ApiReference({doc}: ReferenceProps) {
 
       {doc.estimates.length > 0 && (
         <>
-          <h3 id="estimates">Estimates</h3>
+          <SectionHeading level={3} id="estimates">
+            Estimates
+          </SectionHeading>
           <EstimateList estimates={doc.estimates} />
         </>
       )}
 
       {doc.methods.length > 0 && (
         <>
-          <h3 id="methods">Methods</h3>
+          <SectionHeading level={3} id="methods">
+            Methods
+          </SectionHeading>
           <MethodList methods={doc.methods} />
         </>
       )}
 
       {doc.properties.length > 0 && (
         <>
-          <h3 id="properties">Properties</h3>
+          <SectionHeading level={3} id="properties">
+            Properties
+          </SectionHeading>
           <PropertyList properties={doc.properties} />
         </>
       )}
 
       {config && (
         <>
-          <h3 id="hyperparameters">Hyperparameters</h3>
+          <SectionHeading level={3} id="hyperparameters">
+            Hyperparameters
+          </SectionHeading>
           <HyperparameterTable config={config} />
         </>
       )}
@@ -156,7 +173,9 @@ export function ClassPage({entry}: ClassPageProps) {
 
       {papers.length > 0 && (
         <>
-          <h2 id="references">References</h2>
+          <SectionHeading level={2} id="references">
+            References
+          </SectionHeading>
           <p>
             The class implements or builds on the following. See{' '}
             <Link to="/citing">Citing</Link> to cite delphi.ai itself.

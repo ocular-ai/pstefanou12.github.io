@@ -5,14 +5,14 @@
   "description": "Documentation site for delphi.ai, served at /delphi/.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
     "test": "vitest run",
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "pat-components": "*",
-    "pat-styles": "*"
+    "ocular-components": "*",
+    "ocular-styles": "*"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

@@ -39,7 +39,7 @@ module.exports = [
   },
   {
     files: [
-      'packages/**/*.{ts,tsx}',
+      'ocular-components/**/*.{ts,tsx}',
       'apps/**/*.{ts,tsx}',
       '*.ts',
       'smoke_tests/**/*.ts',

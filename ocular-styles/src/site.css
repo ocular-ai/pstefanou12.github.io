@@ -1,0 +1,72 @@
+/**
+ * @fileoverview The site chrome every app shares: the navbar (brand, app
+ * navigation, search, repository link, theme toggle) and the search box.
+ * Copyright 2026 Delphi Tech. All Rights Reserved.
+ * Author: pstefanou12@
+ */
+
+/* Navbar */
+.topbar {
+  position: sticky; top: 0; z-index: 30; height: var(--topbar);
+  display: flex; align-items: center; gap: 20px; padding: 0 24px;
+  background: var(--bg-soft); border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: baseline; gap: 8px; color: var(--fg); text-decoration: none; flex: none; }
+.brand-mark { font-size: 24px; font-weight: 700; color: var(--heading); line-height: 1; }
+.brand-name { font-weight: 600; font-size: 18px; }
+.brand-version { font-size: 12px; color: var(--fg-muted); font-family: var(--mono); }
+.part-tabs { display: flex; align-self: stretch; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.part-tab {
+  display: flex; align-items: center; padding: 0 12px;
+  color: var(--fg-soft); text-decoration: none; font-size: 15px; font-weight: 500;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.part-tab:hover { color: var(--fg); }
+.part-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.topbar-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.menu-button { display: none; }
+
+/* Search */
+.search {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  width: 240px; height: 36px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg-muted);
+}
+.search:focus-within { border-color: var(--accent); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 14px; }
+.search kbd { font-family: var(--mono); font-size: 11px; color: var(--fg-muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; }
+.search-results {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 40;
+  width: 360px; max-width: 90vw; margin: 0; padding: 6px; list-style: none;
+  background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-popover);
+}
+.search-results button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%;
+  padding: 7px 10px; border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer;
+  font: inherit; text-align: left; color: var(--fg);
+}
+.search-results button.highlighted, .search-results button:hover { background: var(--accent-soft); }
+.search-title { font-size: 14px; font-weight: 500; }
+.search-where { font-size: 12px; color: var(--fg-muted); }
+.search-empty { padding: 8px 10px; font-size: 14px; color: var(--fg-muted); }
+.brand-logo { height: 32px; width: auto; align-self: center; }
+
+@media (max-width: 1280px) {
+  .search { width: 180px; }
+}
+
+@media (max-width: 960px) {
+  .search kbd { display: none; }
+  .topbar { padding: 0 12px; gap: 10px; }
+}
+
+@media (max-width: 560px) {
+  .brand-version { display: none; }
+  .search { width: 40px; padding: 0; gap: 0; justify-content: center; }
+  .search input { flex: 0; width: 0; }
+  .search:focus-within {
+    position: absolute; left: 12px; right: 12px; z-index: 41;
+    width: auto; gap: 8px; padding: 0 10px; justify-content: flex-start;
+  }
+  .search:focus-within input { flex: 1; width: auto; }
+}

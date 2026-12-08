@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {Description, Table} from 'pat-components';
+import {Description, Table} from 'ocular-components';
 
 import type {Config, ConfigField, ConfigGroup} from '../../api';
 import {Inline} from '../doc';

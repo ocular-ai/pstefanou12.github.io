@@ -6,8 +6,8 @@
  * Author: pstefanou12@
  */
 
-import {allPages} from 'pat-components';
-import type {NavPage, NavPart, NavSection, NavTree} from 'pat-components';
+import {allPages} from 'ocular-components';
+import type {NavPage, NavPart, NavSection, NavTree} from 'ocular-components';
 
 import {MANIFEST, classEntries, packageDoc} from '../api';
 import type {ClassDoc} from '../api';

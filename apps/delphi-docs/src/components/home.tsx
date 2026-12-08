@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {firstPageOf} from 'pat-components';
+import {firstPageOf} from 'ocular-components';
 import {Link} from 'react-router-dom';
 
 import {MANIFEST} from '../api';
