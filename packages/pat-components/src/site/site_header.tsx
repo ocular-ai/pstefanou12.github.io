@@ -1,0 +1,77 @@
+/**
+ * @fileoverview The navbar every app on the site shares: brand, the app's own
+ * navigation, search, a repository link and the theme toggle.
+ * Copyright 2026 Delphi Tech. All Rights Reserved.
+ * Author: pstefanou12@
+ */
+
+import type {ReactNode} from 'react';
+import {Link} from 'react-router-dom';
+
+import {ThemeToggle} from '../theme/theme_toggle';
+import {GitHubIcon} from './icons';
+
+/** What the navbar shows at its left. */
+export interface Brand {
+  readonly name: string;
+  /** A one-character mark, e.g. "δ". */
+  readonly mark?: string;
+  /** A logo image shown instead of the mark, relative to the page. */
+  readonly logoSrc?: string;
+  readonly version?: string;
+}
+
+/** Props of SiteHeader. */
+export interface SiteHeaderProps {
+  brand: Brand;
+  /** Before the brand, e.g. a button opening a navigation drawer. */
+  leading?: ReactNode;
+  /** The app's own navigation, after the brand. */
+  nav?: ReactNode;
+  /** A search box, at the right. */
+  search?: ReactNode;
+  /** A repository linked by a GitHub icon. */
+  repositoryUrl?: string;
+}
+
+/** The navbar; its brand links to the app's home route. */
+export function SiteHeader({
+  brand,
+  leading,
+  nav,
+  search,
+  repositoryUrl,
+}: SiteHeaderProps) {
+  return (
+    <header className="topbar">
+      {leading}
+      <Link to="/" className="brand">
+        {brand.logoSrc ? (
+          <img className="brand-logo" src={brand.logoSrc} alt="" />
+        ) : (
+          brand.mark && <span className="brand-mark">{brand.mark}</span>
+        )}
+        <span className="brand-name">{brand.name}</span>
+        {brand.version && (
+          <span className="brand-version">{brand.version}</span>
+        )}
+      </Link>
+      {nav}
+      <div className="topbar-end">
+        {search}
+        {repositoryUrl && (
+          <a
+            className="icon-button"
+            href={repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${brand.name} on GitHub`}
+          >
+            <GitHubIcon />
+          </a>
+        )}
+        <ThemeToggle />
+      </div>
+    </header>
+  );
+}

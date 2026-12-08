@@ -7,11 +7,12 @@
 import {allPages, breadcrumb} from '../nav/nav_tree';
 import type {NavTree} from '../nav/nav_tree';
 
-/** One searchable page. */
+/** One searchable route. */
 export interface SearchEntry {
-  readonly slug: string;
+  /** The route a result opens, e.g. "/truncated-normal". */
+  readonly to: string;
   readonly title: string;
-  /** Where the page sits, e.g. "Distributions · Truncated". */
+  /** Where the entry sits, e.g. "Distributions · Truncated". */
   readonly where: string;
   /** Lower-cased text a query matches against. */
   readonly text: string;
@@ -20,7 +21,7 @@ export interface SearchEntry {
 /** Returns a search entry for every page of the tree. */
 export function buildSearchIndex(tree: NavTree): SearchEntry[] {
   return allPages(tree).map(page => ({
-    slug: page.slug,
+    to: `/${page.slug}`,
     title: page.title,
     where: breadcrumb(tree, page.slug),
     text: [page.title, page.slug, ...(page.keywords ?? [])]

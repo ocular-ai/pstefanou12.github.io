@@ -6,5 +6,6 @@
 
 @import "./tokens.css";
 @import "./base.css";
+@import "./site.css";
 @import "./shell.css";
 @import "./prose.css";

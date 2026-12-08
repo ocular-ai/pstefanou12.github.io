@@ -15,18 +15,18 @@ describe('search_index', () => {
   it('indexes every page with where it sits', () => {
     expect(index).toHaveLength(5);
     expect(index[2]).toMatchObject({
-      slug: 'truncated-normal',
+      to: '/truncated-normal',
       where: 'Distributions · Truncated',
     });
   });
 
   it('matches titles, slugs and keywords, ignoring case', () => {
-    expect(searchEntries(index, 'POISSON', 8).map(e => e.slug)).toEqual([
-      'truncated-poisson',
+    expect(searchEntries(index, 'POISSON', 8).map(e => e.to)).toEqual([
+      '/truncated-poisson',
     ]);
-    expect(searchEntries(index, 'TruncatedNormal', 8).map(e => e.slug)).toEqual(
-      ['truncated-normal'],
-    );
+    expect(searchEntries(index, 'TruncatedNormal', 8).map(e => e.to)).toEqual([
+      '/truncated-normal',
+    ]);
   });
 
   it('returns nothing for a blank query and honours the limit', () => {
