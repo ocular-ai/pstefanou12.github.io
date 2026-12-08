@@ -70,6 +70,7 @@ export {DocsShell} from './shell/docs_shell';
 export type {DocsShellProps} from './shell/docs_shell';
 export {
   GitHubIcon,
+  HomeIcon,
   LinkIcon,
   LinkedInIcon,
   MenuIcon,
@@ -80,10 +81,21 @@ export {
   XIcon,
 } from './site/icons';
 export {SiteFooter} from './site/site_footer';
+export type {SiteFooterProps} from './site/site_footer';
 export {SiteHeader} from './site/site_header';
 export type {Brand, SiteHeaderProps} from './site/site_header';
-export {SOCIAL_LINKS} from './site/site_links';
-export type {SocialLink, SocialNetwork} from './site/site_links';
+export {
+  SITE_APPS,
+  SITE_HOME,
+  SOCIAL_LINKS,
+  siteAppHref,
+} from './site/site_links';
+export type {
+  SiteApp,
+  SiteAppId,
+  SocialLink,
+  SocialNetwork,
+} from './site/site_links';
 export {ThemeToggle} from './theme/theme_toggle';
 export {
   DEFAULT_THEME,

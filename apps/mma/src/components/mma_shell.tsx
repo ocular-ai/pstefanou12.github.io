@@ -42,7 +42,7 @@ export function MmaShell() {
       <main className="mma-main" id={CONTENT_ID}>
         <Outlet />
       </main>
-      <SiteFooter />
+      <SiteFooter current="mma" />
     </div>
   );
 }

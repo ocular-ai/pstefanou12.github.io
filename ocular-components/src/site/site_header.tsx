@@ -1,6 +1,7 @@
 /**
  * @fileoverview The navbar every app on the site shares: brand, the app's own
- * navigation, search, a repository link and the theme toggle.
+ * navigation, search, a repository link, the site's homepage and the theme
+ * toggle.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -9,7 +10,8 @@ import type {ReactNode} from 'react';
 import {Link} from 'react-router-dom';
 
 import {ThemeToggle} from '../theme/theme_toggle';
-import {GitHubIcon} from './icons';
+import {GitHubIcon, HomeIcon} from './icons';
+import {SITE_HOME, siteAppHref} from './site_links';
 
 /** What the navbar shows at its left. */
 export interface Brand {
@@ -70,6 +72,14 @@ export function SiteHeader({
             <GitHubIcon />
           </a>
         )}
+        <a
+          className="icon-button"
+          href={siteAppHref(SITE_HOME)}
+          aria-label="Site home"
+          title="Site home"
+        >
+          <HomeIcon />
+        </a>
         <ThemeToggle />
       </div>
     </header>

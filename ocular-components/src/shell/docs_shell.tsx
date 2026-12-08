@@ -17,7 +17,9 @@ import {CONTENT_ID, OnThisPage} from '../on_this_page/on_this_page';
 import type {SourceLink} from '../on_this_page/on_this_page';
 import {Search} from '../search/search';
 import {MenuIcon} from '../site/icons';
+import {SiteFooter} from '../site/site_footer';
 import {SiteHeader} from '../site/site_header';
+import type {SiteAppId} from '../site/site_links';
 import type {Brand} from '../site/site_header';
 
 /** Props of DocsShell. */
@@ -28,6 +30,8 @@ export interface DocsShellProps {
   repositoryUrl: string;
   /** Links shown under a page's headings, e.g. its source. */
   sourceLinks?: (slug: string) => readonly SourceLink[];
+  /** Which of the site's apps these docs are, for the footer. */
+  siteApp?: SiteAppId;
 }
 
 /** The page frame every docs route renders inside. */
@@ -36,6 +40,7 @@ export function DocsShell({
   brand,
   repositoryUrl,
   sourceLinks,
+  siteApp,
 }: DocsShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const slug = useCurrentSlug();
@@ -75,6 +80,7 @@ export function DocsShell({
       <Sidebar tree={tree} open={drawerOpen} />
       <main className="content" id={CONTENT_ID}>
         <Outlet />
+        <SiteFooter current={siteApp} />
       </main>
       <OnThisPage links={sourceLinks?.(slug)} />
     </div>

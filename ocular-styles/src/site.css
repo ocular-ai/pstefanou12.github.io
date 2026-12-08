@@ -72,5 +72,14 @@
 }
 
 /* Footer */
-.site-footer { display: flex; justify-content: center; padding: 32px 16px 40px; border-top: 1px solid var(--border); }
-.site-footer nav { display: flex; gap: 12px; }
+.site-footer {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  padding: 32px 16px 40px; border-top: 1px solid var(--border);
+}
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.site-footer .site-apps { gap: 20px; font-size: 14px; }
+.site-apps a { color: var(--fg-soft); text-decoration: none; }
+.site-apps a:hover { color: var(--accent); }
+.site-apps a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+/* In the docs, the footer closes the content column. */
+.content > .site-footer { margin: 64px -48px -80px; }

@@ -43,6 +43,7 @@ export function App() {
             brand={BRAND}
             repositoryUrl={GITHUB}
             sourceLinks={sourceLinks}
+            siteApp="delphi"
           />
         }
       >
