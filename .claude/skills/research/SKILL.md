@@ -19,10 +19,10 @@ The output of this skill becomes the **Event Notes** fed into the `/preview` wor
 Run the following command from the project root to scrape all card matchups, fighter profile URLs, records, streaks, and recent fight history directly from Wikipedia:
 
 ```
-cd ~/pstefanou12.github.io && PYTHONPATH=~/pstefanou12.github.io/mma python3 mma/scraping/bin/scraping_main.py --research $ARGUMENTS[0]
+cd ~/pstefanou12.github.io && PYTHONPATH=apps/mma python3 -m scraping.bin.scraping_main --research $ARGUMENTS[0]
 ```
 
-The script saves JSON to `./mma/notes/<card-id>.json` and prints the path. Read the saved file with the Read tool. Below is an example of the JSON structure — the actual output will reflect the real event and fighters:
+The script saves JSON to `./apps/mma/notes/<card-id>.json` and prints the path. Read the saved file with the Read tool. Below is an example of the JSON structure — the actual output will reflect the real event and fighters:
 
 ```json
 {
@@ -55,7 +55,7 @@ For every bout, run 2 searches to surface major storylines, injuries, camp chang
 Focus on: the matchup narrative, what each fighter brings stylistically, recent form, anything that happened in camp or leading up to the fight, and what's at stake for each fighter.
 
 ### 3. Write the notes file
-Using the JSON data from Step 1 and the storylines from Step 2, write structured markdown notes to `./mma/notes/<card-id>.md`. Order bouts: Main Card → Prelims → Early Prelims.
+Using the JSON data from Step 1 and the storylines from Step 2, write structured markdown notes to `./apps/mma/notes/<card-id>.md`. Order bouts: Main Card → Prelims → Early Prelims.
 
 Use the following format for each bout:
 
@@ -100,4 +100,4 @@ Print the path to the saved `.md` notes file so it can be passed directly to `/p
 - [ ] Records and streaks come from the script output, not training data
 - [ ] Storyline and Matchup Notes sections populated from news searches
 - [ ] Pick section left blank for the user
-- [ ] Notes saved to `./mma/notes/<card-id>.md` and path printed
+- [ ] Notes saved to `./apps/mma/notes/<card-id>.md` and path printed
