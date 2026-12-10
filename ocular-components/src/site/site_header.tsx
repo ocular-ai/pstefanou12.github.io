@@ -9,7 +9,7 @@
 import type {ReactNode} from 'react';
 import {Link} from 'react-router-dom';
 
-import {ThemeToggle} from '../theme/theme_toggle';
+import {ThemeControls} from '../theme/theme_toggle';
 import {GitHubIcon, HomeIcon} from './icons';
 import {SITE_HOME, siteAppHref} from './site_links';
 
@@ -80,7 +80,7 @@ export function SiteHeader({
         >
           <HomeIcon />
         </a>
-        <ThemeToggle />
+        <ThemeControls />
       </div>
     </header>
   );

@@ -62,6 +62,7 @@ test('search finds an event by a fighter on its card', async ({
 });
 
 test('the theme chosen in the docs carries over', async ({page}) => {
+  await page.emulateMedia({colorScheme: 'dark'});
   await page.goto('delphi/');
   await page.getByRole('button', {name: 'Switch to light theme'}).click();
   await page.goto('mma/');

@@ -11,7 +11,9 @@
   grid-template-rows: var(--topbar) 1fr;
   grid-template-areas: "top top top" "side main otp";
   min-height: 100vh;
+  transition: grid-template-columns 0.2s ease;
 }
+.shell.collapsed { grid-template-columns: var(--rail) minmax(0, 1fr) var(--otp); }
 
 /* The navbar (site.css) spans the grid's top row. */
 .shell > .topbar { grid-area: top; }
@@ -22,6 +24,22 @@
   overflow-y: auto; overscroll-behavior: contain; padding: 24px 14px 40px;
   border-right: 1px solid var(--border); background: var(--bg);
 }
+/* The sidebar's head: the app's name and the collapse button. */
+.sidebar-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: -8px 0 16px; padding: 0 0 12px 10px; border-bottom: 1px solid var(--border);
+}
+.sidebar-title { font-size: 16px; font-weight: 700; color: var(--fg); }
+
+/* Collapsed: a rail holding the logo, which expands the sidebar. */
+.sidebar.rail { padding: 16px 0; display: flex; justify-content: center; overflow: hidden; }
+.rail-button {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  padding: 4px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--fg-soft); cursor: pointer;
+}
+.rail-button:hover, .rail-button:focus-visible { background: var(--accent-soft); }
+.rail-logo { width: 36px; height: 36px; object-fit: contain; }
+
 .toc-part-title { margin: 0 0 8px; padding: 0 10px; font-size: 15px; font-weight: 700; color: var(--fg); }
 .toc-part + .toc-part { margin-top: 18px; }
 .toc-section + .toc-section { margin-top: 6px; }
@@ -70,11 +88,14 @@
 
 @media (max-width: 1280px) {
   .shell { grid-template-columns: var(--sidebar) minmax(0, 1fr); grid-template-areas: "top top" "side main"; }
+  .shell.collapsed { grid-template-columns: var(--rail) minmax(0, 1fr); }
   .on-this-page { display: none; }
 }
 
 @media (max-width: 960px) {
-  .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main"; }
+  .shell, .shell.collapsed { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main"; }
+  /* The drawer has the navbar's menu button; it does not collapse. */
+  .sidebar-head, .sidebar.rail { display: none; }
   .menu-button { display: inline-flex; }
   .part-tabs { display: none; }
   .sidebar {

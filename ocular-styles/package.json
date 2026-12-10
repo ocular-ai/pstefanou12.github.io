@@ -2,7 +2,7 @@
   "name": "ocular-styles",
   "version": "0.1.0",
   "private": true,
-  "description": "Shared styles for pstefanou12.github.io: Dracula/Alucard tokens, the docs shell and prose.",
+  "description": "Shared styles for pstefanou12.github.io: Beige and Dracula palette tokens, the docs shell and prose.",
   "exports": {
     ".": "./src/index.css",
     "./*.css": "./src/*.css"

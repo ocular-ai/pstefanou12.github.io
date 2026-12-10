@@ -10,7 +10,7 @@ import {beforeAll, describe, expect, it} from 'vitest';
 
 import {TREE} from '../testing/fixtures';
 import {renderAt} from '../testing/render';
-import {Sidebar} from './sidebar';
+import {SIDEBAR_STORAGE_KEY, Sidebar, useSidebarState} from './sidebar';
 
 beforeAll(() => {
   // jsdom has no layout, so no scrollIntoView.
@@ -58,5 +58,45 @@ describe('Sidebar', () => {
     };
     renderAt(<Sidebar tree={tree} open={false} />, 'truncated-poisson');
     expect(screen.getByRole('button', {name: /Truncated/})).toBeInTheDocument();
+  });
+
+  it('collapses to a rail showing the logo, remembered, and expands from it', async () => {
+    localStorage.clear();
+    const user = userEvent.setup();
+    const brand = {name: 'delphi.ai', logoSrc: 'logo.png'};
+    function Collapsible() {
+      const [state, setState] = useSidebarState();
+      return (
+        <Sidebar
+          tree={TREE}
+          open={false}
+          brand={brand}
+          state={state}
+          onStateChange={setState}
+        />
+      );
+    }
+    const {unmount} = renderAt(<Collapsible />, 'truncated-poisson');
+    expect(screen.getByText('delphi.ai')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', {name: 'Collapse navigation'}));
+    expect(screen.queryByText('Poisson')).toBeNull();
+    expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe('collapsed');
+    const expand = screen.getByRole('button', {name: 'Expand navigation'});
+    expect(expand.querySelector('img')).toHaveAttribute('src', 'logo.png');
+
+    // A later visit starts collapsed.
+    unmount();
+    renderAt(<Collapsible />, 'truncated-poisson');
+    await user.click(screen.getByRole('button', {name: 'Expand navigation'}));
+    expect(screen.getByText('Poisson')).toBeInTheDocument();
+    expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe('expanded');
+  });
+
+  it('never collapses the mobile drawer', () => {
+    renderAt(
+      <Sidebar tree={TREE} open state="collapsed" onStateChange={() => {}} />,
+      'truncated-poisson',
+    );
+    expect(screen.getByText('Poisson')).toBeInTheDocument();
   });
 });

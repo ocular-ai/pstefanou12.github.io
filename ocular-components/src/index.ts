@@ -29,8 +29,8 @@ export {PartTabs} from './nav/part_tabs';
 export type {PartTabsProps} from './nav/part_tabs';
 export {PrevNext} from './nav/prev_next';
 export type {PrevNextProps} from './nav/prev_next';
-export {Sidebar} from './nav/sidebar';
-export type {SidebarProps} from './nav/sidebar';
+export {SIDEBAR_STORAGE_KEY, Sidebar, useSidebarState} from './nav/sidebar';
+export type {SidebarProps, SidebarState} from './nav/sidebar';
 export {CONTENT_ID, OnThisPage} from './on_this_page/on_this_page';
 export type {OnThisPageProps, SourceLink} from './on_this_page/on_this_page';
 export {Anchor} from './prose/anchor';
@@ -75,7 +75,9 @@ export {
   LinkedInIcon,
   MenuIcon,
   MoonIcon,
+  PaletteIcon,
   SearchIcon,
+  SidebarIcon,
   StravaIcon,
   SunIcon,
   XIcon,
@@ -96,14 +98,19 @@ export type {
   SocialLink,
   SocialNetwork,
 } from './site/site_links';
-export {ThemeToggle} from './theme/theme_toggle';
+export {ThemeControls} from './theme/theme_toggle';
 export {
-  DEFAULT_THEME,
+  DEFAULT_PALETTE,
+  PALETTES,
+  PALETTE_LABELS,
+  PALETTE_STORAGE_KEY,
   THEMES,
   THEME_STORAGE_KEY,
+  defaultTheme,
+  isPalette,
   isTheme,
   themeBootScript,
 } from './theme/theme_storage';
-export type {Theme} from './theme/theme_storage';
+export type {Palette, Theme} from './theme/theme_storage';
 export {useTheme} from './theme/use_theme';
 export type {ThemeState} from './theme/use_theme';

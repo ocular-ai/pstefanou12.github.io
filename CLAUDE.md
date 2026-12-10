@@ -11,7 +11,7 @@ The site is moving from hand-written HTML to React, one app at a time.
 
 | Path | What it is |
 |---|---|
-| `ocular-styles/` | Shared CSS: tokens (Dracula / Alucard), primitives, the navbar, the docs shell, prose. |
+| `ocular-styles/` | Shared CSS: tokens (Beige and Dracula palettes, each light and dark), primitives, the navbar, the docs shell, prose. |
 | `ocular-components/` | Shared React: the navbar, footer, search, theme, docs shell, prose components, and the apps' Vite plugins. |
 | `apps/delphi-docs/` | The delphi.ai documentation, served at `/delphi/`. |
 | `apps/mma/` | hardcore.MMA, served at `/mma/`, with its data and Python scrapers. |
