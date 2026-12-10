@@ -13,8 +13,8 @@ them, or Poetry, by hand. Agents follow the same rules, written down in
 | `just lock`, `just sync` | Update the lock file; install exactly what it pins. |
 | `just fmt` | Format `delphi/` with ruff. |
 | `just lint [paths]` | Every linter: ruff (applying safe fixes), then pylint for the logical errors ruff misses. |
-| `just typecheck [paths]` | mypy. |
-| `just check` | The static gate: format check, lint and type check. Exactly what the pre-push hook runs. |
+| `just typecheck [paths]` | mypy alone. |
+| `just check [paths]` | The static gate, without modifying anything: the format check, every linter and mypy. Exactly what the pre-push hook runs. |
 | `just test [args]` | pytest in parallel, rerunning only tests whose code changed (testmon); arguments go to pytest. |
 | `just cov` | Branch coverage of `delphi/`. |
 | `just ci` | `check`, then the whole suite. |

@@ -83,13 +83,13 @@ with these house rules:
 
 ## Checks
 
-Install the pre-push hooks once with `just hooks`. On every push they run the
-static checks on the pushed files. Locally, check only what changed:
+Install the pre-push hook once with `just hooks`. On every push it runs
+`just check` on the pushed files. Locally, check only what changed:
 
 ```bash
 just fmt
 just lint <changed files>
-just typecheck <changed files>
+just check <changed files>
 just test <changed test files> -m "not slow"
 ```
 
