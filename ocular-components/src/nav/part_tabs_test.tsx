@@ -44,6 +44,26 @@ describe('PartTabs', () => {
     expect(tab).not.toHaveAttribute('aria-expanded');
   });
 
+  it('lists the one section of a part that names its sections', async () => {
+    const user = userEvent.setup();
+    const [start, distributions] = TREE.parts;
+    const tree = {
+      parts: [
+        start,
+        {
+          ...distributions,
+          titleSections: true,
+          sections: [distributions.sections[0]],
+        },
+      ],
+    };
+    renderAt(<PartTabs tree={tree} />, 'installation');
+    await user.hover(screen.getByRole('link', {name: 'Distributions'}));
+    expect(
+      screen.getByRole('group', {name: 'Distributions sections'}),
+    ).toHaveTextContent('Truncated');
+  });
+
   it('opens on keyboard focus and closes on Escape', async () => {
     const user = userEvent.setup();
     renderAt(<PartTabs tree={TREE} />, 'installation');
