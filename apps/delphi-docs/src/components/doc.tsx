@@ -1,61 +1,64 @@
 /**
- * @fileoverview Python docstring text as React: ``literals`` as code, blank lines as
- * paragraphs, "- " items as lists.
+ * @fileoverview Python docstring text as React: paragraphs, "- " lists,
+ * literal blocks as code blocks, and ``literals`` and :roles:`x` as code.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
 
-import {Fragment} from 'react';
+import {CodeBlock} from 'ocular-components';
+
+import {inlineParts, parseDocstring} from './docstring';
 
 /** Props of Inline and Doc. */
 export interface DocProps {
   text: string;
 }
 
-/** Renders one line of docstring text, with ``literals`` as code. */
+/** Renders one line of docstring text, with its literals as code. */
 export function Inline({text}: DocProps) {
-  const parts = text.split(/``(.+?)``/g);
   return (
     <>
-      {parts.map((part, i) =>
-        // Odd parts are the captured literals.
-        i % 2 === 1 ? (
-          <code key={`${i}:${part}`}>{part}</code>
+      {inlineParts(text).map((part, i) =>
+        part.code ? (
+          <code key={i}>{part.text}</code>
         ) : (
-          <Fragment key={`${i}:${part}`}>{part}</Fragment>
+          <span key={i}>{part.text}</span>
         ),
       )}
     </>
   );
 }
 
-function listItems(paragraph: string): string[] {
-  return paragraph.split(/\s(?=- )/).map(item => item.replace(/^- /, ''));
-}
-
-/** Renders a docstring: blank lines split paragraphs, "- " starts a list. */
+/** Renders a docstring's paragraphs, lists and literal blocks. */
 export function Doc({text}: DocProps) {
-  const paragraphs = text
-    .split(/\n\s*\n/)
-    .map(p => p.replace(/\s*\n\s*/g, ' ').trim())
-    .filter(Boolean);
   return (
     <>
-      {paragraphs.map(paragraph =>
-        paragraph.startsWith('- ') ? (
-          <ul key={paragraph}>
-            {listItems(paragraph).map(item => (
-              <li key={item}>
-                <Inline text={item} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p key={paragraph}>
-            <Inline text={paragraph} />
-          </p>
-        ),
-      )}
+      {parseDocstring(text).map((block, i) => {
+        switch (block.kind) {
+          case 'paragraph':
+            return (
+              <p key={i}>
+                <Inline text={block.text} />
+              </p>
+            );
+          case 'list':
+            return (
+              <ul key={i}>
+                {block.items.map((item, j) => (
+                  <li key={j}>
+                    <Inline text={item} />
+                  </li>
+                ))}
+              </ul>
+            );
+          case 'code':
+            return (
+              <CodeBlock key={i}>
+                <code className="language-python">{block.code}</code>
+              </CodeBlock>
+            );
+        }
+      })}
     </>
   );
 }

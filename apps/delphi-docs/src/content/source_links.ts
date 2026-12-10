@@ -12,12 +12,16 @@ import {classDoc} from '../api';
 import type {ClassDoc} from '../api';
 import {MDX} from './mdx';
 import type {MdxFolder} from './mdx';
-import {GITHUB, NAV, SITE_SOURCE, SOURCE_BRANCH} from './registry';
+import {SOURCE_REF} from '../generated/source_ref';
+import {GITHUB, NAV, SITE_SOURCE} from './registry';
 import type {Entry} from './registry';
 
-/** Returns the GitHub URL of a class's definition. */
+/**
+ * Returns the GitHub URL of a class's definition, at the delphi.ai ref the
+ * manifest documents, so the line is the class's own.
+ */
 export function sourceUrl(doc: ClassDoc): string {
-  return `${GITHUB}/blob/${SOURCE_BRANCH}/${doc.source.path}#L${doc.source.line}`;
+  return `${GITHUB}/blob/${SOURCE_REF}/${doc.source.path}#L${doc.source.line}`;
 }
 
 /** Returns the MDX folder and file name a page reads, if it reads one. */

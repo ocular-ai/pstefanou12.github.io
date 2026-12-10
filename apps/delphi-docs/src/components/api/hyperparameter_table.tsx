@@ -9,6 +9,7 @@ import {Description, Table} from 'ocular-components';
 
 import type {Config, ConfigField, ConfigGroup} from '../../api';
 import {Inline} from '../doc';
+import {formatType} from './format_type';
 
 interface FieldTableProps {
   fields: readonly ConfigField[];
@@ -29,7 +30,9 @@ function FieldTable({fields}: FieldTableProps) {
           <tr key={field.name}>
             <td>
               <code className="api-name">{field.name}</code>
-              {field.type && <div className="api-type">{field.type}</div>}
+              {field.type && (
+                <div className="api-type">{formatType(field.type)}</div>
+              )}
             </td>
             <td>
               {field.required ? (

@@ -34,6 +34,14 @@ import {MdxBody} from './mdx_body';
 /** The base whose subclasses share the generic exponential-family method. */
 const EXPONENTIAL_FAMILY_BASE = 'TruncatedExponentialFamilyDistribution';
 
+/** Returns a class's docstring after its summary, which the lead shows. */
+export function docstringBody(doc: ClassDoc): string {
+  const text = doc.docstring.trim();
+  return text.startsWith(doc.summary)
+    ? text.slice(doc.summary.length).trim()
+    : text;
+}
+
 /** Props of ClassPage. */
 export interface ClassPageProps {
   entry: ClassEntry;
@@ -158,9 +166,9 @@ export function ClassPage({entry}: ClassPageProps) {
       )}
 
       {/* The class docstring stands in for prose until the page has its own. */}
-      {!load && doc.docstring && doc.docstring !== doc.summary && (
+      {!load && docstringBody(doc) && (
         <div className="docstring">
-          <Doc text={doc.docstring} />
+          <Doc text={docstringBody(doc)} />
         </div>
       )}
 

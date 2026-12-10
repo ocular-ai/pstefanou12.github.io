@@ -5,6 +5,7 @@
  */
 
 import type {ClassDoc, Method, Param} from '../../api';
+import {formatType} from './format_type';
 
 function paramSource(param: Param): string {
   const star =
@@ -13,7 +14,7 @@ function paramSource(param: Param): string {
       : param.kind === 'var_keyword'
         ? '**'
         : '';
-  const annotation = param.type ? `: ${param.type}` : '';
+  const annotation = param.type ? `: ${formatType(param.type)}` : '';
   const fallback = param.default !== null ? ` = ${param.default}` : '';
   return `${star}${param.name}${annotation}${fallback}`;
 }
@@ -51,7 +52,7 @@ export function constructorSource(doc: ClassDoc): string {
 
 /** A method's parameter list and return type: `(S: Tensor) -> Self`. */
 export function methodSignature(method: Method): string {
-  const returns = method.returns ? ` -> ${method.returns}` : '';
+  const returns = method.returns ? ` -> ${formatType(method.returns)}` : '';
   return `(${paramSources(method.params).join(', ')})${returns}`;
 }
 
