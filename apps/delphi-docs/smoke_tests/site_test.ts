@@ -17,7 +17,9 @@ test('the docs land on their index with a card per part', async ({page}) => {
 
 test('a model page renders its API reference', async ({page}) => {
   await page.goto('delphi/#/truncated-exponential');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Exponential');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(
+    'Truncated Exponential',
+  );
   await expect(page.locator('#api-reference')).toBeVisible();
   await expect(page.locator('.katex').first()).toBeVisible();
 });
@@ -55,6 +57,31 @@ test('a section overview links every class in its package', async ({page}) => {
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Truncated');
   await page.locator('a.card-link', {hasText: 'TruncatedPoisson'}).click();
   await expect(page).toHaveURL(/#\/truncated-poisson$/);
+});
+
+test('the sidebar heads Distributions with Truncated', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The sidebar is a drawer on phones.');
+  await page.goto('delphi/#/truncated-beta');
+  await expect(
+    page.locator('.sidebar').getByRole('button', {name: /Truncated/}),
+  ).toBeVisible();
+});
+
+test("hovering a tab lists its part's sections", async ({page, isMobile}) => {
+  test.skip(isMobile, 'The navbar tabs are hidden on phones.');
+  await page.goto('delphi/');
+  await page.locator('.part-tab', {hasText: 'Stats'}).hover();
+  const menu = page.getByRole('group', {name: 'Stats sections'});
+  await expect(menu.getByRole('link')).toHaveText([
+    'Truncated',
+    'Linear',
+    'Shared',
+  ]);
+  await menu.getByRole('link', {name: 'Linear'}).click();
+  await expect(page).toHaveURL(/#\/stats-linear$/);
 });
 
 test('the transformations tab documents Pipeline', async ({page}) => {

@@ -1,0 +1,45 @@
+When the truncation set cannot be queried, every truncated distribution
+accepts `phi=None`. Learning the set from positive samples alone, points
+known to lie inside it, is **PU learning** (positive-unlabeled learning),
+which is why this guide opens the PU learning tab. For what a truncation set
+is, see [Truncation](/truncation).
+
+## How the set is learned
+
+When the set cannot be queried, every distribution accepts `phi=None`. It
+then learns the set first, following Lee, Mehrotra and Zampetakis: the
+sample, labeled 1, is mixed with draws from the family's untruncated fit to
+it, labeled 0 at weight `truncation_set_rho`, and a polynomial threshold of
+degree `truncation_set_degree` is fit to the labels by [L1 regression](/l1-regression). The
+family then fits the samples inside the learned set by the same procedure as
+with a known `phi`. Heavy-tailed families learn the set in $\log x$.
+
+The basis has $\binom{k + d}{d}$ terms, so unless set the degree is the
+largest up to 4 whose basis has at most 250 terms: 4 up to 6 dimensions, 3 up
+to 9, 2 up to 20, and 1 beyond. A family whose samples satisfy a polynomial
+identity, such as the Dirichlet's coordinates summing to one or a Bernoulli's
+$x^2 = x$, raises a `ValueError` naming the degree.
+
+```python
+import torch as ch
+import torch.distributions
+
+from delphi.distributions.truncated import truncated_exponential
+
+ch.manual_seed(0)
+
+# Observed only above 1; the fit is never told so.
+population = torch.distributions.Exponential(ch.tensor([1.0])).sample([20000])
+S = population[population[:, 0] > 1.0][:5000]
+
+model = truncated_exponential.TruncatedExponential(None)
+model.fit(S)
+
+rate = model.avg_rate_
+# The learned set, as a membership oracle.
+inside = model.truncation_set_(ch.tensor([[0.5], [2.0]]))
+```
+
+The [multivariate normal](/truncated-multivariate-normal) has a second route
+for an unknown set, the Hermite expansion of Kontonis, Tzamos and Zampetakis
+(2019), which is its default; `method="l1"` selects the route above instead.

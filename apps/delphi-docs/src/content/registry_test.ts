@@ -47,6 +47,53 @@ describe('registry', () => {
     );
   });
 
+  it('orders the tabs, with Concepts after Get started', () => {
+    expect(PARTS.map(part => part.title)).toEqual([
+      'Get started',
+      'Concepts',
+      'Distributions',
+      'Stats',
+      'Transformations',
+      'Learning',
+      'PU learning',
+      'Torchnomials',
+      'Core',
+      'Developer notes',
+      'Citing',
+    ]);
+  });
+
+  it('names every truncated class "Truncated <model>"', () => {
+    const titles = CLASS_PAGES.filter(page =>
+      page.className.startsWith('Truncated'),
+    ).map(page => page.title);
+    expect(titles.filter(title => !title.startsWith('Truncated '))).toEqual([]);
+    expect(classPage('TruncatedBeta')?.title).toBe('Truncated Beta');
+    expect(classPage('TruncatedLQR')?.title).toBe('Truncated LQR');
+    expect(classPage('L1Regression')?.title).toBe('L1 Regression');
+  });
+
+  it('heads the sections of parts with subpackages, such as Truncated', () => {
+    const distributions = PARTS.find(part => part.id === 'distributions');
+    expect(distributions?.titleSections).toBe(true);
+    expect(distributions?.sections.map(section => section.title)).toEqual([
+      'Truncated',
+    ]);
+  });
+
+  it('opens PU learning with learning the truncation set', () => {
+    const pu = PARTS.find(part => part.id === 'pu-learning');
+    expect(pu?.sections[0].pages[0].slug).toBe('learning-the-truncation-set');
+  });
+
+  it('lists models before the bases they build on', () => {
+    const stats = PARTS.find(part => part.id === 'stats');
+    const truncated = stats?.sections[0].pages.map(page => page.slug) ?? [];
+    expect(truncated.indexOf('truncated-binary-regression')).toBeGreaterThan(
+      truncated.indexOf('truncated-probit-regression'),
+    );
+  });
+
   it('resolves every class page in the manifest', () => {
     expect(CLASS_PAGES.filter(page => !classDoc(page.key))).toEqual([]);
   });
