@@ -143,15 +143,26 @@ export function projectedReturns(card: Card): ProjectedReturns {
   };
 }
 
-/** A rating's band, which colors it. */
-export type RatingBand =
-  'excellent' | 'good' | 'average' | 'below-average' | 'poor';
+/** A rating's band, which colors it and picks its icon. */
+export type RatingBand = 'high' | 'mid' | 'low';
 
-/** The band of a rating out of 10. */
+/** The lowest rating in the high band. */
+export const HIGH_RATING = 7;
+/** The lowest rating in the mid band. */
+export const MID_RATING = 5;
+
+/** The band of a rating out of 10: 7 and up, 5 to 6.9, or under 5. */
 export function ratingBand(rating: number): RatingBand {
-  if (rating >= 8) return 'excellent';
-  if (rating >= 7) return 'good';
-  if (rating >= 5) return 'average';
-  if (rating >= 3) return 'below-average';
-  return 'poor';
+  if (rating >= HIGH_RATING) return 'high';
+  if (rating >= MID_RATING) return 'mid';
+  return 'low';
 }
+
+/** Each band's icon and what it says about the card. */
+export const RATING_ICONS: Readonly<
+  Record<RatingBand, {readonly icon: string; readonly label: string}>
+> = {
+  high: {icon: '🔥', label: 'A great card'},
+  mid: {icon: '👊', label: 'A decent card'},
+  low: {icon: '💤', label: 'A dull card'},
+};

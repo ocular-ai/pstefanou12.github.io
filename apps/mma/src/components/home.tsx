@@ -1,6 +1,6 @@
 /**
- * @fileoverview The index: every recap and preview, newest first, and the
- * best-rated cards.
+ * @fileoverview The index: upcoming cards (previews without a recap yet),
+ * then every recapped card by year, newest first, beside the best-rated.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -13,6 +13,7 @@ import {ratingBand} from '../data/betting';
 import {CARDS, displayTitle} from '../data/cards';
 import type {Card} from '../data/cards';
 import {EventTile} from './event_tile';
+import {RatingIcon} from './rating_bar';
 
 /** How many cards the top-rated table ranks. */
 export const TOP_RATED_COUNT = 10;
@@ -49,7 +50,8 @@ function TopRated() {
             <tr key={card.id}>
               <td className="num">{i + 1}</td>
               <td className={`num rating-${ratingBand(card.rating ?? 0)}`}>
-                {card.rating?.toFixed(1)}
+                {card.rating?.toFixed(1)}{' '}
+                <RatingIcon rating={card.rating ?? 0} />
               </td>
               <td>
                 <Link to={eventPath('recap', card.id)}>
@@ -64,15 +66,54 @@ function TopRated() {
   );
 }
 
-function Shelf({kind, title}: {kind: EventKind; title: string}) {
+/** The cards with a preview and no recap yet, soonest first. */
+export function upcoming(cards: readonly Card[]): Card[] {
+  return cards
+    .filter(card => hasPage('preview', card.id) && !hasPage('recap', card.id))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Recapped cards grouped by year, newest first. */
+export function recapsByYear(
+  cards: readonly Card[],
+): Array<[year: string, cards: Card[]]> {
+  const years = new Map<string, Card[]>();
+  for (const card of cardsWithPage(cards, 'recap')) {
+    const year = card.date.slice(0, 4);
+    years.set(year, [...(years.get(year) ?? []), card]);
+  }
+  return [...years];
+}
+
+function Upcoming() {
+  const cards = upcoming(CARDS);
+  if (cards.length === 0) return null;
   return (
-    <section className="shelf" aria-labelledby={`${kind}s`}>
-      <h2 id={`${kind}s`}>{title}</h2>
-      <div className="shelf-row">
-        {cardsWithPage(CARDS, kind).map(card => (
-          <EventTile key={card.id} card={card} kind={kind} />
+    <section className="shelf" aria-labelledby="upcoming">
+      <h2 id="upcoming">Upcoming cards</h2>
+      <div className="tile-grid">
+        {cards.map(card => (
+          <EventTile key={card.id} card={card} />
         ))}
       </div>
+    </section>
+  );
+}
+
+function Recaps() {
+  return (
+    <section className="shelf" aria-labelledby="recaps">
+      <h2 id="recaps">Card recaps</h2>
+      {recapsByYear(CARDS).map(([year, cards]) => (
+        <section key={year} className="year" aria-labelledby={`year-${year}`}>
+          <h3 id={`year-${year}`}>{year}</h3>
+          <div className="tile-grid">
+            {cards.map(card => (
+              <EventTile key={card.id} card={card} />
+            ))}
+          </div>
+        </section>
+      ))}
     </section>
   );
 }
@@ -83,8 +124,8 @@ export function Home() {
     <div className="home">
       <div className="home-main">
         <h1 className="visually-hidden">hardcore.MMA</h1>
-        <Shelf kind="recap" title="UFC card recaps" />
-        <Shelf kind="preview" title="UFC card previews" />
+        <Upcoming />
+        <Recaps />
       </div>
       <TopRated />
     </div>

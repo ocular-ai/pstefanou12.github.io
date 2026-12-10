@@ -16,9 +16,11 @@ import {Link, Outlet} from 'react-router-dom';
 
 import {CARDS} from '../data/cards';
 import {eventSearchEntries} from '../data/search';
+import {upcoming} from './home';
 
 const BRAND = {name: 'hardcore.MMA', logoSrc: 'img/hardcore_mma.png'};
 const SEARCH_ENTRIES = eventSearchEntries(CARDS);
+const HAS_UPCOMING = upcoming(CARDS).length > 0;
 
 /** The page frame every route renders inside. */
 export function MmaShell() {
@@ -33,9 +35,11 @@ export function MmaShell() {
             <Link className="part-tab" to={{pathname: '/', hash: 'recaps'}}>
               Recaps
             </Link>
-            <Link className="part-tab" to={{pathname: '/', hash: 'previews'}}>
-              Previews
-            </Link>
+            {HAS_UPCOMING && (
+              <Link className="part-tab" to={{pathname: '/', hash: 'upcoming'}}>
+                Upcoming
+              </Link>
+            )}
           </nav>
         }
         search={<SearchBox entries={SEARCH_ENTRIES} label="Search events" />}
