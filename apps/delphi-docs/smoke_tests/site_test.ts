@@ -179,34 +179,65 @@ test('a stored theme is applied before the app loads', async ({page}) => {
 
 test('the palette carries from the docs to hardcore.MMA', async ({page}) => {
   await page.goto('delphi/');
-  await page
-    .getByRole('button', {name: 'Switch to the Dracula palette'})
-    .click();
+  await page.getByRole('button', {name: 'Color palette'}).click();
+  await page.getByRole('menuitemradio', {name: 'Dracula'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'dracula');
   await page.goto('mma/');
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'dracula');
 });
 
-test('the sidebar collapses to the logo and is remembered', async ({
+test('collapsing the sidebar swaps the navbar name for the logo', async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, 'The sidebar is a drawer on phones.');
   await page.goto('delphi/#/truncated-beta');
-  const sidebar = page.locator('.sidebar');
-  await expect(sidebar.locator('.sidebar-title')).toHaveText('delphi.ai');
-  await sidebar.getByRole('button', {name: 'Collapse navigation'}).click();
-  const expand = sidebar.getByRole('button', {name: 'Expand navigation'});
-  await expect(expand.locator('img')).toBeVisible();
+  const brand = page.locator('.topbar .brand');
+  await expect(brand.locator('.brand-name')).toHaveText('delphi.ai');
+  await expect(brand.locator('.brand-logo')).toHaveCount(0);
+
+  await page.getByRole('button', {name: 'Collapse navigation'}).click();
+  await expect(brand.locator('.brand-name')).toHaveCount(0);
+  const logo = brand.locator('.brand-logo');
+  await expect(logo).toBeVisible();
   expect(
-    await expand
-      .locator('img')
-      .evaluate(img => (img as HTMLImageElement).naturalWidth),
+    await logo.evaluate(img => (img as HTMLImageElement).naturalWidth),
   ).toBeGreaterThan(0);
+
+  // Remembered on the next visit.
   await page.reload();
+  const expand = page.getByRole('button', {name: 'Expand navigation'});
   await expect(expand).toBeVisible();
   await expand.click();
+  await expect(brand.locator('.brand-name')).toHaveText('delphi.ai');
   await expect(
-    sidebar.getByRole('link', {name: 'Truncated Beta', exact: true}),
+    page
+      .locator('.sidebar')
+      .getByRole('link', {name: 'Truncated Beta', exact: true}),
   ).toBeVisible();
+});
+
+test('hovering Distributions lists its Truncated section', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The navbar tabs are hidden on phones.');
+  await page.goto('delphi/');
+  await page.locator('.part-tab', {hasText: 'Distributions'}).hover();
+  await expect(
+    page.getByRole('group', {name: 'Distributions sections'}).getByRole('link'),
+  ).toHaveText(['Truncated']);
+});
+
+test('a model page shows its example after the API reference', async ({
+  page,
+}) => {
+  await page.goto('delphi/#/truncated-probit-regression');
+  const order = await page
+    .locator('h2')
+    .evaluateAll(headings => headings.map(h => h.id));
+  expect(order.indexOf('example')).toBeGreaterThan(
+    order.indexOf('api-reference'),
+  );
+  expect(order.indexOf('example')).toBeLessThan(order.indexOf('references'));
 });
