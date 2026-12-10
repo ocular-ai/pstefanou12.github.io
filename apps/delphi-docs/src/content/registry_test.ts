@@ -176,6 +176,18 @@ describe('registry', () => {
     expect(missing).toEqual([]);
   });
 
+  it('shows unknown truncation in every truncated distribution example', () => {
+    const missing = Object.entries(EXAMPLES)
+      .filter(([, code]) => code.includes('distributions.truncated'))
+      .filter(
+        ([, code]) =>
+          !code.includes('(None') &&
+          !code.includes('does not work for this family'),
+      )
+      .map(([name]) => name);
+    expect(missing).toEqual([]);
+  });
+
   it('only has examples for class pages', () => {
     expect(Object.keys(EXAMPLES).filter(name => !classPage(name))).toEqual([]);
   });
