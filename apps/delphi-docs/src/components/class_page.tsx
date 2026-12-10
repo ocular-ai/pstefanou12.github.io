@@ -16,6 +16,7 @@ import {Link} from 'react-router-dom';
 
 import {classDoc, configDoc} from '../api';
 import type {ClassDoc} from '../api';
+import {EXAMPLES} from '../content/examples';
 import {MDX} from '../content/mdx';
 import {papersOf} from '../content/papers';
 import {NAV} from '../content/registry';
@@ -143,6 +144,7 @@ export function ClassPage({entry}: ClassPageProps) {
     );
   }
   const load = MDX.classes[doc.name];
+  const example = EXAMPLES[doc.name];
   const papers = papersOf(doc);
 
   return (
@@ -159,7 +161,7 @@ export function ClassPage({entry}: ClassPageProps) {
         {doc.abstract && <span className="badge">abstract base class</span>}
       </div>
 
-      {!doc.abstract && (
+      {!doc.abstract && !example && (
         <CodeBlock>
           <code className="language-python">{usageSnippet(doc)}</code>
         </CodeBlock>
@@ -176,6 +178,17 @@ export function ClassPage({entry}: ClassPageProps) {
         <ExponentialFamilyMethod className={doc.name} />
       )}
       {load && <MdxBody load={load} />}
+
+      {example && (
+        <>
+          <SectionHeading level={2} id="example">
+            Example
+          </SectionHeading>
+          <CodeBlock>
+            <code className="language-python">{example}</code>
+          </CodeBlock>
+        </>
+      )}
 
       <ApiReference doc={doc} />
 

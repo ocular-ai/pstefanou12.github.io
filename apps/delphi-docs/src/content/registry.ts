@@ -112,6 +112,7 @@ const CLASS_TITLES: Readonly<Record<string, string>> = {
  * not models to fit; they are listed after the models.
  */
 const INTERMEDIATE_BASES: ReadonlySet<string> = new Set([
+  'LinearModel',
   'TruncatedBinaryRegression',
 ]);
 function guide(slug: string, title: string, summary: string): GuideEntry {
@@ -218,6 +219,11 @@ const PART_SPECS: readonly PartSpec[] = [
         'Adding a model',
         'What a new model needs, the code style, and how it is reviewed.',
       ),
+      guide(
+        'tooling',
+        'Tooling',
+        'The just recipes, and the tools behind them: ruff, pylint, mypy, pytest.',
+      ),
     ],
   },
   {
@@ -276,7 +282,8 @@ function byTitle(a: ClassEntry, b: ClassEntry): number {
   return a.title.localeCompare(b.title, 'en', {sensitivity: 'base'});
 }
 
-function isBase(doc: ClassDoc): boolean {
+/** Whether a class is a base other models build on, not one to fit. */
+export function isBase(doc: ClassDoc): boolean {
   return doc.abstract || INTERMEDIATE_BASES.has(doc.name);
 }
 

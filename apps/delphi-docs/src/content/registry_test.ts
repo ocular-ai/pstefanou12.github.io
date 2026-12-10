@@ -12,8 +12,9 @@ import {fileURLToPath} from 'node:url';
 import {describe, expect, it} from 'vitest';
 
 import {MANIFEST, classDoc, packageDoc} from '../api';
+import {EXAMPLES} from './examples';
 import {PAPERS, pagesCiting} from './papers';
-import {CLASS_PAGES, PAGES, PARTS, classPage} from './registry';
+import {CLASS_PAGES, PAGES, PARTS, classPage, isBase} from './registry';
 import type {MdxFolder} from './mdx';
 
 const CONTENT_DIR = fileURLToPath(new URL('.', import.meta.url));
@@ -149,6 +150,34 @@ describe('registry', () => {
         .map(name => `${path} → ${name}`),
     );
     expect(missing).toEqual([]);
+  });
+
+  it('shows an example on every model page', () => {
+    // TruncatedLQR has no working test in delphi.ai to base one on.
+    const exempt = new Set(['TruncatedLQR']);
+    const mdxExample = (name: string) => {
+      try {
+        const text = readFileSync(`${CONTENT_DIR}/classes/${name}.mdx`, 'utf8');
+        return text.includes('```python');
+      } catch {
+        return false;
+      }
+    };
+    const missing = CLASS_PAGES.filter(page => {
+      const doc = classDoc(page.key);
+      return (
+        doc &&
+        !isBase(doc) &&
+        !exempt.has(doc.name) &&
+        !EXAMPLES[doc.name] &&
+        !mdxExample(doc.name)
+      );
+    }).map(page => page.className);
+    expect(missing).toEqual([]);
+  });
+
+  it('only has examples for class pages', () => {
+    expect(Object.keys(EXAMPLES).filter(name => !classPage(name))).toEqual([]);
   });
 
   it('cites every paper from at least one page', () => {
