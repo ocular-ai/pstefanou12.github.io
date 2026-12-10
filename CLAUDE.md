@@ -7,7 +7,7 @@ skills under `.claude/skills/`.
 
 ## Layout
 
-The site is moving from hand-written HTML to React, one app at a time.
+Every page of the site is a React app on the shared packages.
 
 | Path | What it is |
 |---|---|
@@ -15,7 +15,7 @@ The site is moving from hand-written HTML to React, one app at a time.
 | `ocular-components/` | Shared React: the navbar, footer, search, theme, docs shell, prose components, and the apps' Vite plugins. |
 | `apps/delphi-docs/` | The delphi.ai documentation, served at `/delphi/`. |
 | `apps/mma/` | hardcore.MMA, served at `/mma/`, with its data and Python scrapers. |
-| `index.html`, `css/`, `js/` | The homepage, not yet migrated; served as it is. |
+| `apps/home/` | The homepage, served at the site root. |
 
 Anything two apps could use goes in `ocular-components/` or
 `ocular-styles/`, not in an app. Before writing a component or a style,
@@ -27,7 +27,7 @@ Everything runs through `just` (see `just --list`):
 
 ```bash
 just install     # npm ci
-just dev [app]   # one app with hot reload: delphi-docs (default) or mma
+just dev [app]   # one app with hot reload: delphi-docs (default), mma or home
 just check       # lint (gts + file headers), typecheck, unit tests (+ Python)
 just smoke       # build _site/ and run the browser smoke test
 just preview     # serve _site/, exactly what Pages deploys

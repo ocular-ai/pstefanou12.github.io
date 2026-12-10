@@ -14,15 +14,13 @@ const fileHeader = require('./tools/eslint/file_header_rule.js');
 
 module.exports = [
   {
-    // Build output, generated code, and code that predates the style rule
-    // (js/), which adopts it when next changed.
+    // Build output and generated code.
     ignores: [
       '**/node_modules/',
       '**/dist/',
       '**/generated/',
       '_site/',
       '_serve/',
-      'js/',
     ],
   },
   ...gts,
@@ -36,12 +34,7 @@ module.exports = [
     rules: {'pat/file-header': 'error'},
   },
   {
-    files: [
-      'ocular-components/**/*.{ts,tsx}',
-      'apps/**/*.{ts,tsx}',
-      '*.ts',
-      'smoke_tests/**/*.ts',
-    ],
+    files: ['ocular-components/**/*.{ts,tsx}', 'apps/**/*.{ts,tsx}', '*.ts'],
     languageOptions: {
       parserOptions: {
         ecmaFeatures: {jsx: true},

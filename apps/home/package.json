@@ -1,0 +1,17 @@
+{
+  "name": "home",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The homepage of pstefanou12.github.io, served at the site root.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
+    "test": "vitest run --configLoader runner",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "ocular-components": "*",
+    "ocular-styles": "*"
+  }
+}

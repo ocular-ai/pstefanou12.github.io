@@ -7,9 +7,6 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 set positional-arguments
 
-# Static pages served as they are, beside the built React apps.
-static := "index.html css img js resources"
-
 # List the recipes.
 default:
     @just --list
@@ -18,7 +15,7 @@ default:
 install:
     npm ci
 
-# Serve one app with hot reload: delphi-docs (default) or mma.
+# Serve one app with hot reload: delphi-docs (default), mma or home.
 dev app="delphi-docs":
     npm run dev -w "{{app}}"
 
@@ -28,12 +25,11 @@ build:
 
 # Assemble _site/, exactly what GitHub Pages serves.
 site: build
-    rm -rf _site && mkdir _site
-    cp -r {{static}} _site/
+    rm -rf _site && cp -r apps/home/dist _site
     cp -r apps/delphi-docs/dist _site/delphi
     cp -r apps/mma/dist _site/mma
 
-# Serve _site/ at http://localhost:8000/ (the docs at /delphi/, MMA at /mma/).
+# Serve _site/ at http://localhost:8000/ (the homepage at /, the docs at /delphi/, MMA at /mma/).
 preview port="8000": site
     python3 -m http.server "{{port}}" -d _site
 
