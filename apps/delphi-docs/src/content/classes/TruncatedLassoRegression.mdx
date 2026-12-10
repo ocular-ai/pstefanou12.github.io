@@ -1,41 +1,37 @@
+## Model
+
+The [truncated linear regression](/truncated-linear-regression) model,
+$y = w^\top x + b + \varepsilon$ observed only where `phi` admits $y$, in
+high dimensions: many features, few of which matter. When $w$ has only $k$
+nonzero coefficients, it can be recovered from about $k \log d$ samples,
+fewer than the $d$ dimensions, as the
+[lasso](https://en.wikipedia.org/wiki/Lasso_(statistics)) does without
+truncation.
+
 ## Method
 
-`TruncatedLassoRegression` fits a $k$-sparse $w$ from fewer samples than
-dimensions, Daskalakis, Rohatgi and Zampetakis (2020): it minimizes the
-truncated NLL plus $\lambda \lVert w \rVert_1$ by projected SGD, one sample per
-step, kept in
+Daskalakis, Rohatgi and Zampetakis (2020) add the lasso's $\ell_1$ penalty to
+the truncated negative log-likelihood $\ell(w)$ of
+[truncated linear regression](/truncated-linear-regression#method), with the
+noise variance known:
+
+$$
+\min_w \; \ell(w) + \lambda \lVert w \rVert_1,
+\qquad \lambda = c \sqrt{\log(d) / n}.
+$$
+
+It is minimized by projected SGD, one sample per step: the step is
+$x_j (z - y_j) + \lambda \operatorname{sign}(w)$, for a sample $j$ and a
+response $z \sim \mathcal{N}(w^\top x_j, 1)$ drawn from the model and kept
+only if `phi` admits it. The iterates stay in
 
 $$
 E_r = \{ w : \lVert X w + b - y \rVert_2 \le r \sqrt{n} \},
 $$
 
-from the smallest-$\ell_1$ point of $E_r$, averaging the iterates. The noise
-variance must be known, and the intercept is not penalized.
-
-## Example
-
-```python
-import torch as ch
-
-from delphi.stats.truncated import truncated_lasso_regression
-
-w = ch.zeros(1000, 1)
-w[:5] = 1.0
-X = ch.randn(2000, 1000)
-y = X @ w + ch.randn(2000, 1)
-
-
-def phi(z):
-    return z.abs() < 4.0
-
-
-kept = phi(y).flatten()
-model = truncated_lasso_regression.TruncatedLassoRegression(
-    phi, kept.float().mean().item(), noise_var=1.0, fit_intercept=False
-)
-model.fit(X[kept][:400], y[kept][:400])
-model.coef_.abs().topk(5).indices
-```
+the weights that fit the observed responses about as well as the truth
+does, starting from the smallest-$\ell_1$ point of $E_r$, and are averaged.
+The intercept is not penalized.
 
 ## Arguments in practice
 

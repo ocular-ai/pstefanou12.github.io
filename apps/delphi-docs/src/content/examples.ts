@@ -903,4 +903,98 @@ model = truncated_logistic_regression.TruncatedLogisticRegression(phi)
 model.fit(X, y)
 print(model.avg_coef_, model.avg_intercept_)
 `,
+  TruncatedLassoRegression: `import torch as ch
+
+from delphi.stats.truncated import truncated_lasso_regression
+
+ch.manual_seed(0)
+
+w = ch.zeros(1000, 1)
+w[:5] = 1.0
+X = ch.randn(2000, 1000)
+y = X @ w + ch.randn(2000, 1)
+
+
+def phi(z):
+    return z.abs() < 4.0
+
+
+kept = phi(y).flatten()
+model = truncated_lasso_regression.TruncatedLassoRegression(
+    phi, kept.float().mean().item(), noise_var=1.0, fit_intercept=False
+)
+model.fit(X[kept][:400], y[kept][:400])
+print(model.coef_.abs().topk(5).indices)
+`,
+  TruncatedLinearRegression: `import torch as ch
+
+from delphi.stats.truncated import truncated_linear_regression
+
+ch.manual_seed(0)
+
+X = ch.randn(20000, 10)
+y = X @ ch.ones(10, 1) + 0.5 + ch.randn(20000, 1)
+
+
+def phi(z):
+    return z > 4.0
+
+
+kept = phi(y).flatten()
+model = truncated_linear_regression.TruncatedLinearRegression(
+    phi, kept.float().mean().item(), noise_var=1.0
+)
+model.fit(X[kept], y[kept])
+print(model.coef_, model.intercept_)
+intervals = model.confidence_intervals(level=0.95)
+print(intervals.coef.lower, intervals.coef.upper)
+print(model.summary())
+`,
+  TruncatedMultinomialLogisticRegression: `import torch as ch
+import torch.nn.functional
+
+from delphi.stats.truncated import truncated_multinomial_logistic_regression
+
+ch.manual_seed(0)
+
+X = ch.randn(20000, 10)
+coef = ch.randn(2, 10) / 3.0
+logits = torch.nn.functional.pad(X @ coef.T + 0.5, (1, 0))
+z = logits + ch.distributions.Gumbel(0.0, 1.0).sample(logits.shape)
+
+
+def phi(z):
+    """Keep the hard samples: those whose top two latents are close."""
+    top = z.topk(2, dim=-1).values
+    return top[..., 0] - top[..., 1] < 0.8
+
+
+kept = phi(z)
+y = z.argmax(1, keepdim=True)
+model = truncated_multinomial_logistic_regression.TruncatedMultinomialLogisticRegression(phi)
+model.fit(X[kept], y[kept])
+print(model.coef_, model.intercept_)
+print(model.predict_proba(X[:5]))
+`,
+  TruncatedProbitRegression: `import torch as ch
+
+from delphi.stats.truncated import truncated_probit_regression
+
+ch.manual_seed(0)
+
+X = ch.randn(20000, 10)
+z = X @ ch.ones(10, 1) / 3.0 + 0.5 + ch.randn(20000, 1)
+
+
+def phi(z):
+    return z > -1.0
+
+
+kept = phi(z).flatten()
+y = (z >= 0).float()
+model = truncated_probit_regression.TruncatedProbitRegression(phi)
+model.fit(X[kept], y[kept])
+print(model.coef_, model.intercept_)
+print(model.predict_proba(X[:5]))
+`,
 };

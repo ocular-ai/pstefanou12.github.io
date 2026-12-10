@@ -179,6 +179,8 @@ export function ClassPage({entry}: ClassPageProps) {
       )}
       {load && <MdxBody load={load} />}
 
+      <ApiReference doc={doc} />
+
       {example && (
         <>
           <SectionHeading level={2} id="example">
@@ -189,8 +191,6 @@ export function ClassPage({entry}: ClassPageProps) {
           </CodeBlock>
         </>
       )}
-
-      <ApiReference doc={doc} />
 
       {papers.length > 0 && (
         <>

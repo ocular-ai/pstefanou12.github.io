@@ -1,8 +1,18 @@
 ## Model
 
-Labels $y = \mathbf{1}\{w^\top x + b + \varepsilon \ge 0\}$ with
-$\varepsilon \sim \mathrm{Logistic}(0, 1)$, kept only where `phi` admits the
-latent $w^\top x + b + \varepsilon$. It shares its arguments, sampler and
-projection set with [probit regression](/truncated-probit-regression), which
-has a worked example and a discussion of what truncation does to a naive
-classifier.
+[Logistic regression](https://en.wikipedia.org/wiki/Logistic_regression)
+written as a latent-variable model: the latent
+$z = w^\top x + b + \varepsilon$, with $\varepsilon \sim \mathrm{Logistic}(0, 1)$,
+labels the sample $y = \mathbf{1}\{z \ge 0\}$, so that without truncation
+$P(y = 1 \mid x) = \sigma(w^\top x + b)$, the logistic sigmoid. Here the
+pair $(x, y)$ is kept only if `phi` admits the latent $z$.
+
+## Method
+
+The same as [truncated probit regression](/truncated-probit-regression#method),
+Ilyas, Zampetakis and Daskalakis (2020), with the logistic noise in place of
+the Gaussian: maximize each label's likelihood given that its sample was
+kept, by projected SGD from the untruncated logistic fit, kept in the set
+$R_\alpha$ of weights where every sample keeps mass on both labels, then
+refined by Newton steps. The [probit page](/truncated-probit-regression#what-truncation-costs-a-classifier)
+discusses what truncation does to a classifier fit naively.

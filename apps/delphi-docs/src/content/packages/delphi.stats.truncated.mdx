@@ -1,5 +1,21 @@
-Regression, classification and control from samples kept only when the
-response, or a latent variable, lands in a set. Pass the set as a membership
-oracle `phi`; see [Truncation](/truncation). The regressions and classifiers
-are linear models underneath, fit by projected SGD on their truncated
-likelihood, and expose `coef_` and `intercept_` at every iterate.
+Regression and classification from samples kept only when the response, or
+a hidden latent score, lands in a set: the set is passed as a membership
+oracle `phi` (see [Truncation](/truncation)). Fitting as if nothing were
+missing is biased, and stays biased however many samples you have.
+
+Every model here maximizes the likelihood of the sample *as it was
+observed*: each observation's likelihood renormalized by the chance of being
+observed at all. The renormalizing terms are estimated by sampling from the
+model and asking `phi`, so a model never needs the set's shape. The
+likelihood is minimized by projected SGD, kept in a set where it is well
+behaved, and refined by Newton steps; every model exposes `coef_` and
+`intercept_` at each iterate (`avg_`, `ema_`, `final_`, `best_`), and
+`summary()` reports the fit.
+
+| Model | Observes | Paper |
+|---|---|---|
+| [Linear regression](/truncated-linear-regression) | the response $y$, with known or unknown noise variance, or a dynamical system's states | Daskalakis et al. (2019); Daskalakis, Stefanou, Yao and Zampetakis (2021); Plevrakis (2021) |
+| [Lasso regression](/truncated-lasso-regression) | the response, with sparse weights in high dimensions | Daskalakis, Rohatgi and Zampetakis (2020) |
+| [Probit](/truncated-probit-regression), [logistic](/truncated-logistic-regression) regression | a binary label's latent score | Ilyas, Zampetakis and Daskalakis (2020) |
+| [Multinomial logistic regression](/truncated-multinomial-logistic-regression) | $K$ labels' latent scores | delphi.ai's extension of the binary case |
+| [LQR](/truncated-lqr) | a controlled linear system's states | |

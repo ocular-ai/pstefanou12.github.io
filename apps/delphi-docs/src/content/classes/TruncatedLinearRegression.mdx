@@ -1,40 +1,47 @@
 ## Model
 
-A linear model $y = w^\top x + b + \varepsilon$, $\varepsilon \sim \mathcal{N}(0, \sigma^2)$,
-observed only where `phi(y)` admits the response. Least squares on such a
-sample is biased toward the set. The variant follows the arguments:
+A linear model $y = w^\top x + b + \varepsilon$, with
+$\varepsilon \sim \mathcal{N}(0, \sigma^2)$, where a pair $(x, y)$ is
+observed only if `phi` admits the response $y$. Points whose response falls
+outside the set are not in the sample at all.
 
-| you pass | fits | paper |
+## Why least squares fails
+
+Truncation removes points by their response, which depends on the noise.
+Among the points you keep, the noise is no longer mean zero given $x$: with
+the set $y > c$, the kept points at a given $x$ are those whose noise was
+pushed up. [Ordinary least squares](https://en.wikipedia.org/wiki/Ordinary_least_squares)
+then flattens the slope and lifts the intercept, and more samples do not
+help: the bias stays.
+
+## Method
+
+delphi.ai maximizes the likelihood of the sample *as it was observed*: each
+response's density, renormalized by the chance that a response at that $x$
+lands in the set. With $\mu_i = w^\top x_i + b$, the truncated negative
+log-likelihood is
+
+$$
+\ell(w, b) = \frac{1}{n}\sum_{i=1}^n \Big( \frac{(y_i - \mu_i)^2}{2\sigma^2}
++ \log P_{z \sim \mathcal{N}(\mu_i, \sigma^2)}(z \in S) \Big),
+$$
+
+which is convex. Its gradient compares each observed response with the
+response the model expects *given that it was observed*,
+
+$$
+\nabla_w \ell = \frac{1}{n\sigma^2}\sum_i x_i \big(\mathbb{E}[z \mid z \in S,\, \mu_i] - y_i\big),
+$$
+
+and the conditional expectation is estimated by sampling $z$ from the
+model and keeping the draws `phi` admits. So the fit needs only membership
+queries to the set, never its shape.
+
+| You pass | Fits | Algorithm |
 |---|---|---|
-| `noise_var` | $w, b$ with $\sigma^2$ known | Daskalakis et al. (2019) |
-| `noise_var=None` | $w, b$ and $\sigma^2$, in the natural parameters $(w / \sigma^2, 1 / \sigma^2)$ | Daskalakis, Stefanou, Yao, Zampetakis (2021) |
-| `dependent=True` | a linear dynamical system $x_{t+1} = A x_t + b + w_t$ from one trajectory | |
-
-## Example
-
-```python
-import torch as ch
-
-from delphi.stats.truncated import truncated_linear_regression
-
-X = ch.randn(20000, 10)
-y = X @ ch.ones(10, 1) + 0.5 + ch.randn(20000, 1)
-
-
-def phi(z):
-    return z > 4.0
-
-
-kept = phi(y).flatten()
-model = truncated_linear_regression.TruncatedLinearRegression(
-    phi, kept.float().mean().item(), noise_var=1.0
-)
-model.fit(X[kept], y[kept])
-model.coef_, model.intercept_
-intervals = model.confidence_intervals(level=0.95)
-intervals.coef.lower, intervals.coef.upper
-print(model.summary())
-```
+| `noise_var` | $w, b$ with $\sigma^2$ known | Projected SGD on $\ell$, kept in a ball around the least-squares start sized from `alpha` (Daskalakis, Gouleakis, Tzamos and Zampetakis, 2019), then Newton steps to the exact maximizer. |
+| `noise_var=None` | $w, b$ and $\sigma^2$ | The same likelihood in the natural parameters $(v, \lambda) = (w / \sigma^2, 1 / \sigma^2)$, where it stays convex, by projected SGD with averaging (Daskalakis, Stefanou, Yao and Zampetakis, 2021). |
+| `dependent=True` | a linear dynamical system $x_{t+1} = A x_t + b + w_t$ from one trajectory | Least squares on the first pairs for a start and a confidence ellipsoid, then one online second-order step per remaining pair, projected onto it (Plevrakis, 2021). |
 
 ## Arguments in practice
 
