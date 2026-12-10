@@ -27,6 +27,11 @@ export interface NavPart<P extends NavPage = NavPage> {
   readonly id: string;
   readonly title: string;
   readonly summary?: string;
+  /**
+   * Whether the sidebar heads each section with its title. By default only
+   * a part of more than one section does.
+   */
+  readonly titleSections?: boolean;
   readonly sections: ReadonlyArray<NavSection<P>>;
 }
 

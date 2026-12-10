@@ -22,7 +22,7 @@ export interface SidebarProps {
 
 interface SectionProps {
   section: NavSection;
-  /** Shows the section's heading; a part with one section omits it. */
+  /** Shows the section's heading. */
   titled: boolean;
   slug: string;
   activeRef: RefObject<HTMLAnchorElement>;
@@ -84,7 +84,7 @@ interface PartProps {
 }
 
 function SidebarPart({part, slug, activeRef}: PartProps) {
-  const titled = part.sections.length > 1;
+  const titled = part.titleSections ?? part.sections.length > 1;
   return (
     <div className="toc-part">
       <p className="toc-part-title">{part.title}</p>
