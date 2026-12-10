@@ -12,6 +12,7 @@ import {Link} from 'react-router-dom';
 import {ThemeControls} from '../theme/theme_toggle';
 import {GitHubIcon, HomeIcon} from './icons';
 import {SITE_HOME, siteAppHref} from './site_links';
+import type {SiteAppId} from './site_links';
 
 /** What the navbar shows at its left. */
 export interface Brand {
@@ -40,6 +41,8 @@ export interface SiteHeaderProps {
    * collapsed.
    */
   brandDisplay?: 'both' | 'name' | 'logo';
+  /** The app showing the navbar; the homepage has no link home. */
+  siteApp?: SiteAppId;
 }
 
 /** The navbar; its brand links to the app's home route. */
@@ -50,6 +53,7 @@ export function SiteHeader({
   search,
   repositoryUrl,
   brandDisplay = 'both',
+  siteApp,
 }: SiteHeaderProps) {
   const showLogo = brandDisplay !== 'name';
   const showName = brandDisplay !== 'logo' || !brand.logoSrc;
@@ -71,14 +75,16 @@ export function SiteHeader({
       {nav}
       <div className="topbar-end">
         {search}
-        <a
-          className="icon-button"
-          href={siteAppHref(SITE_HOME)}
-          aria-label="Site home"
-          title="Site home"
-        >
-          <HomeIcon />
-        </a>
+        {siteApp !== 'home' && (
+          <a
+            className="icon-button"
+            href={siteAppHref(SITE_HOME, siteApp)}
+            aria-label="Site home"
+            title="Site home"
+          >
+            <HomeIcon />
+          </a>
+        )}
         {repositoryUrl && (
           <a
             className="icon-button"
@@ -90,7 +96,9 @@ export function SiteHeader({
             <GitHubIcon />
           </a>
         )}
-        <span className="topbar-divider" aria-hidden="true" />
+        {(siteApp !== 'home' || repositoryUrl) && (
+          <span className="topbar-divider" aria-hidden="true" />
+        )}
         <ThemeControls />
       </div>
     </header>

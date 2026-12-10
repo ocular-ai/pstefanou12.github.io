@@ -34,4 +34,14 @@ describe('SiteFooter', () => {
       'aria-current',
     );
   });
+
+  it('links the apps from the homepage, which is the site root', () => {
+    render(<SiteFooter current="home" />);
+    const site = screen.getByRole('navigation', {name: 'Site'});
+    expect(
+      within(site)
+        .getAllByRole('link')
+        .map(link => link.getAttribute('href')),
+    ).toEqual(['./', 'mma/', 'delphi/']);
+  });
 });

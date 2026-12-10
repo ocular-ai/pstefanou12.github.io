@@ -27,6 +27,7 @@ export function MmaShell() {
     <div className="mma">
       <SiteHeader
         brand={BRAND}
+        siteApp="mma"
         nav={
           <nav className="part-tabs" aria-label="Sections">
             <Link className="part-tab" to={{pathname: '/', hash: 'recaps'}}>

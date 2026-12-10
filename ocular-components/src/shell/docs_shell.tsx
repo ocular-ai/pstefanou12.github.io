@@ -56,6 +56,7 @@ export function DocsShell({
     <div className={`shell${sidebar === 'collapsed' ? ' collapsed' : ''}`}>
       <SiteHeader
         brand={brand}
+        siteApp={siteApp}
         // The open sidebar names the app; collapsed, the navbar shows the logo.
         brandDisplay={sidebar === 'collapsed' ? 'logo' : 'name'}
         leading={

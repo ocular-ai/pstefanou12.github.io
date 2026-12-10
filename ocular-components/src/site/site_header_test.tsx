@@ -49,4 +49,9 @@ describe('SiteHeader', () => {
     expect(screen.queryByText('delphi.ai')).toBeNull();
     expect(screen.getByRole('link', {name: 'delphi.ai'})).toBeInTheDocument();
   });
+
+  it('has no link home on the homepage', () => {
+    renderAt(<SiteHeader brand={{name: 'Pat Stefanou'}} siteApp="home" />);
+    expect(screen.queryByRole('link', {name: 'Site home'})).toBeNull();
+  });
 });
