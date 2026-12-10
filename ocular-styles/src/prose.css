@@ -96,3 +96,11 @@
 @media (max-width: 960px) {
   .prose h1 { font-size: 1.7rem; }
 }
+
+/* A docs index as PyTorch lays it out: each part in bold, its sections or
+   pages listed under it. */
+.prose ul.toctree { padding-left: 0; list-style: none; }
+.prose ul.toctree > li { margin: 0 0 14px; }
+.prose .toctree-part { font-weight: 600; }
+.prose ul.toctree ul { margin: 4px 0 0; padding-left: 22px; list-style: disc; }
+.prose ul.toctree ul li { margin: 2px 0; }

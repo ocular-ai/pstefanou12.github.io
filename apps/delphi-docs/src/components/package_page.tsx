@@ -1,6 +1,6 @@
 /**
  * @fileoverview A section's first page: its package's docstring, its own MDX
- * if written, and a card per class.
+ * if written, and a table of its classes, as PyTorch's module pages have.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -8,6 +8,7 @@
 import {
   PrevNext,
   SectionHeading,
+  Table,
   breadcrumb,
   sectionOf,
 } from 'ocular-components';
@@ -45,19 +46,20 @@ export function PackagePage({entry}: PackagePageProps) {
       <SectionHeading level={2} id="classes">
         Classes
       </SectionHeading>
-      <div className="card-grid">
-        {classes.map(page => (
-          <Link key={page.slug} className="card card-link" to={`/${page.slug}`}>
-            <span className="card-title">{page.title}</span>
-            <span className="card-meta">{page.className}</span>
-            {page.summary && (
-              <span className="card-body">
-                <Inline text={page.summary} />
-              </span>
-            )}
-          </Link>
-        ))}
-      </div>
+      <Table className="api-table class-summary">
+        <tbody>
+          {classes.map(page => (
+            <tr key={page.slug}>
+              <td>
+                <Link to={`/${page.slug}`}>
+                  <code>{page.className}</code>
+                </Link>
+              </td>
+              <td>{page.summary && <Inline text={page.summary} />}</td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
       <PrevNext tree={NAV} />
     </article>
   );

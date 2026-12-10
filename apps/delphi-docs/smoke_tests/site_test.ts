@@ -7,12 +7,16 @@
 
 import {expect, test} from '@playwright/test';
 
-test('the docs land on their index with a card per part', async ({page}) => {
+test('the docs land on their index, listing every part', async ({page}) => {
   await page.goto('delphi/');
   await expect(page.getByRole('heading', {level: 1})).toHaveText(
     'delphi.ai documentation',
   );
-  await expect(page.locator('.card').first()).toBeVisible();
+  await expect(page.locator('.toctree-part')).toContainText([
+    'Get started',
+    'Distributions',
+  ]);
+  await expect(page.locator('.card')).toHaveCount(0);
 });
 
 test('a model page renders its API reference', async ({page}) => {
@@ -64,7 +68,7 @@ test('the mobile drawer lists every part', async ({page, isMobile}) => {
 test('a section overview links every class in its package', async ({page}) => {
   await page.goto('delphi/#/distributions-truncated');
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Truncated');
-  await page.locator('a.card-link', {hasText: 'TruncatedPoisson'}).click();
+  await page.locator('.class-summary a', {hasText: 'TruncatedPoisson'}).click();
   await expect(page).toHaveURL(/#\/truncated-poisson$/);
 });
 

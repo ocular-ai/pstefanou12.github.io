@@ -46,7 +46,7 @@ test('the homepage, MMA and docs pages all link to each other', async ({
   await expect(page.getByRole('heading', {level: 1})).toHaveText(
     'delphi.ai documentation',
   );
-  await page.locator('.card-links a').first().click();
+  await page.locator('.toctree ul a').first().click();
   await expect(page).toHaveURL(/\/delphi\/#\/[a-z-]+$/);
   await expect(page.locator('.content h1')).toBeVisible();
 
