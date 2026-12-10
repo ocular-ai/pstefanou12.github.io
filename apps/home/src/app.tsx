@@ -27,20 +27,18 @@ function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({behavior: 'smooth'});
 }
 
-function Greeting() {
-  const {lines, done} = useTypewriter(GREETING);
+interface GreetingProps {
+  text: string;
+  done: boolean;
+}
+
+// The whole first screen: the greeting alone, typed out.
+function Greeting({text, done}: GreetingProps) {
   return (
-    <section className="home-intro" aria-label={GREETING.join(' ')}>
+    <section className="home-intro" aria-label={GREETING[GREETING.length - 1]}>
       <p className="home-greeting" aria-hidden="true">
-        {lines.map((line, i) => (
-          <span key={i} className="home-greeting-line">
-            {line}
-            {i === lines.length - 1 && (
-              <span className={`caret${done ? ' blink' : ''}`}>▋</span>
-            )}
-          </span>
-        ))}
-        {lines.length === 0 && <span className="caret">▋</span>}
+        {text}
+        <span className={`caret${done ? ' blink' : ''}`}>▋</span>
       </p>
     </section>
   );
@@ -58,38 +56,44 @@ function Anchor({link}: {link: LinkTarget}) {
 
 /** The homepage. */
 export function App() {
+  const {text, done} = useTypewriter(GREETING);
   return (
     <div className="home-app">
-      <SiteHeader
-        brand={BRAND}
-        siteApp="home"
-        nav={
-          <nav className="part-tabs" aria-label="Sections">
-            {SECTIONS.map(section => (
-              <button
-                key={section.id}
+      {/* The navbar drops in once the greeting is typed, as it always has. */}
+      <div
+        className={`home-header${done ? ' revealed' : ''}`}
+        aria-hidden={!done}
+      >
+        <SiteHeader
+          brand={BRAND}
+          siteApp="home"
+          nav={
+            <nav className="part-tabs" aria-label="Sections">
+              {SECTIONS.map(section => (
+                <button
+                  key={section.id}
+                  className="part-tab"
+                  onClick={() => {
+                    scrollTo(section.id);
+                  }}
+                >
+                  {section.title}
+                </button>
+              ))}
+              <a
                 className="part-tab"
-                onClick={() => {
-                  scrollTo(section.id);
-                }}
+                href="resources/patroklos_cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {section.title}
-              </button>
-            ))}
-            <a
-              className="part-tab"
-              href="resources/patroklos_cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Resume
-            </a>
-          </nav>
-        }
-      />
+                Resume
+              </a>
+            </nav>
+          }
+        />
+      </div>
+      <Greeting text={text} done={done} />
       <main className="home-main prose">
-        <Greeting />
-
         <section id="about-me" className="home-section">
           <h2>About Me</h2>
           <p>

@@ -82,7 +82,9 @@ test('the homepage greets, themes and links the profiles like every app', async 
 }) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('./');
-  await expect(page.locator('.home-greeting')).toContainText("Hi, I'm Pat.");
+  await expect(page.locator('.home-greeting')).toContainText(
+    'Welcome to my website!',
+  );
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'beige');
   await page.getByRole('button', {name: 'Color palette'}).click();
   await page.getByRole('menuitemradio', {name: 'Dracula'}).click();
@@ -94,5 +96,25 @@ test('the homepage greets, themes and links the profiles like every app', async 
   await expect(page.getByRole('link', {name: 'Resume'})).toHaveAttribute(
     'href',
     'resources/patroklos_cv.pdf',
+  );
+});
+
+test('the greeting fills the first screen alone, then the navbar drops in', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const header = page.locator('.home-header');
+  // While "Hi, I'm Pat." is typed, nothing else is on screen.
+  await expect(page.locator('.home-greeting')).toContainText("Hi, I'm Pat.");
+  await expect(header).toBeHidden();
+  await expect(page.locator('#about-me')).not.toBeInViewport();
+  // "Welcome to my website!" replaces it, and then the navbar appears.
+  await expect(page.locator('.home-greeting')).toHaveText(
+    /^Welcome to my website!/,
+    {timeout: 15000},
+  );
+  await expect(header).toBeVisible();
+  await expect(page.locator('.home-greeting')).not.toContainText(
+    "Hi, I'm Pat.",
   );
 });

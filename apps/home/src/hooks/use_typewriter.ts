@@ -1,6 +1,7 @@
 /**
- * @fileoverview Types lines out one character at a time, as the homepage's
- * greeting does; shows them whole to visitors who prefer reduced motion.
+ * @fileoverview Types lines one at a time, each replacing the last, as the
+ * homepage's greeting does; shows the last line whole to visitors who
+ * prefer reduced motion.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -8,14 +9,16 @@
 import {useEffect, useState} from 'react';
 
 /** The default time between two typed characters. */
-export const TYPE_MS = 90;
-/** The default pause after a line, before the next starts. */
-export const LINE_PAUSE_MS = 900;
+export const TYPE_MS = 110;
+/** The default pause on a finished line before the next replaces it. */
+export const LINE_PAUSE_MS = 1400;
 
-/** What has been typed so far. */
+/** What is on screen. */
 export interface TypewriterState {
-  /** The lines typed so far, the last possibly in part. */
-  readonly lines: readonly string[];
+  /** The current line, typed so far. */
+  readonly text: string;
+  /** Which line is being typed. */
+  readonly line: number;
   readonly done: boolean;
 }
 
@@ -28,41 +31,44 @@ function prefersReducedMotion(): boolean {
   }
 }
 
-/** Returns `lines` as typed so far, advancing on a timer. */
+interface Position {
+  readonly line: number;
+  readonly chars: number;
+}
+
+/**
+ * Returns the line being typed. Each line is typed a character at a time,
+ * holds for `linePauseMs`, then gives way to the next; the last stays.
+ */
 export function useTypewriter(
   lines: readonly string[],
   typeMs = TYPE_MS,
   linePauseMs = LINE_PAUSE_MS,
 ): TypewriterState {
-  // Characters typed so far, across every line.
-  const total = lines.reduce((sum, line) => sum + line.length, 0);
-  const [typed, setTyped] = useState(() =>
-    prefersReducedMotion() ? total : 0,
+  const last = lines.length - 1;
+  const [position, setPosition] = useState<Position>(() =>
+    prefersReducedMotion()
+      ? {line: last, chars: lines[last].length}
+      : {line: 0, chars: 0},
   );
+  const {line, chars} = position;
+  const done = line === last && chars === lines[last].length;
 
   useEffect(() => {
-    if (typed >= total) return;
-    // Pause at the start of every line but the first.
-    let offset = 0;
-    let pause = 0;
-    for (const line of lines) {
-      if (typed === offset && offset > 0) pause = linePauseMs;
-      offset += line.length;
-    }
-    const timer = setTimeout(() => {
-      setTyped(count => count + 1);
-    }, typeMs + pause);
+    if (done) return;
+    const typing = chars < lines[line].length;
+    const timer = setTimeout(
+      () => {
+        setPosition(
+          typing ? {line, chars: chars + 1} : {line: line + 1, chars: 0},
+        );
+      },
+      typing ? typeMs : linePauseMs,
+    );
     return () => {
       clearTimeout(timer);
     };
-  }, [typed, total, lines, typeMs, linePauseMs]);
+  }, [line, chars, done, lines, typeMs, linePauseMs]);
 
-  const shown: string[] = [];
-  let left = typed;
-  for (const line of lines) {
-    if (left <= 0) break;
-    shown.push(line.slice(0, left));
-    left -= line.length;
-  }
-  return {lines: shown, done: typed >= total};
+  return {text: lines[line].slice(0, chars), line, done};
 }

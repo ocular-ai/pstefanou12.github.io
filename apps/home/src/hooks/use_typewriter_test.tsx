@@ -9,7 +9,14 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
 import {useTypewriter} from './use_typewriter';
 
-const LINES = ['Hi', 'there'];
+const LINES = ['Hi', 'yo'];
+
+// Advances one timer at a time: each starts once the last has rendered.
+function step(ms: number) {
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+}
 
 describe('useTypewriter', () => {
   beforeEach(() => {
@@ -22,38 +29,26 @@ describe('useTypewriter', () => {
     vi.unstubAllGlobals();
   });
 
-  it('types a character per step, pausing between lines', () => {
+  it('types each line, holds it, then replaces it with the next', () => {
     const {result} = renderHook(() => useTypewriter(LINES, 10, 100));
-    expect(result.current.lines).toEqual([]);
-    act(() => {
-      vi.advanceTimersByTime(10);
-    });
-    expect(result.current.lines).toEqual(['H']);
-    act(() => {
-      vi.advanceTimersByTime(10);
-    });
-    expect(result.current.lines).toEqual(['Hi']);
-    // The next line waits for the pause.
-    act(() => {
-      vi.advanceTimersByTime(10);
-    });
-    expect(result.current.lines).toEqual(['Hi']);
-    // Each character's timer starts once the last has rendered.
-    act(() => {
-      vi.advanceTimersByTime(100);
-    });
-    expect(result.current.lines).toEqual(['Hi', 't']);
-    for (let i = 0; i < 4; i++) {
-      act(() => {
-        vi.advanceTimersByTime(10);
-      });
-    }
-    expect(result.current).toEqual({lines: ['Hi', 'there'], done: true});
+    expect(result.current.text).toBe('');
+    step(10);
+    expect(result.current.text).toBe('H');
+    step(10);
+    expect(result.current.text).toBe('Hi');
+    // The first line holds for the pause.
+    step(90);
+    expect(result.current).toEqual({text: 'Hi', line: 0, done: false});
+    step(10);
+    expect(result.current).toEqual({text: '', line: 1, done: false});
+    step(10);
+    step(10);
+    expect(result.current).toEqual({text: 'yo', line: 1, done: true});
   });
 
-  it('shows every line at once to visitors who prefer reduced motion', () => {
+  it('shows the last line at once to visitors who prefer reduced motion', () => {
     vi.stubGlobal('matchMedia', () => ({matches: true}));
     const {result} = renderHook(() => useTypewriter(LINES));
-    expect(result.current).toEqual({lines: ['Hi', 'there'], done: true});
+    expect(result.current).toEqual({text: 'yo', line: 1, done: true});
   });
 });

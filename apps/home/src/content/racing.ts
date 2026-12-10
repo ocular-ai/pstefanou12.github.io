@@ -16,6 +16,18 @@ export interface RaceResult {
 /** Every result, most recent first. */
 export const RACES: readonly RaceResult[] = [
   {
+    race: 'California International Marathon 2026',
+    date: '2026-12-06',
+    time: 'DNF',
+  },
+  {
+    race: 'Narragansett Ocean State Rhode Races Half Marathon 2026',
+    date: '2026-10-25',
+    time: '1:12:24',
+  },
+  {race: 'OG Half Marathon 2026', date: '2026-10-18', time: '1:12:24'},
+  {race: 'Boston Marathon 2026', date: '2026-04-20', time: 'DNF'},
+  {
     race: 'California International Marathon 2024',
     date: '2024-12-08',
     time: '2:47:01',
