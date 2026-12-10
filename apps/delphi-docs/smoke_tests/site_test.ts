@@ -32,7 +32,16 @@ test('search finds a model by its class name', async ({page, isMobile}) => {
   await expect(page).toHaveURL(/#\/truncated-poisson$/);
 });
 
+test('the docs start beige in the system mode', async ({page}) => {
+  await page.emulateMedia({colorScheme: 'dark'});
+  await page.goto('delphi/');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-palette', 'beige');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+});
+
 test('the theme toggle switches to light and is remembered', async ({page}) => {
+  await page.emulateMedia({colorScheme: 'dark'});
   await page.goto('delphi/');
   await page.getByRole('button', {name: 'Switch to light theme'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -154,11 +163,50 @@ test('a heading copies a link that reopens at its section', async ({
   await expect(reopened.locator('#hyperparameters')).toBeInViewport();
 });
 
-test('a light theme is applied before the app loads', async ({page}) => {
+test('a stored theme is applied before the app loads', async ({page}) => {
   await page.goto('delphi/');
-  await page.evaluate(() => localStorage.setItem('pat-theme', 'light'));
+  await page.evaluate(() => {
+    localStorage.setItem('pat-theme', 'dark');
+    localStorage.setItem('pat-palette', 'dracula');
+  });
   // Block the app's scripts: only the inline boot script can set the theme.
   await page.route('**/*.js', route => route.abort());
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(html).toHaveAttribute('data-palette', 'dracula');
+});
+
+test('the palette carries from the docs to hardcore.MMA', async ({page}) => {
+  await page.goto('delphi/');
+  await page
+    .getByRole('button', {name: 'Switch to the Dracula palette'})
+    .click();
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'dracula');
+  await page.goto('mma/');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'dracula');
+});
+
+test('the sidebar collapses to the logo and is remembered', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The sidebar is a drawer on phones.');
+  await page.goto('delphi/#/truncated-beta');
+  const sidebar = page.locator('.sidebar');
+  await expect(sidebar.locator('.sidebar-title')).toHaveText('delphi.ai');
+  await sidebar.getByRole('button', {name: 'Collapse navigation'}).click();
+  const expand = sidebar.getByRole('button', {name: 'Expand navigation'});
+  await expect(expand.locator('img')).toBeVisible();
+  expect(
+    await expand
+      .locator('img')
+      .evaluate(img => (img as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
+  await page.reload();
+  await expect(expand).toBeVisible();
+  await expand.click();
+  await expect(
+    sidebar.getByRole('link', {name: 'Truncated Beta', exact: true}),
+  ).toBeVisible();
 });
