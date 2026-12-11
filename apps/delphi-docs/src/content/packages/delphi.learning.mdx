@@ -1,0 +1,12 @@
+`delphi.learning` holds the **learners other estimators build on**: convex
+problems that delphi.ai's models solve as a step, rather than models you fit
+for their own sake.
+
+| Learner | Solves | Used by |
+|---|---|---|
+| [L1 Regression](/l1-regression) | Weighted least absolute deviations and quantile regression, by an interior point method. | [`PolynomialThreshold`](/polynomial-threshold), which learns a truncation set from labels. |
+| [Constrained Regression](/constrained-regression) | L1 regression on reference points, subject to fitting positive points from above. | [`ConstrainedRegressionSet`](/constrained-regression-set), which learns a set from positives only. |
+
+Both are solved to a certified optimum (a duality gap), not by SGD, and are
+run by the same [trainer](/trainer) as every model: each interior point step
+is one of the learner's own updates.

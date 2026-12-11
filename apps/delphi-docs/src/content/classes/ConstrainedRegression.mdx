@@ -1,0 +1,50 @@
+## What it solves
+
+`ConstrainedRegression` is the core step of learning a set from **positive
+samples only**: points $P$ known to lie inside an unknown set, and points
+$U$ drawn from a reference distribution that may fall inside or outside it.
+Lee, Mehrotra and Zampetakis (2026) call it *Constrained Regression*. Over
+the span of a design's columns (in delphi.ai, a polynomial basis), it solves
+
+$$
+\min_c \; \frac{1}{|U|} \sum_{u \in U} \lvert u^\top c \rvert
+\quad \text{subject to} \quad
+\frac{1}{|P|} \sum_{x \in P} \max(1 - x^\top c,\, 0) \le \rho .
+$$
+
+Read it as: find a polynomial that is **at least 1 on almost all of the
+positives** (the constraint, with slack $\rho$) while being **as small as
+possible on the reference** (the objective). Where the reference has mass
+but no positives, the polynomial can be pushed toward 0; where the positives
+are, it cannot. The learned set is then $\{x : p(x) \ge 1 - \sqrt{\rho}\}$,
+which keeps at least a $1 - \sqrt{\rho}$ share of $P$ (their Lemma 4.10).
+
+## How it is solved
+
+The constraint is handled by its Lagrange multiplier $\lambda \ge 0$. For a
+fixed $\lambda$, the Lagrangian
+
+$$
+\frac{1}{|U|} \sum_{U} \lvert u^\top c \rvert
++ \lambda \, \frac{1}{|P|} \sum_{P} \max(1 - x^\top c,\, 0)
+$$
+
+is a weighted [quantile regression](/l1-regression): level $1/2$ with target 0
+on $U$, level 1 with target 1 on $P$, which `L1Regression` solves exactly. At
+$\lambda = 0$ the answer is $c = 0$; at $\lambda = 1/\rho$ the constraint
+already holds. The dual function is concave and piecewise linear in
+$\lambda$, so a **cutting-plane search** on that bracket finds the optimal
+multiplier in a few solves, and the optimum is a convex combination of the
+two fits that meet there. Before solving, the rows are rotated into a basis
+orthonormal under the sample, which keeps the Newton systems well
+conditioned and drops directions the sample cannot see.
+
+| Attribute | Meaning |
+|---|---|
+| `coef_` | The minimizer $c$, shaped `(k,)`. |
+| `objective_` | $\operatorname{mean}_U \lvert u^\top c \rvert$ at `coef_`. |
+| `shortfall_` | $\operatorname{mean}_P \max(1 - x^\top c, 0)$ at `coef_`: at most $\rho$. |
+
+[`ConstrainedRegressionSet`](/constrained-regression-set) wraps it into a
+set learner: it builds the polynomial features, draws the reference, and
+repeats the fit to carve the set out.

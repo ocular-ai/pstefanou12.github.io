@@ -1,0 +1,16 @@
+The [generalized Laguerre polynomials](https://en.wikipedia.org/wiki/Laguerre_polynomials#Generalized_Laguerre_polynomials)
+$L_n^{(a)}$ are orthogonal on $[0, \infty)$ under the law
+$\mathrm{Gamma}(a + 1, 1)$, with density $x^a e^{-x} / \Gamma(a + 1)$. They
+satisfy $L_0^{(a)} = 1$, $L_1^{(a)} = 1 + a - x$ and
+
+$$
+(n + 1) L_{n+1}^{(a)} = (2n + 1 + a - x) L_n^{(a)} - (n + a) L_{n-1}^{(a)},
+\qquad
+\lVert L_n^{(a)} \rVert^2 = \frac{\Gamma(n + a + 1)}{n!\, \Gamma(a + 1)}.
+$$
+
+`alpha` is $a$, above $-1$; the default $a = 0$ gives the Laguerre
+polynomials, orthonormal under $\mathrm{Exp}(1)$. In $d$ variables the
+basis is the products of total degree at most `degree`. They suit data on
+$[0, \infty)$, where a normal weight would put mass on values that cannot
+occur.

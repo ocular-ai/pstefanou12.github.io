@@ -83,15 +83,19 @@ with these house rules:
 
 ## Checks
 
-Install the pre-push hooks once with `just hooks`. On every push they run the
-static checks on the pushed files. Locally, check only what changed:
+Install the pre-push hook once with `just hooks`. On every push it runs
+`just check` on the pushed files. Locally, check only what changed:
 
 ```bash
-just fmt && just lint
-poetry run pylint --errors-only <changed files>
-poetry run mypy <changed files>
+just fmt
+just lint <changed files>
+just check <changed files>
 just test <changed test files> -m "not slow"
 ```
+
+Every command goes through a `just` recipe; you never call Poetry, ruff,
+pylint, mypy or pytest yourself. `just --list` shows them all, and
+[Tooling](/tooling) says what each tool does.
 
 Run the full suite with `just test` when the change reaches code many models
 depend on: `delphi/delphi.py`, `delphi/trainer.py`, `delphi/configs/base.py`, a
@@ -101,7 +105,7 @@ base model or distribution class, or a shared test helper.
 
 1. **Branch and open a pull request** against `master`, describing the model,
    the paper it implements, and what the tests show.
-2. **CI must pass.** It runs `just check` (ruff format, ruff, pylint and mypy
+2. **CI must pass.** It runs `just check` (format check, lint and type check
    over the whole package) and the test suite, minus the slow fits, in four
    parallel groups.
 3. **A maintainer reviews** the model against this page: its place in the

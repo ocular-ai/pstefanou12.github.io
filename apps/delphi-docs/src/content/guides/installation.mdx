@@ -7,9 +7,10 @@ pip install delphi-ai
 
 ## From source
 
-To develop delphi.ai, you also need [Poetry](https://python-poetry.org) and
-[`just`](https://github.com/casey/just). Neither needs a version manager such
-as asdf.
+To develop delphi.ai, you need [`just`](https://github.com/casey/just), which
+runs every step, and [Poetry](https://python-poetry.org), which the recipes
+use to manage the environment; you never call Poetry directly. Neither needs
+a version manager such as asdf.
 
 ```bash
 # Poetry
@@ -24,14 +25,14 @@ Then clone and install delphi.ai:
 ```bash
 git clone https://github.com/ocular-ai/delphi.ai.git
 cd delphi.ai
-just install    # poetry install --with dev
+just install    # the package and its dev tools
 just hooks      # pre-push hooks running just check
 ```
 
 ## Development
 
 ```bash
-just check                 # ruff format, ruff check, pylint --errors-only, mypy
+just check                 # format check, lint, type check
 just test                  # tests affected by your changes; CI runs all but slow
 just test --testmon-noselect   # the full suite
 just test -m "not slow"    # skip fits over a minute
@@ -39,4 +40,5 @@ just test <path> -n 0 --log-cli-level=INFO   # show training logs, serially
 just cov                   # branch coverage of delphi/
 ```
 
-Next: the [Quickstart](/quickstart).
+[Tooling](/tooling) lists every recipe and the tool behind it. Next: the
+[Quickstart](/quickstart).

@@ -85,15 +85,23 @@ test("hovering a tab lists its part's sections", async ({page, isMobile}) => {
 });
 
 test("a docstring's Usage:: block renders as code", async ({page}) => {
-  await page.goto('delphi/#/l1-regression');
+  await page.goto('delphi/#/polynomial-threshold');
   await expect(page.locator('.docstring pre code')).toContainText(
-    'regression = L1Regression().fit(X, y, weights)',
+    'learned.fit(X, y)',
   );
   await expect(page.getByText('Usage::')).toHaveCount(0);
   // The summary is the lead, not repeated by the docstring.
   await expect(
-    page.getByText('Weighted least absolute deviations', {exact: false}),
+    page.getByText('of a polynomial fit to 0/1 labels', {exact: false}),
   ).toHaveCount(1);
+});
+
+test('a model page shows a runnable example and its papers', async ({page}) => {
+  await page.goto('delphi/#/l1-regression');
+  await expect(page.locator('#example')).toBeVisible();
+  await expect(
+    page.getByText('Agnostically Learning Halfspaces').first(),
+  ).toBeVisible();
 });
 
 test('optional types read Optional[...], and estimates have no blank column', async ({

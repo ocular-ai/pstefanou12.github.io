@@ -1,0 +1,18 @@
+The [Hermite polynomials](https://en.wikipedia.org/wiki/Hermite_polynomials)
+are orthogonal under a normal weight. `Hermite` gives either kind:
+
+| `prob` | Polynomials | Weight | Recurrence | $\lVert \cdot \rVert^2$ |
+|---|---|---|---|---|
+| `False` (default) | physicist $H_n$ | $e^{-x^2}/\sqrt{\pi}$, the law $N(0, \tfrac12)$ | $H_{n+1} = 2x H_n - 2n H_{n-1}$ | $2^n n!$ |
+| `True` | probabilist $He_n$ | $N(0, 1)$ | $He_{n+1} = x He_n - n He_{n-1}$ | $n!$ |
+
+Both start from $P_0 = 1$; then $H_1 = 2x$ and $He_1 = x$. In $d$ variables
+the basis is the products $\prod_i P_{V_i}(x_i)$ of total degree at most
+`degree`, orthogonal under the product normal. With `norm=True` each is
+divided by its norm, making the basis orthonormal.
+
+delphi.ai uses the probabilist, normalized family: fit to a sample from a
+set $S$, it estimates $dD/dN(0, I)$, the density ratio that
+[`RecoveredSet`](/recovered-set) thresholds to recover a truncation set
+(Kontonis, Tzamos and Zampetakis, 2019), and the basis
+[`PolynomialThreshold`](/polynomial-threshold) regresses on.

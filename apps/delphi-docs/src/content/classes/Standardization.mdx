@@ -1,0 +1,19 @@
+`Standardization` maps a point $x$ to
+
+$$
+z = L^{-1} (x - \mu),
+$$
+
+where $\mu$ is the mean and $L$ the lower-triangular
+[Cholesky factor](https://en.wikipedia.org/wiki/Cholesky_decomposition) of
+the covariance, $\Sigma = L L^\top$. Fit on data, the result has zero mean
+and identity covariance: the
+[whitening](https://en.wikipedia.org/wiki/Whitening_transformation) that
+puts every direction on the same scale. Given a known `covariance_matrix`,
+only the mean is fit. It computes in float64.
+
+`inverse_transform` maps points back, $x = L z + \mu$.
+`inverse_transform_gaussian` maps a Gaussian's parameters back: a mean
+$m$ and covariance $S$ fit in standardized coordinates become
+$L m + \mu$ and $L S L^\top$, which is how a truncated normal fit on
+standardized data reports its estimates in the data's own units.

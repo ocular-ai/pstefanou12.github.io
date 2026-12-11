@@ -1,0 +1,5 @@
+`Pipeline` composes transformations: `transform` applies its `steps` in
+order, $t_k \circ \dots \circ t_1$, and `inverse_transform` undoes them in
+reverse. `fit` fits each step on the output of the steps before it, so a
+pipeline of a log map then a standardization fits the standardization to the
+logged data.

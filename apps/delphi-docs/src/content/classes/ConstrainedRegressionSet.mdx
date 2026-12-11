@@ -1,0 +1,25 @@
+`ConstrainedRegressionSet` learns a set from **positive samples** (points
+known to be inside it) and one or more **reference distributions** that can
+be sampled. It implements the algorithms of Lee, Mehrotra and Zampetakis
+(2026), each built on [Constrained Regression](/constrained-regression) over
+a polynomial basis.
+
+- **One fit** solves Constrained Regression of the positives against draws
+  from a reference, and returns $H = \{p \ge 1 - \sqrt{\rho}\}$, which holds
+  at least $1 - \sqrt{\rho}$ of the positives.
+- **Boosting** repeats a fit on fresh reference draws and keeps the set that
+  holds the fewest of them: the tightest.
+- **Iterating** runs rounds, each restricting the positives and the
+  reference to the intersection of the sets so far, and returns the
+  intersection. A reference whose support is much larger than the truth's
+  leaves a low-degree polynomial room it cannot carve away in one round
+  (their Figure 2); rounds carve it away step by step.
+- **Several references**: given a list, one of them close to the truth, it
+  learns against each, keeps the sets that hold a held-out share of the
+  positives, and intersects those.
+
+The reference need only be *smooth* with respect to the true distribution,
+and its support may be larger. The result is an oracle: call it on points to
+get membership. See
+[Learning the truncation set](/learning-the-truncation-set) for how the
+truncated models use set learning.

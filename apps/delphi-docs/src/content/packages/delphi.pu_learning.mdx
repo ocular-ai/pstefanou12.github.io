@@ -1,0 +1,10 @@
+**PU learning** (positive-unlabeled learning) learns a set from samples known
+to lie *inside* it, the positives, and unlabeled samples that may fall inside
+or outside it. For delphi.ai this is the problem of an unknown truncation
+set: a truncated sample is exactly a sample of positives, and draws from a
+fitted, untruncated model are the unlabeled ones.
+
+Start with [Learning the truncation set](/learning-the-truncation-set) for
+how the truncated models use it, then
+[`ConstrainedRegressionSet`](/constrained-regression-set) for the learner
+itself.

@@ -1,0 +1,42 @@
+Every step of working on delphi.ai, from installing to releasing, is a
+[`just`](https://github.com/casey/just) recipe: run `just --list` in a
+checkout to see them. The recipes call the tools below, so you never run
+them, or Poetry, by hand. Agents follow the same rules, written down in
+[AGENTS.md](https://github.com/ocular-ai/delphi.ai/blob/master/AGENTS.md)
+(which `CLAUDE.md` includes).
+
+## Recipes
+
+| Recipe | What it does |
+|---|---|
+| `just install` | Install delphi.ai and its dev tools into a Poetry environment. |
+| `just lock`, `just sync` | Update the lock file; install exactly what it pins. |
+| `just fmt` | Format `delphi/` with ruff. |
+| `just lint [paths]` | Every linter: ruff (applying safe fixes), then pylint for the logical errors ruff misses. |
+| `just typecheck [paths]` | mypy alone. |
+| `just check [paths]` | The static gate, without modifying anything: the format check, every linter and mypy. Exactly what the pre-push hook runs. |
+| `just test [args]` | pytest in parallel, rerunning only tests whose code changed (testmon); arguments go to pytest. |
+| `just cov` | Branch coverage of `delphi/`. |
+| `just ci` | `check`, then the whole suite. |
+| `just hooks` | Install the pre-push hook. |
+| `just docs-api` | Write the API manifest this site is built from. |
+| `just build`, `just release` | Build the wheel and sdist; publish a release. |
+
+## Tools
+
+| Tool | Role |
+|---|---|
+| [Poetry](https://python-poetry.org) | Dependencies and the virtual environment, pinned in `poetry.lock`. |
+| [ruff](https://docs.astral.sh/ruff/) | Formatting, linting (pyflakes, pycodestyle, bugbear, simplify) and import order. |
+| [pylint](https://pylint.readthedocs.io) | Logical errors ruff does not catch; part of `just lint`. |
+| [mypy](https://mypy.readthedocs.io) | Static types; every public signature is annotated. |
+| [pytest](https://docs.pytest.org) | Tests, with pytest-xdist (parallel), pytest-testmon (affected tests only), pytest-cov (coverage) and pytest-split (CI groups). |
+| [pre-commit](https://pre-commit.com) | Runs `just check` on the files you push. |
+| GitHub Actions | On every pull request: `just check`, the API export, and the tests minus slow fits, in four parallel groups. |
+
+Style follows the
+[Google Python Style Guide](https://google.github.io/styleguide/pyguide.html);
+[Adding a model](/adding-a-model) has the house rules on top of it.
+
+No dependency vulnerability scanning (such as pip-audit) or security linting
+(such as bandit) is set up yet.

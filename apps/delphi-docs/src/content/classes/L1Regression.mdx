@@ -1,0 +1,47 @@
+## What it solves
+
+`L1Regression` fits a linear model by **least absolute deviations**: given
+rows $a_i$, targets $y_i$ and nonnegative weights $w_i$, it finds
+
+$$
+\hat c = \arg\min_c \sum_{i=1}^n w_i \, \lvert y_i - a_i^\top c \rvert .
+$$
+
+Unlike least squares, the loss grows linearly in a residual, so a few large
+errors cannot drag the fit: it estimates a conditional *median*, not a mean.
+
+More generally, each row can carry its own quantile level $\tau_i \in [0, 1]$
+(`quantiles`), and the loss becomes the **check loss**
+$\rho_\tau(r) = \max(\tau r, (\tau - 1) r)$: **quantile regression**. At
+$\tau = 1/2$ it is half the absolute value, the problem above; at $\tau = 1$
+it is the hinge $\max(r, 0)$, which only penalizes points the fit falls below.
+[`ConstrainedRegression`](/constrained-regression) uses exactly that mix.
+
+## Why delphi.ai needs it
+
+L1 regression over a **polynomial basis** is how delphi.ai learns a set from
+labeled points. Kalai, Klivans, Mansour and Servedio showed that fitting a
+low-degree polynomial $p$ to $\pm 1$ labels by L1 regression, then
+thresholding it, $h(x) = \operatorname{sgn}(p(x) - t)$ with $t$ chosen to
+minimize the training error, learns halfspaces *agnostically*: with error
+within $\epsilon$ of the best halfspace, whatever the label noise, under
+distributions such as the Gaussian. That is
+[`PolynomialThreshold`](/polynomial-threshold), and it is how every truncated
+distribution [learns its truncation set](/learning-the-truncation-set) when
+`phi` is unknown.
+
+## How it is solved
+
+The problem is a linear program. `L1Regression` solves it with the
+**Frisch–Newton interior point method** (Portnoy and Koenker, 1997), with
+Mehrotra's predictor–corrector steps. Each step solves one $p \times p$
+system, so a fit costs $O(n p^2)$ per step over a few tens of steps. The
+**duality gap** between the primal and the dual solutions bounds how far the
+fit is from optimal; the fit stops once `gap_`, relative to
+$1 + \text{objective}$, is below `tolerance`.
+
+| Attribute | Meaning |
+|---|---|
+| `coef_` | The fitted $\hat c$, shaped `(p,)`. |
+| `objective_` | $\sum_i 2 w_i \rho_{\tau_i}(y_i - a_i^\top \hat c)$, the weighted absolute deviation at $\tau = 1/2$. |
+| `gap_` | The relative duality gap: how close `coef_` is certified to be. |

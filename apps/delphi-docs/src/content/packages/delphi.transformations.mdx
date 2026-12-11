@@ -1,0 +1,19 @@
+A **transformation** is a change of coordinates that is **fit to data** and
+**invertible**. delphi.ai's optimizers converge fastest when the data is
+centered and on a unit scale, so a model is often fit in transformed
+coordinates, and its estimates mapped back to the original ones.
+
+Every transformation has the same three methods:
+
+| Method | Does |
+|---|---|
+| `fit(x)` | Learn the map from a sample, e.g. its mean and covariance. Returns the transformation. |
+| `transform(x)` | Map points into the new coordinates. |
+| `inverse_transform(z)` | Map points back. |
+
+[`Standardization`](/standardization) maps data to zero mean and identity
+covariance. [`Pipeline`](/pipeline) chains several, undoing them in reverse
+order. The [unknown-truncation set learner](/recovered-set) fits its
+expansion in standardized coordinates, and the
+[Quickstart](/quickstart) standardizes a multivariate normal before fitting
+it.

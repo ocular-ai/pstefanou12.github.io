@@ -1,0 +1,12 @@
+`Transformed(base, t)` evaluates the family `base` at $t(x)$: for instance,
+polynomials in $\log x$ rather than in $x$. Its terms are no longer
+polynomials in $x$, but they keep the interface, so anything that regresses
+on a basis, such as [`PolynomialThreshold`](/polynomial-threshold), takes
+them.
+
+The reason is heavy tails. On a heavy-tailed sample the powers of $x$ are
+dominated by a handful of extreme draws, which makes a regression on them
+unstable; the powers of $\log x$ are not. That is why the heavy-tailed
+truncated families [learn their set](/learning-the-truncation-set) in
+$\log x$. `t` is any invertible
+[`torch.distributions.transforms.Transform`](https://pytorch.org/docs/stable/distributions.html#module-torch.distributions.transforms).

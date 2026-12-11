@@ -1,39 +1,36 @@
-`torchnomials` holds polynomial families in torch, built on an abstract
-`Polynomial` over total-degree multi-indices, and `ProductPolynomial` for
-families built from univariate polynomials. delphi.ai's unknown-truncation fits
-use its Hermite polynomials.
+`torchnomials` holds **polynomial families** in PyTorch. delphi.ai uses them
+to describe sets and densities: a truncation set as the region where a
+polynomial is large, and a density as a polynomial times a reference law.
+
+## Bases of total degree
+
+A family in $d$ variables of degree $k$ has one polynomial $P_V$ per
+multi-index $V = (V_1, \dots, V_d)$ with $V_1 + \dots + V_d \le k$, so
+$\binom{k + d}{d}$ terms. A **product family** builds each from univariate
+polynomials, $P_V(x) = \prod_i P_{V_i}(x_i)$.
+
+## Orthogonality and fitting
+
+Each family is **orthogonal** under a weight measure $w$: for two different
+multi-indices, $\mathbb{E}_{x \sim w}[P_V(x) P_W(x)] = 0$. Orthogonality is
+what makes fitting cheap. Fitting to samples from a law $D$ sets
+
+$$
+c_V = \frac{\mathbb{E}_D[P_V]}{\lVert P_V \rVert_w^2},
+$$
+
+the coefficients of the density ratio $dD/dw$ in the basis, estimated by a
+sample mean with no linear solve. Evaluating the fitted polynomial,
+$\sum_V c_V P_V(x)$, approximates that ratio. With `norm=True` each $P_V$ is
+divided by its norm, so the basis is orthonormal under $w$.
+
+| Family | Weight $w$ | Domain |
+|---|---|---|
+| [Hermite](/hermite) | Normal | $\mathbb{R}^d$ |
+| [Laguerre](/laguerre) | Gamma, Exponential by default | $[0, \infty)^d$ |
+| [Transformed](/transformed) | A base family's, in new coordinates | Any |
 
 <Callout title="Moving to its own package">
   torchnomials lives in `delphi/torchnomials/` for now and is planned to
   become a separate package. Its import path will change when it does.
 </Callout>
-## Hermite
-
-`Hermite` gives the physicist (default) or probabilist (`prob=True`) Hermite
-polynomials, normalized under their weight measure with `norm=True`. Fitting
-to samples expands their density ratio to that weight:
-
-```python
-from delphi.torchnomials import hermite
-
-poly = hermite.Hermite(degree=10, dims=2, prob=True, norm=True)
-poly.fit(samples)       # c_V = mean(P_V) / ||P_V||^2
-values = poly(points)   # sum_V c_V P_V(points)
-```
-
-## Laguerre and empirical families
-
-`Laguerre` gives the generalized Laguerre polynomials $L_n^{(a)}$, orthogonal
-under $\mathrm{Gamma}(\alpha + 1, 1)$: `alpha=0` (the default) is
-$\mathrm{Exp}(1)$. For any other distribution that can be sampled,
-`EmpiricalOrthonormal` makes a family orthonormal under draws from it, with
-the same `fit` and evaluation:
-
-```python
-import torch.distributions
-
-from delphi.torchnomials import empirical, laguerre
-
-reference = torch.distributions.Independent(torch.distributions.Gamma(conc, rate), 1)
-poly = empirical.EmpiricalOrthonormal(laguerre.Laguerre(degree=6, dims=2), reference)
-```
