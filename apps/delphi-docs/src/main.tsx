@@ -5,7 +5,7 @@
  */
 
 import 'katex/dist/katex.min.css';
-import 'pat-styles';
+import 'ocular-styles';
 import './styles/docs.css';
 
 import React from 'react';

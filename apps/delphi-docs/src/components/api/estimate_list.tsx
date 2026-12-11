@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {Table} from 'pat-components';
+import {Table} from 'ocular-components';
 
 import {MANIFEST} from '../../api';
 

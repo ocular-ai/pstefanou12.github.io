@@ -4,7 +4,7 @@
  * Author: pstefanou12@
  */
 
-import {CodeBlock} from 'pat-components';
+import {CodeBlock} from 'ocular-components';
 
 import type {ClassDoc} from '../../api';
 import {constructorSource} from './python_source';

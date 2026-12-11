@@ -4,7 +4,7 @@
  * Author: pstefanou12@
  */
 
-import {PrevNext, breadcrumb} from 'pat-components';
+import {PrevNext, breadcrumb} from 'ocular-components';
 
 import {MDX} from '../content/mdx';
 import {NAV} from '../content/registry';

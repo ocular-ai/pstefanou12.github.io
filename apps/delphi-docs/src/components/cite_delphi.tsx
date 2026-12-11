@@ -5,7 +5,7 @@
  * Author: pstefanou12@
  */
 
-import {CodeBlock} from 'pat-components';
+import {CodeBlock} from 'ocular-components';
 
 import {MANIFEST} from '../api';
 import type {Citation} from '../api';

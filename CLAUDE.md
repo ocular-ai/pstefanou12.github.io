@@ -11,13 +11,14 @@ The site is moving from hand-written HTML to React, one app at a time.
 
 | Path | What it is |
 |---|---|
-| `packages/pat-styles/` | Shared CSS: tokens (Dracula / Alucard), primitives, the docs shell, prose. |
-| `packages/pat-components/` | Shared React: the docs shell, navigation, search, theme, prose components. |
+| `ocular-styles/` | Shared CSS: tokens (Dracula / Alucard), primitives, the docs shell, prose. |
+| `ocular-components/` | Shared React: the docs shell, navigation, search, theme, prose components. |
 | `apps/delphi-docs/` | The delphi.ai documentation, served at `/delphi/`. |
 | `index.html`, `css/`, `js/`, `mma/` | Pages not yet migrated; served as they are. |
 
-Anything two apps could use goes in `packages/`, not in an app. Before
-writing a component or a style, check whether a package already has it.
+Anything two apps could use goes in `ocular-components/` or
+`ocular-styles/`, not in an app. Before writing a component or a style,
+check whether one of them already has it.
 
 ## Commands
 
