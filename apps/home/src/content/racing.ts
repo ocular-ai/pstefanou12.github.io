@@ -23,7 +23,7 @@ export const RACES: readonly RaceResult[] = [
   {
     race: 'Narragansett Ocean State Rhode Races Half Marathon 2026',
     date: '2026-10-25',
-    time: '1:12:24',
+    time: '1:12:36',
   },
   {race: 'OG Half Marathon 2026', date: '2026-10-18', time: '1:12:24'},
   {race: 'Boston Marathon 2026', date: '2026-04-20', time: 'DNF'},

@@ -76,13 +76,6 @@ was made.
 `src/data/cards.ts` checks `cards.json` against the `Card` type when the app
 loads, and names the first card that does not match.
 
-### Old URLs
-
-The pre-React pages lived at `mma/mma.html` and
-`mma/db/{recaps,previews}/<id>.html`. The build writes a small redirect page
-at each of those paths (`src/build/legacy_redirects.ts`), so shared links
-still work; nothing is committed for them.
-
 ## The scrapers
 
 Python, in `scraping/`. Install their dependencies once:
