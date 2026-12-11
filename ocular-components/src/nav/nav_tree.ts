@@ -27,11 +27,6 @@ export interface NavPart<P extends NavPage = NavPage> {
   readonly id: string;
   readonly title: string;
   readonly summary?: string;
-  /**
-   * Whether the sidebar heads each section with its title. By default only
-   * a part of more than one section does.
-   */
-  readonly titleSections?: boolean;
   readonly sections: ReadonlyArray<NavSection<P>>;
 }
 
@@ -44,6 +39,15 @@ export interface NavTree<P extends NavPage = NavPage> {
 export interface Neighbours<P extends NavPage = NavPage> {
   readonly prev?: P;
   readonly next?: P;
+}
+
+/**
+ * Whether a part names its sections, in the sidebar and in its tab's menu:
+ * when any section is titled other than the part, e.g. Distributions'
+ * Truncated, but not a part whose one section is the part itself.
+ */
+export function titlesSections(part: NavPart): boolean {
+  return part.sections.some(section => section.title !== part.title);
 }
 
 /** Returns every page in navigation order. */

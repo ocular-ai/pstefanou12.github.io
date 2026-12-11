@@ -44,7 +44,7 @@ describe('PartTabs', () => {
     expect(tab).not.toHaveAttribute('aria-expanded');
   });
 
-  it('lists the one section of a part that names its sections', async () => {
+  it('lists the one section of a part titled other than it', async () => {
     const user = userEvent.setup();
     const [start, distributions] = TREE.parts;
     const tree = {
@@ -52,7 +52,6 @@ describe('PartTabs', () => {
         start,
         {
           ...distributions,
-          titleSections: true,
           sections: [distributions.sections[0]],
         },
       ],

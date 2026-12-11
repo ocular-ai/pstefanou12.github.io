@@ -12,7 +12,7 @@ import {NavLink} from 'react-router-dom';
 import {useCurrentSlug} from '../hooks/use_current_slug';
 import {useStoredState} from '../hooks/use_stored_state';
 import {SidebarIcon} from '../site/icons';
-import {partOf} from './nav_tree';
+import {partOf, titlesSections} from './nav_tree';
 import type {NavPart, NavSection, NavTree} from './nav_tree';
 
 /** The localStorage key of whether the sidebar is collapsed. */
@@ -111,7 +111,7 @@ interface PartProps {
 }
 
 function SidebarPart({part, slug, activeRef}: PartProps) {
-  const titled = part.titleSections ?? part.sections.length > 1;
+  const titled = titlesSections(part);
   return (
     <div className="toc-part">
       <p className="toc-part-title">{part.title}</p>

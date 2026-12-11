@@ -9,6 +9,7 @@
 import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
+import {titlesSections} from 'ocular-components';
 import {describe, expect, it} from 'vitest';
 
 import {MANIFEST, classDoc, packageDoc} from '../api';
@@ -76,7 +77,9 @@ describe('registry', () => {
 
   it('heads the sections of parts with subpackages, such as Truncated', () => {
     const distributions = PARTS.find(part => part.id === 'distributions');
-    expect(distributions?.titleSections).toBe(true);
+    expect(distributions && titlesSections(distributions)).toBe(true);
+    const learning = PARTS.find(part => part.id === 'learning');
+    expect(learning && titlesSections(learning)).toBe(false);
     expect(distributions?.sections.map(section => section.title)).toEqual([
       'Truncated',
     ]);
@@ -173,6 +176,18 @@ describe('registry', () => {
         !mdxExample(doc.name)
       );
     }).map(page => page.className);
+    expect(missing).toEqual([]);
+  });
+
+  it('shows unknown truncation in every truncated distribution example', () => {
+    const missing = Object.entries(EXAMPLES)
+      .filter(([, code]) => code.includes('distributions.truncated'))
+      .filter(
+        ([, code]) =>
+          !code.includes('(None') &&
+          !code.includes('does not work for this family'),
+      )
+      .map(([name]) => name);
     expect(missing).toEqual([]);
   });
 
