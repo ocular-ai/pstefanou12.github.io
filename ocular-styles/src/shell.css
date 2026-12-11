@@ -85,6 +85,7 @@
   .sidebar.open { transform: none; }
   .drawer-scrim.open { display: block; position: fixed; inset: var(--topbar) 0 0 0; z-index: 20; background: var(--scrim); }
   .content { padding: 24px 16px 64px; }
+  .content > .site-footer { margin: 48px -16px -64px; }
   .prev-next { grid-template-columns: 1fr; }
   .pn.next { grid-column: 1; }
 }

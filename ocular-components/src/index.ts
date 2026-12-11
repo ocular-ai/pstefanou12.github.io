@@ -38,6 +38,8 @@ export {Callout} from './prose/callout';
 export type {CalloutKind, CalloutProps} from './prose/callout';
 export {CodeBlock} from './prose/code_block';
 export type {CodeBlockProps} from './prose/code_block';
+export {MdxBody} from './prose/mdx_body';
+export type {MdxBodyProps, MdxLoader, MdxModule} from './prose/mdx_body';
 export {PROSE_COMPONENTS} from './prose/prose_components';
 export {ResultTable} from './prose/result_table';
 export {
@@ -68,14 +70,32 @@ export {DocsShell} from './shell/docs_shell';
 export type {DocsShellProps} from './shell/docs_shell';
 export {
   GitHubIcon,
+  HomeIcon,
   LinkIcon,
+  LinkedInIcon,
   MenuIcon,
   MoonIcon,
   SearchIcon,
+  StravaIcon,
   SunIcon,
+  XIcon,
 } from './site/icons';
+export {SiteFooter} from './site/site_footer';
+export type {SiteFooterProps} from './site/site_footer';
 export {SiteHeader} from './site/site_header';
 export type {Brand, SiteHeaderProps} from './site/site_header';
+export {
+  SITE_APPS,
+  SITE_HOME,
+  SOCIAL_LINKS,
+  siteAppHref,
+} from './site/site_links';
+export type {
+  SiteApp,
+  SiteAppId,
+  SocialLink,
+  SocialNetwork,
+} from './site/site_links';
 export {ThemeToggle} from './theme/theme_toggle';
 export {
   DEFAULT_THEME,

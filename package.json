@@ -1,10 +1,9 @@
 {
   "name": "pstefanou12.github.io",
   "version": "1.0.0",
-  "description": "Resume Website",
-  "main": "index.js",
+  "description": "Patroklos Stefanou's site: the homepage, hardcore.MMA and the delphi.ai docs.",
   "scripts": {
-    "build": "tsc -p mma/tsconfig.build.json",
+    "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "tsc -p . && npm run typecheck --workspaces --if-present",
     "lint": "eslint ."

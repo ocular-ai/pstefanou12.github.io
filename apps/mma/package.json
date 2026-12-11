@@ -1,0 +1,17 @@
+{
+  "name": "mma",
+  "version": "0.1.0",
+  "private": true,
+  "description": "hardcore.MMA: UFC card previews, recaps, picks and betting results, served at /mma/.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
+    "test": "vitest run --configLoader runner",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "ocular-components": "*",
+    "ocular-styles": "*"
+  }
+}

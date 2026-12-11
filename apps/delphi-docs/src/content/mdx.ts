@@ -6,15 +6,7 @@
  * Author: pstefanou12@
  */
 
-import type {ComponentType} from 'react';
-
-/** What importing an MDX file yields. */
-export interface MdxModule {
-  default: ComponentType;
-}
-
-/** Imports one MDX page on demand. */
-export type MdxLoader = () => Promise<MdxModule>;
+import type {MdxLoader, MdxModule} from 'ocular-components';
 
 /** The folders MDX lives in, under content/. */
 export type MdxFolder = 'guides' | 'classes' | 'packages';
