@@ -6,7 +6,7 @@
  * Author: pstefanou12@
  */
 
-import {firstPageOf} from 'ocular-components';
+import {firstPageOf, titlesSections} from 'ocular-components';
 import {Link} from 'react-router-dom';
 
 import {MANIFEST} from '../api';
@@ -19,8 +19,7 @@ interface PartListProps {
 
 // A part and, under it, its sections, or its pages when it has one section.
 function PartList({part}: PartListProps) {
-  const titled = part.titleSections ?? part.sections.length > 1;
-  const children = titled
+  const children = titlesSections(part)
     ? part.sections.map(section => ({
         key: section.id,
         to: `/${section.pages[0].slug}`,
