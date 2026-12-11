@@ -36,6 +36,8 @@ export type {OnThisPageProps, SourceLink} from './on_this_page/on_this_page';
 export {Anchor} from './prose/anchor';
 export {Callout} from './prose/callout';
 export type {CalloutKind, CalloutProps} from './prose/callout';
+export {Citation, PaperBibtex} from './prose/citation';
+export type {CitationProps, Paper} from './prose/citation';
 export {CodeBlock} from './prose/code_block';
 export type {CodeBlockProps} from './prose/code_block';
 export {PROSE_COMPONENTS} from './prose/prose_components';

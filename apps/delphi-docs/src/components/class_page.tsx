@@ -7,7 +7,9 @@
  */
 
 import {
+  Citation,
   CodeBlock,
+  PaperBibtex,
   PrevNext,
   SectionHeading,
   breadcrumb,
@@ -26,7 +28,6 @@ import {MethodList, PropertyList} from './api/method_list';
 import {ParamTable} from './api/param_table';
 import {requiredArguments} from './api/python_source';
 import {Signature} from './api/signature';
-import {Citation, PaperBibtex} from './citation';
 import {Doc, Inline} from './doc';
 import {ExponentialFamilyMethod} from './exponential_family_method';
 import {MdxBody} from './mdx_body';

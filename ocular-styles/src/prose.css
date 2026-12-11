@@ -96,3 +96,8 @@
 @media (max-width: 960px) {
   .prose h1 { font-size: 1.7rem; }
 }
+
+/* A cited paper, and its BibTeX entry under it. */
+.prose .citation cite { font-style: italic; }
+.prose .paper-bibtex { margin: 4px 0 12px; }
+.prose .paper-bibtex summary { cursor: pointer; font-size: 14px; }
