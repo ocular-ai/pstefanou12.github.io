@@ -84,6 +84,34 @@ test("hovering a tab lists its part's sections", async ({page, isMobile}) => {
   await expect(page).toHaveURL(/#\/stats-linear$/);
 });
 
+test("a docstring's Usage:: block renders as code", async ({page}) => {
+  await page.goto('delphi/#/l1-regression');
+  await expect(page.locator('.docstring pre code')).toContainText(
+    'regression = L1Regression().fit(X, y, weights)',
+  );
+  await expect(page.getByText('Usage::')).toHaveCount(0);
+  // The summary is the lead, not repeated by the docstring.
+  await expect(
+    page.getByText('Weighted least absolute deviations', {exact: false}),
+  ).toHaveCount(1);
+});
+
+test('optional types read Optional[...], and estimates have no blank column', async ({
+  page,
+}) => {
+  await page.goto('delphi/#/truncated-beta');
+  await expect(page.locator('.api-type', {hasText: '| None'})).toHaveCount(0);
+  await expect(
+    page.locator('.api-type', {hasText: 'Optional['}).first(),
+  ).toBeVisible();
+  await expect(page.locator('.estimates th')).toHaveText([
+    'Iterate',
+    'concentration0_',
+    'concentration1_',
+    'Meaning',
+  ]);
+});
+
 test('the transformations tab documents Pipeline', async ({page}) => {
   await page.goto('delphi/#/pipeline');
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Pipeline');

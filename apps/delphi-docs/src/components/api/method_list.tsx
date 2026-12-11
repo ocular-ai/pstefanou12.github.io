@@ -10,6 +10,7 @@ import {Description} from 'ocular-components';
 import type {Method, Property} from '../../api';
 import {Inline} from '../doc';
 import {methodSignature} from './python_source';
+import {formatType} from './format_type';
 
 interface MemberProps {
   name: string;
@@ -69,7 +70,7 @@ export function PropertyList({properties}: PropertyListProps) {
         <Member
           key={property.name}
           name={property.name}
-          signature={property.type ? `: ${property.type}` : ''}
+          signature={property.type ? `: ${formatType(property.type)}` : ''}
           summary={property.summary}
           definedIn={property.definedIn}
         />

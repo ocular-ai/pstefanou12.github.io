@@ -8,6 +8,7 @@ import {Description, Table} from 'ocular-components';
 
 import type {Param} from '../../api';
 import {Inline} from '../doc';
+import {formatType} from './format_type';
 
 /** Props of ParamTable. */
 export interface ParamTableProps {
@@ -29,7 +30,9 @@ export function ParamTable({params}: ParamTableProps) {
           <tr key={param.name}>
             <td>
               <code className="api-name">{param.name}</code>
-              {param.type && <div className="api-type">{param.type}</div>}
+              {param.type && (
+                <div className="api-type">{formatType(param.type)}</div>
+              )}
               <div className="api-default">
                 {param.default === null ? (
                   <span className="required">required</span>

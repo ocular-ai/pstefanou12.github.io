@@ -15,8 +15,17 @@ export interface EstimateListProps {
   estimates: readonly string[];
 }
 
+/**
+ * Returns the named estimates, without the manifest's empty name: that is
+ * the bare `avg_` (every parameter at once), which the Iterate column names.
+ */
+export function namedEstimates(estimates: readonly string[]): string[] {
+  return estimates.filter(estimate => estimate !== '');
+}
+
 /** A row per iterate, a column per estimate: `avg_rate_`, `ema_rate_`, ... */
-export function EstimateList({estimates}: EstimateListProps) {
+export function EstimateList({estimates: all}: EstimateListProps) {
+  const estimates = namedEstimates(all);
   return (
     <Table className="api-table estimates">
       <thead>
