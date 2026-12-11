@@ -10,7 +10,7 @@ import type {FocusEvent, KeyboardEvent} from 'react';
 import {Link} from 'react-router-dom';
 
 import {useCurrentSlug} from '../hooks/use_current_slug';
-import {firstPageOf, partOf} from './nav_tree';
+import {firstPageOf, partOf, titlesSections} from './nav_tree';
 import type {NavPart, NavTree} from './nav_tree';
 
 /** Props of PartTabs. */
@@ -24,7 +24,7 @@ interface MenuAnchor {
   readonly left: number;
 }
 
-interface PartTabProps {
+interface NavbarTabProps {
   part: NavPart;
   active: boolean;
   /** The menu's left edge when it is open, else undefined. */
@@ -33,8 +33,9 @@ interface PartTabProps {
   onClose: () => void;
 }
 
-function PartTab({part, active, menuLeft, onOpen, onClose}: PartTabProps) {
-  const sections = part.sections.length > 1 ? part.sections : [];
+/** A part's tab in the navbar, with the menu of its sections. */
+function NavbarTab({part, active, menuLeft, onOpen, onClose}: NavbarTabProps) {
+  const sections = titlesSections(part) ? part.sections : [];
   const menuId = `part-menu-${part.id}`;
   const open = menuLeft !== undefined && sections.length > 0;
 
@@ -117,7 +118,7 @@ export function PartTabs({tree}: PartTabsProps) {
   return (
     <nav className="part-tabs" aria-label="Parts of the docs">
       {tree.parts.map(part => (
-        <PartTab
+        <NavbarTab
           key={part.id}
           part={part}
           active={part.id === active}

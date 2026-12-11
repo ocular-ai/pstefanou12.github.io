@@ -15,6 +15,7 @@ import {
   pageBySlug,
   partOf,
   sectionOf,
+  titlesSections,
 } from './nav_tree';
 
 describe('nav_tree', () => {
@@ -53,5 +54,14 @@ describe('nav_tree', () => {
 
   it('routes a part to its first page', () => {
     expect(firstPageOf(TREE.parts[1])).toBe('/truncated-normal');
+  });
+
+  it('titles the sections of a part when one is titled other than the part', () => {
+    const [start, distributions] = TREE.parts;
+    expect(titlesSections(start)).toBe(false);
+    expect(titlesSections(distributions)).toBe(true);
+    expect(
+      titlesSections({...distributions, sections: [distributions.sections[0]]}),
+    ).toBe(true);
   });
 });
