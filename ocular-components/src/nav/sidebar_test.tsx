@@ -44,14 +44,13 @@ describe('Sidebar', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
-  it('heads a single section when the part asks for it', () => {
+  it('heads a single section titled other than its part', () => {
     const [start, distributions] = TREE.parts;
     const tree = {
       parts: [
         start,
         {
           ...distributions,
-          titleSections: true,
           sections: [distributions.sections[0]],
         },
       ],
