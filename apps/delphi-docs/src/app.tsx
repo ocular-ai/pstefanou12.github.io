@@ -16,7 +16,11 @@ import {PackagePage} from './components/package_page';
 import {GITHUB, NAV} from './content/registry';
 import {sourceLinks} from './content/source_links';
 
-const BRAND = {mark: 'δ', name: 'delphi.ai', version: MANIFEST.version};
+const BRAND = {
+  name: 'delphi.ai',
+  logoSrc: 'logo.png',
+  version: MANIFEST.version,
+};
 
 function Page() {
   const {slug = ''} = useParams();

@@ -1,50 +1,62 @@
 /**
- * @fileoverview The light/dark theme, applied to <html data-theme> and
- * remembered per browser, shared by every app on the site.
+ * @fileoverview The theme, a palette and a light or dark mode, applied to
+ * <html data-palette data-theme> and remembered per browser, shared by
+ * every app on the site.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
 
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect} from 'react';
 
-import {DEFAULT_THEME, THEME_STORAGE_KEY, isTheme} from './theme_storage';
-import type {Theme} from './theme_storage';
+import {useStoredState} from '../hooks/use_stored_state';
+import {
+  DEFAULT_PALETTE,
+  PALETTE_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  defaultTheme,
+  isPalette,
+  isTheme,
+} from './theme_storage';
+import type {Palette, Theme} from './theme_storage';
 
-/** The theme and a way to flip it. */
+/** The theme and ways to change it. */
 export interface ThemeState {
+  /** The mode: light or dark. */
   readonly theme: Theme;
+  readonly palette: Palette;
+  /** Flips between light and dark. */
   readonly toggle: () => void;
+  readonly setPalette: (palette: Palette) => void;
 }
 
-function readStoredTheme(): Theme {
-  try {
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    return isTheme(stored) ? stored : DEFAULT_THEME;
-  } catch {
-    // Storage is blocked (private mode): start from the default.
-    return DEFAULT_THEME;
-  }
+function defaultPalette(): Palette {
+  return DEFAULT_PALETTE;
 }
 
-/** Returns the current theme, kept on <html data-theme> and in storage. */
+/** Returns the current theme, kept on <html> and in storage. */
 export function useTheme(): ThemeState {
-  const [theme, setTheme] = useState<Theme>(readStoredTheme);
+  const [theme, setTheme] = useStoredState(
+    THEME_STORAGE_KEY,
+    isTheme,
+    defaultTheme,
+  );
+  const [palette, setPalette] = useStoredState(
+    PALETTE_STORAGE_KEY,
+    isPalette,
+    defaultPalette,
+  );
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const toggle = useCallback(() => {
-    setTheme(current => {
-      const next: Theme = current === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        // Storage is blocked (private mode): the choice lasts for this visit.
-      }
-      return next;
-    });
-  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.palette = palette;
+  }, [palette]);
 
-  return {theme, toggle};
+  const toggle = useCallback(() => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  }, [theme, setTheme]);
+
+  return {theme, palette, toggle, setPalette};
 }

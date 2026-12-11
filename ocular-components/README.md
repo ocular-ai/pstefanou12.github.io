@@ -21,7 +21,7 @@ const tree: NavTree = {parts: [{id: 'start', title: 'Get started', sections: [..
 | `shell/` | `DocsShell`: `SiteHeader`, sidebar, the routed page (`<Outlet/>`), "On this page" |
 | `search/` | `SearchBox` (Ctrl+K) over any `SearchEntry[]` of routes; `Search`, the docs' box over a `NavTree` |
 | `on_this_page/` | `OnThisPage`, with optional source links |
-| `theme/` | `useTheme`, `ThemeToggle`, and `themeBootScript`; Dracula by default, one stored choice shared across apps |
+| `theme/` | `useTheme`, `ThemeControls` (palette and light/dark buttons), and `themeBootScript`; Beige in the system's mode by default, one stored choice shared across apps |
 | `prose/` | What MDX prose renders with: `SectionHeading` (`H2`–`H4`, with a copy-link button), `CodeBlock`, `Callout`, `Table`, `Description`, `ResultTable`, `Tex`, `Anchor`, and `PROSE_COMPONENTS` |
 | `hooks/` | `useCurrentSlug`; `useScrollToSection`, which opens `/slug#section` links at their section |
 | `vite/` | Build plugins, imported from `ocular-components/vite`: `mdxPlugin()` (the shared MDX pipeline) and `themeBootPlugin()` (applies the stored theme before first paint) |

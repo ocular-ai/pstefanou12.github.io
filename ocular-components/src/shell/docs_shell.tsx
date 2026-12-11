@@ -11,7 +11,7 @@ import {Outlet} from 'react-router-dom';
 import {useCurrentSlug} from '../hooks/use_current_slug';
 import {useScrollToSection} from '../hooks/use_scroll_to_section';
 import {PartTabs} from '../nav/part_tabs';
-import {Sidebar} from '../nav/sidebar';
+import {Sidebar, useSidebarState} from '../nav/sidebar';
 import type {NavTree} from '../nav/nav_tree';
 import {CONTENT_ID, OnThisPage} from '../on_this_page/on_this_page';
 import type {SourceLink} from '../on_this_page/on_this_page';
@@ -43,6 +43,7 @@ export function DocsShell({
   siteApp,
 }: DocsShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sidebar, setSidebar] = useSidebarState();
   const slug = useCurrentSlug();
 
   useScrollToSection(CONTENT_ID);
@@ -52,7 +53,7 @@ export function DocsShell({
   }, [slug]);
 
   return (
-    <div className="shell">
+    <div className={`shell${sidebar === 'collapsed' ? ' collapsed' : ''}`}>
       <SiteHeader
         brand={brand}
         leading={
@@ -77,7 +78,13 @@ export function DocsShell({
           setDrawerOpen(false);
         }}
       />
-      <Sidebar tree={tree} open={drawerOpen} />
+      <Sidebar
+        tree={tree}
+        open={drawerOpen}
+        brand={brand}
+        state={sidebar}
+        onStateChange={setSidebar}
+      />
       <main className="content" id={CONTENT_ID}>
         <Outlet />
         <SiteFooter current={siteApp} />

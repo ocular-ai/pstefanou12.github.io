@@ -28,7 +28,7 @@ just preview     # build _site/ and serve it at http://localhost:8000/
 ## Layout
 
 ```
-ocular-styles/      Shared CSS: Dracula/Alucard tokens, primitives, navbar, docs shell, prose
+ocular-styles/      Shared CSS: Beige and Dracula palettes (light and dark), primitives, navbar, docs shell, prose
 ocular-components/  Shared React: navbar, footer, search, theme toggle, docs shell, prose,
                     and the Vite plugins every app builds with
 apps/

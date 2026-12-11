@@ -1,11 +1,105 @@
 /**
- * @fileoverview Design tokens: Dracula (dark, the default) and Alucard (light).
+ * @fileoverview Design tokens: palettes (Beige, the default; Dracula), each
+ * in a light and a dark mode, picked by <html data-palette data-theme>.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
 
+:root {
+  /* PyTorch's docs use the system font stacks of the pydata Sphinx theme. */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --mono: SFMono-Regular, Menlo, Consolas, Monaco, "Liberation Mono",
+    "Lucida Console", monospace;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 12px;
+  --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.3);
+  --shadow-drawer: 0 0 24px rgb(0 0 0 / 0.3);
+  --scrim: rgb(0 0 0 / 0.4);
+  --topbar: 64px;
+  --sidebar: 280px;
+  /* The collapsed sidebar: a column holding the logo. */
+  --rail: 56px;
+  --otp: 220px;
+  --measure: 800px;
+}
+
+/* Beige, light: stone cream, warm charcoal text, ivy-green accents. The
+   default, before the boot script runs. */
 :root,
-:root[data-theme="dark"] {
+:root[data-palette="beige"][data-theme="light"] {
+  --bg: #f7f2e8;
+  --bg-soft: #efe8da;
+  --bg-raised: #fffdf8;
+  --bg-code: #efe7d6;
+  --fg: #2b2620;
+  --fg-soft: #4a4238;
+  --fg-muted: #6e6353;
+  --border: #dcd2bf;
+  --link: #2f6a2c;
+  --accent: #3b7a35;
+  --accent-soft: rgb(59 122 53 / 0.12);
+  --heading: #7a4a26;
+  --on-accent: #fffdf8;
+  --warning: #92540f;
+  --warning-soft: rgb(146 84 15 / 0.1);
+  --tip: #2f6a2c;
+  --tip-soft: rgb(47 106 44 / 0.09);
+  /* Outcomes: a right or wrong call, money won or lost, a rating's scale. */
+  --success: #2f6a2c;
+  --success-soft: rgb(47 106 44 / 0.1);
+  --danger: #ab3b28;
+  --danger-soft: rgb(171 59 40 / 0.1);
+  --caution: #7f6511;
+
+  --tok-keyword: #8a3560;
+  --tok-string: #7a5a10;
+  --tok-number: #3e5596;
+  --tok-function: #2f6a2c;
+  --tok-class: #1d6670;
+  --tok-comment: #7d715f;
+  --tok-punct: #2b2620;
+  color-scheme: light;
+}
+
+/* Beige, dark: warm charcoal, cream text, sage accents. */
+:root[data-palette="beige"][data-theme="dark"] {
+  --bg: #1f1c18;
+  --bg-soft: #191714;
+  --bg-raised: #2b2721;
+  --bg-code: #171511;
+  --fg: #ede6da;
+  --fg-soft: #d3c9b8;
+  --fg-muted: #a59a87;
+  --border: #3e382f;
+  --link: #a3cf95;
+  --accent: #93c283;
+  --accent-soft: rgb(147 194 131 / 0.14);
+  --heading: #e3bd84;
+  --on-accent: #1f1c18;
+  --warning: #e2a65e;
+  --warning-soft: rgb(226 166 94 / 0.12);
+  --tip: #93c283;
+  --tip-soft: rgb(147 194 131 / 0.1);
+  --success: #93c283;
+  --success-soft: rgb(147 194 131 / 0.12);
+  --danger: #e4806c;
+  --danger-soft: rgb(228 128 108 / 0.12);
+  --caution: #dcc57d;
+
+  --tok-keyword: #dc9a70;
+  --tok-string: #dcc57d;
+  --tok-number: #b7aae3;
+  --tok-function: #93c283;
+  --tok-class: #82c6cb;
+  --tok-comment: #857a69;
+  --tok-punct: #ede6da;
+  color-scheme: dark;
+}
+
+/* Dracula, dark. */
+:root[data-palette="dracula"][data-theme="dark"] {
   --bg: #282a36;
   --bg-soft: #21222c;
   --bg-raised: #343746;
@@ -38,25 +132,10 @@
   --tok-comment: #6272a4;
   --tok-punct: #f8f8f2;
   color-scheme: dark;
-
-  /* PyTorch's docs use the system font stacks of the pydata Sphinx theme. */
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
-    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --mono: SFMono-Regular, Menlo, Consolas, Monaco, "Liberation Mono",
-    "Lucida Console", monospace;
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 12px;
-  --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.3);
-  --shadow-drawer: 0 0 24px rgb(0 0 0 / 0.3);
-  --scrim: rgb(0 0 0 / 0.4);
-  --topbar: 64px;
-  --sidebar: 280px;
-  --otp: 220px;
-  --measure: 800px;
 }
 
-:root[data-theme="light"] {
+/* Dracula, light: Alucard. */
+:root[data-palette="dracula"][data-theme="light"] {
   --bg: #fffbeb;
   --bg-soft: #f6f1dc;
   --bg-raised: #ffffff;

@@ -92,6 +92,28 @@ export function SearchIcon() {
   );
 }
 
+/** A painter's palette: switches the color palette. */
+export function PaletteIcon() {
+  return (
+    <Icon>
+      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.8-.3-1 .4-2 1.5-2H17a4 4 0 0 0 4-4c0-5.5-4-10.2-9-10.2z" />
+      <circle cx="7.5" cy="11" r="1" />
+      <circle cx="10" cy="7" r="1" />
+      <circle cx="15" cy="7.5" r="1" />
+    </Icon>
+  );
+}
+
+/** A panel with a sidebar: collapses or expands the sidebar. */
+export function SidebarIcon() {
+  return (
+    <Icon>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16" />
+    </Icon>
+  );
+}
+
 /** A sun: switches to the light theme. */
 export function SunIcon() {
   return (
