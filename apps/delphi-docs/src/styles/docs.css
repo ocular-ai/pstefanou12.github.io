@@ -27,7 +27,6 @@
 .method dd { margin: 4px 0 0; color: var(--fg-soft); font-size: 14px; }
 
 .references { padding-left: 20px; font-size: 15px; }
-.citation cite { font-style: italic; }
 .paper-list li + li { margin-top: 10px; }
 .paper-pages { color: var(--fg-muted); font-size: 14px; }
 
