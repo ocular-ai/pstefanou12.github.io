@@ -1,19 +1,13 @@
 /**
  * @fileoverview Builds hardcore.MMA into dist/, which the Pages workflow
- * serves at /mma/, with redirects at the pre-React URLs.
+ * serves at /mma/.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
 
-import {fileURLToPath} from 'node:url';
-
 import react from '@vitejs/plugin-react';
 import {mdxPlugin, themeBootPlugin} from 'ocular-components/vite';
 import {defineConfig} from 'vite';
-
-import {legacyRedirectsPlugin} from './src/build/legacy_redirects';
-
-const CONTENT_DIR = fileURLToPath(new URL('./src/content', import.meta.url));
 
 // The card data and the libraries change on different schedules from the
 // app, so each gets its own cacheable chunk.
@@ -33,7 +27,6 @@ export default defineConfig({
     mdxPlugin(),
     react({include: /\.(mdx|tsx|ts)$/}),
     themeBootPlugin(),
-    legacyRedirectsPlugin(CONTENT_DIR),
   ],
   build: {
     outDir: 'dist',

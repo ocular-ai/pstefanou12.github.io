@@ -3,7 +3,6 @@ Constants — shared configuration values for the scraping package.
 
 Paths are relative to the repository root, where the scrapers run from.
 """
-TAPOLOGY_BASE = 'https://www.tapology.com'
 HEADERS = {
     'User-Agent': (
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
