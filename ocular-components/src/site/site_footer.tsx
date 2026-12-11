@@ -32,7 +32,7 @@ export function SiteFooter({current}: SiteFooterProps) {
         {SITE_APPS.map(app => (
           <a
             key={app.id}
-            href={siteAppHref(app)}
+            href={siteAppHref(app, current)}
             aria-current={app.id === current ? 'page' : undefined}
           >
             {app.label}

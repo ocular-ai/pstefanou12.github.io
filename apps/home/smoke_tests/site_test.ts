@@ -1,7 +1,6 @@
 /**
  * @fileoverview Smoke test of the homepage in the assembled site, and of the
- * links that tie it and every app together. It moves to the homepage's app
- * when the homepage is migrated.
+ * links that tie it and every app together.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -20,10 +19,9 @@ test('the homepage is served', async ({request}) => {
 
 test('the homepage links the delphi.ai docs and repository', async ({page}) => {
   await page.goto('./');
-  await expect(page.getByRole('link', {name: 'Docs'})).toHaveAttribute(
-    'href',
-    'delphi/',
-  );
+  await expect(
+    page.getByRole('link', {name: 'Docs', exact: true}),
+  ).toHaveAttribute('href', 'delphi/');
   await expect(
     page.locator('a[href="https://github.com/ocular-ai/delphi.ai"]'),
   ).toHaveCount(1);
@@ -31,10 +29,9 @@ test('the homepage links the delphi.ai docs and repository', async ({page}) => {
 
 test('the homepage links hardcore.MMA', async ({page}) => {
   await page.goto('./');
-  await expect(page.getByRole('link', {name: 'hardcore.MMA'})).toHaveAttribute(
-    'href',
-    'mma/',
-  );
+  await expect(
+    page.getByRole('main').getByRole('link', {name: 'hardcore.MMA'}),
+  ).toHaveAttribute('href', 'mma/');
 });
 
 test('the homepage, MMA and docs pages all link to each other', async ({
@@ -42,7 +39,7 @@ test('the homepage, MMA and docs pages all link to each other', async ({
 }) => {
   // Homepage to a docs page.
   await page.goto('./');
-  await page.getByRole('link', {name: 'Docs'}).click();
+  await page.getByRole('link', {name: 'Docs', exact: true}).click();
   await expect(page.getByRole('heading', {level: 1})).toHaveText(
     'delphi.ai documentation',
   );
@@ -59,7 +56,10 @@ test('the homepage, MMA and docs pages all link to each other', async ({
   await expectAtHomepage(page);
 
   // Homepage to an MMA recap.
-  await page.getByRole('link', {name: 'hardcore.MMA'}).click();
+  await page
+    .getByRole('main')
+    .getByRole('link', {name: 'hardcore.MMA'})
+    .click();
   await page.locator('a.event-tile').first().click();
   await expect(page).toHaveURL(/\/mma\/#\/(recaps|previews)\/[a-z0-9-]+$/);
   await expect(page.getByRole('heading', {level: 1})).toBeVisible();
@@ -75,4 +75,46 @@ test('the homepage, MMA and docs pages all link to each other', async ({
   );
   await page.getByRole('link', {name: 'Site home'}).click();
   await expectAtHomepage(page);
+});
+
+test('the homepage greets, themes and links the profiles like every app', async ({
+  page,
+}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('./');
+  await expect(page.locator('.home-greeting')).toContainText(
+    'Welcome to my website!',
+  );
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'beige');
+  await page.getByRole('button', {name: 'Color palette'}).click();
+  await page.getByRole('menuitemradio', {name: 'Dracula'}).click();
+  await page.goto('delphi/');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'dracula');
+  await page.goto('./');
+  const profiles = page.getByRole('navigation', {name: 'Profiles'});
+  await expect(profiles.getByRole('link')).toHaveCount(4);
+  await expect(page.getByRole('link', {name: 'Resume'})).toHaveAttribute(
+    'href',
+    'resources/patroklos_cv.pdf',
+  );
+});
+
+test('the greeting fills the first screen alone, then the navbar drops in', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const header = page.locator('.home-header');
+  // While "Hi, I'm Pat." is typed, nothing else is on screen.
+  await expect(page.locator('.home-greeting')).toContainText("Hi, I'm Pat.");
+  await expect(header).toBeHidden();
+  await expect(page.locator('#about-me')).not.toBeInViewport();
+  // "Welcome to my website!" replaces it, and then the navbar appears.
+  await expect(page.locator('.home-greeting')).toHaveText(
+    /^Welcome to my website!/,
+    {timeout: 15000},
+  );
+  await expect(header).toBeVisible();
+  await expect(page.locator('.home-greeting')).not.toContainText(
+    "Hi, I'm Pat.",
+  );
 });

@@ -6,14 +6,14 @@ things:
 
 | Path | What | Source |
 |---|---|---|
-| `/` | The homepage: about, links, racing results | `index.html`, `css/`, `js/` |
+| `/` | The homepage: about, links, racing results | `apps/home/` |
 | `/mma/` | hardcore.MMA: UFC card previews, recaps, picks and betting results | `apps/mma/` |
 | `/delphi/` | The [delphi.ai](https://github.com/ocular-ai/delphi.ai) documentation | `apps/delphi-docs/` |
 
-The site is moving to React and TypeScript, one app at a time, on top of
-shared packages. The delphi.ai docs and hardcore.MMA are migrated; the
-homepage is next. Every migrated app shares one navbar, search box,
-light/dark toggle (the choice carries across apps) and footer.
+Every page is a React and TypeScript app on top of shared packages, and
+every app shares one navbar, theme (a palette, Beige or Dracula, in light
+or dark; the choice carries across apps) and footer with the same profile
+links.
 
 ## Quick start
 
@@ -32,10 +32,10 @@ ocular-styles/      Shared CSS: Beige and Dracula palettes (light and dark), pri
 ocular-components/  Shared React: navbar, footer, search, theme toggle, docs shell, prose,
                     and the Vite plugins every app builds with
 apps/
+  home/             The homepage (Vite + React), built to /, with its images and resume
   delphi-docs/      The delphi.ai docs (Vite + React + MDX), built to /delphi/
   mma/              hardcore.MMA (Vite + React + MDX), built to /mma/; its data,
                     pages, images and Python scrapers
-index.html css/ js/ The homepage, not yet migrated
 tools/eslint/       The file-header lint rule
 .claude/skills/     Repeatable workflows: MMA research/preview/recap, docs updates
 ```
@@ -59,7 +59,7 @@ Everything runs through `just` (`just --list` shows them all):
 
 | Command | Does |
 |---|---|
-| `just dev [app]` | One app with hot reload: `delphi-docs` (the default) or `mma` |
+| `just dev [app]` | One app with hot reload: `delphi-docs` (the default), `mma` or `home` |
 | `just check` | Lint (gts and file headers), typecheck, unit tests (Vitest and the scrapers' Python tests). Run it before every commit. |
 | `just smoke` | Build `_site/` and run every app's Playwright smoke tests, desktop and mobile |
 | `just preview` | Serve `_site/`, which is exactly what Pages deploys |

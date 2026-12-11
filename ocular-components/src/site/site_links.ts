@@ -24,11 +24,12 @@ export const SITE_APPS: readonly SiteApp[] = [
 ];
 
 /**
- * The href of `app` from a page of another app. Every app is served one
- * folder below the site root, and the site itself under a sub-path on
- * GitHub Pages, so links climb one folder rather than starting at "/".
+ * The href of `app` from a page of the app `from`. The homepage is the site
+ * root and every other app one folder below it, and the site itself is
+ * under a sub-path on GitHub Pages, so links are relative, never from "/".
  */
-export function siteAppHref(app: SiteApp): string {
+export function siteAppHref(app: SiteApp, from?: SiteAppId): string {
+  if (from === 'home') return app.path || './';
   return `../${app.path}`;
 }
 
