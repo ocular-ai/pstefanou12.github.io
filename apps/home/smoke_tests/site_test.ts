@@ -60,7 +60,7 @@ test('the homepage, MMA and docs pages all link to each other', async ({
     .getByRole('main')
     .getByRole('link', {name: 'hardcore.MMA'})
     .click();
-  await page.locator('a.event-tile').first().click();
+  await page.locator('.event-tile-title').first().click();
   await expect(page).toHaveURL(/\/mma\/#\/(recaps|previews)\/[a-z0-9-]+$/);
   await expect(page.getByRole('heading', {level: 1})).toBeVisible();
 

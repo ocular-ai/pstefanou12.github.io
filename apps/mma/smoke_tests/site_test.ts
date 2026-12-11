@@ -22,11 +22,36 @@ async function expectImagesLoaded(images: Locator) {
 
 test('the index shows every card, with posters that load', async ({page}) => {
   await page.goto('mma/');
-  await expect(page.locator('#recaps + .shelf-row .event-tile')).toHaveCount(
-    36,
-  );
+  // One tile per recapped card, under its year.
+  await expect(page.locator('.year .event-tile')).toHaveCount(36);
+  await expect(page.locator('.year h3').first()).toHaveText('2026');
   await expectImagesLoaded(page.locator('.event-tile img'));
   await expect(page.locator('.top-rated tbody tr')).toHaveCount(10);
+  // The best card is in the high band, with its icon.
+  await expect(
+    page
+      .locator('.top-rated tbody tr')
+      .first()
+      .getByRole('img', {name: 'A great card'}),
+  ).toBeVisible();
+});
+
+test('a tile links its recap, and its preview when it has one', async ({
+  page,
+}) => {
+  await page.goto('mma/');
+  const tile = page.locator('.event-tile', {hasText: 'UFC 330'});
+  await tile.getByRole('link', {name: 'Read the preview'}).click();
+  await expect(page).toHaveURL(/#\/previews\/ufc-330$/);
+  await page.goBack();
+  await tile.locator('.event-tile-title').click();
+  await expect(page).toHaveURL(/#\/recaps\/ufc-330$/);
+});
+
+test('betting amounts stay on one line', async ({page}) => {
+  await page.goto('mma/#/recaps/ufc-330');
+  const cell = page.locator('.odds-table td.num').first();
+  await expect(cell).toHaveCSS('white-space', 'nowrap');
 });
 
 test('a recap shows its fights, picks and betting results', async ({page}) => {

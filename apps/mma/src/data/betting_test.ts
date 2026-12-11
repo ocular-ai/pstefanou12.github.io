@@ -73,14 +73,14 @@ describe('projectedReturns', () => {
 });
 
 describe('ratingBand', () => {
-  it('bands ratings at 8, 7, 5 and 3', () => {
-    expect([8, 7.9, 7, 5, 3, 2.9].map(ratingBand)).toEqual([
-      'excellent',
-      'good',
-      'good',
-      'average',
-      'below-average',
-      'poor',
+  it('bands ratings at 7 and 5', () => {
+    expect([9.5, 7, 6.9, 5, 4.9, 0].map(ratingBand)).toEqual([
+      'high',
+      'high',
+      'mid',
+      'mid',
+      'low',
+      'low',
     ]);
   });
 });
