@@ -46,6 +46,16 @@ const SITE_CITATIONS: Readonly<Record<string, readonly string[]>> = {
   ConstrainedRegressionSet: ['lmz26'],
 };
 
+/**
+ * Papers the documented manifest cites on a class whose method they do not
+ * cover, by class name. Remove each once delphi.ai stops declaring it.
+ */
+const SITE_UNCITED: Readonly<Record<string, readonly string[]>> = {
+  // Inherited from TruncatedClassification; the paper analyses only the
+  // binary case, and the multinomial extension is delphi.ai's own.
+  TruncatedMultinomialLogisticRegression: ['izd20'],
+};
+
 /** Every paper, by key, in key order. */
 export const PAPERS: Readonly<Record<string, Reference>> = Object.fromEntries(
   [...Object.values(MANIFEST.references), ...SITE_PAPERS]
@@ -55,10 +65,12 @@ export const PAPERS: Readonly<Record<string, Reference>> = Object.fromEntries(
 
 /** Returns the papers a class cites, its bases' included, in key order. */
 export function papersOf(doc: ClassDoc): Reference[] {
-  const keys = new Set([
-    ...doc.references,
-    ...(SITE_CITATIONS[doc.name] ?? []),
-  ]);
+  const uncited = new Set(SITE_UNCITED[doc.name] ?? []);
+  const keys = new Set(
+    [...doc.references, ...(SITE_CITATIONS[doc.name] ?? [])].filter(
+      key => !uncited.has(key),
+    ),
+  );
   return Object.values(PAPERS).filter(paper => keys.has(paper.key));
 }
 

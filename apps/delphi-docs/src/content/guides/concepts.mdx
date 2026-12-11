@@ -5,9 +5,16 @@ own models, grouped under it in every tab.
 
 | Kind | What you observe | Where |
 |---|---|---|
-| [Truncation](/truncation) | Only the points inside a set $S$; points outside are absent, not even counted. | Distributions and Stats, under **Truncated** |
+| [Truncation](/truncation) ([Wikipedia](https://en.wikipedia.org/wiki/Truncation_(statistics))) | Only the points inside a set $S$; points outside are absent, not even counted. | Distributions and Stats, under **Truncated** |
 
 Its models all share the
 [trainer](/trainer) and take the set as a membership oracle `phi`; when
 `phi` is unknown, the set can be
 [learned from the sample](/learning-the-truncation-set).
+
+## Further reading
+
+- [Truncation (statistics)](https://en.wikipedia.org/wiki/Truncation_(statistics))
+  and the [truncated distribution](https://en.wikipedia.org/wiki/Truncated_distribution).
+- [Selection bias](https://en.wikipedia.org/wiki/Selection_bias), the broader
+  problem truncation is an instance of.

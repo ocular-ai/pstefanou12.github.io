@@ -30,4 +30,23 @@ describe('SiteHeader', () => {
       screen.getByRole('link', {name: 'delphi.ai on GitHub'}),
     ).toHaveAttribute('href', 'https://github.com/ocular-ai/delphi.ai');
   });
+
+  it('shows the logo and name, or either alone', () => {
+    const brand = {name: 'delphi.ai', logoSrc: 'logo.png'};
+    const {container, unmount} = renderAt(<SiteHeader brand={brand} />);
+    expect(container.querySelector('.brand-logo')).not.toBeNull();
+    expect(screen.getByText('delphi.ai')).toBeInTheDocument();
+    unmount();
+
+    renderAt(<SiteHeader brand={brand} brandDisplay="name" />);
+    expect(document.querySelector('.brand-logo')).toBeNull();
+    expect(screen.getByText('delphi.ai')).toBeInTheDocument();
+  });
+
+  it('shows only the logo when asked, still naming the link', () => {
+    const brand = {name: 'delphi.ai', logoSrc: 'logo.png'};
+    renderAt(<SiteHeader brand={brand} brandDisplay="logo" />);
+    expect(screen.queryByText('delphi.ai')).toBeNull();
+    expect(screen.getByRole('link', {name: 'delphi.ai'})).toBeInTheDocument();
+  });
 });

@@ -52,15 +52,29 @@ describe('ThemeControls', () => {
     const user = userEvent.setup();
     localStorage.setItem(THEME_STORAGE_KEY, 'light');
     render(<ThemeControls />);
-    await user.click(
-      screen.getByRole('button', {name: 'Switch to the Dracula palette'}),
+    const button = screen.getByRole('button', {name: 'Color palette'});
+    await user.click(button);
+    expect(screen.getByRole('menuitemradio', {name: 'Beige'})).toHaveAttribute(
+      'aria-checked',
+      'true',
     );
+    await user.click(screen.getByRole('menuitemradio', {name: 'Dracula'}));
     expect(document.documentElement.dataset.palette).toBe('dracula');
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(localStorage.getItem(PALETTE_STORAGE_KEY)).toBe('dracula');
-    expect(
-      screen.getByRole('button', {name: 'Switch to the Beige palette'}),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(button).toHaveFocus();
+  });
+
+  it('closes the palette menu on Escape and on a click outside', async () => {
+    const user = userEvent.setup();
+    render(<ThemeControls />);
+    await user.click(screen.getByRole('button', {name: 'Color palette'}));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).toBeNull();
+    await user.click(screen.getByRole('button', {name: 'Color palette'}));
+    await user.click(document.body);
+    expect(screen.queryByRole('menu')).toBeNull();
   });
 
   it('starts from a stored choice', () => {

@@ -29,6 +29,15 @@ model = truncated_beta.TruncatedBeta(phi)
 model.fit(S)
 print(model.avg_concentration0_)
 print(model.avg_concentration1_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_beta.TruncatedBeta(None)
+unknown.fit(S)
+print(unknown.avg_concentration0_)
+print(unknown.avg_concentration1_)
 `,
   TruncatedBetaPrime: `import torch as ch
 
@@ -51,6 +60,15 @@ model = truncated_beta_prime.TruncatedBetaPrime(phi)
 model.fit(S)
 print(model.avg_concentration0_)
 print(model.avg_concentration1_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_beta_prime.TruncatedBetaPrime(None)
+unknown.fit(S)
+print(unknown.avg_concentration0_)
+print(unknown.avg_concentration1_)
 `,
   TruncatedBinomial: `import torch as ch
 import torch.distributions as D
@@ -72,6 +90,14 @@ S = population[phi(population)][:5000]
 model = truncated_binomial.TruncatedBinomial(phi, total_count=10)
 model.fit(S)
 print(model.avg_probs_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_binomial.TruncatedBinomial(None, total_count=10)
+unknown.fit(S)
+print(unknown.avg_probs_)
 `,
   TruncatedBooleanProduct: `import torch as ch
 import torch.distributions as D
@@ -93,6 +119,18 @@ S = population[phi(population)][:5000]
 model = truncated_boolean_product.TruncatedBooleanProduct(phi)
 model.fit(S)
 print(model.avg_probs_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+# The set is learned at degree 1: its coordinates satisfy x^2 = x, so the
+# default degree-4 basis is degenerate on the sample.
+# For this family the learned set is still rough: expect the estimates
+# to be further off than with a known phi.
+unknown = truncated_boolean_product.TruncatedBooleanProduct(None, hyperparameters={"truncation_set_degree": 1})
+unknown.fit(S)
+print(unknown.avg_probs_)
 `,
   TruncatedChi2: `import torch as ch
 import torch.distributions as D
@@ -114,6 +152,14 @@ S = population[phi(population)][:5000]
 model = truncated_chi2.TruncatedChi2(phi)
 model.fit(S)
 print(model.avg_df_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_chi2.TruncatedChi2(None)
+unknown.fit(S)
+print(unknown.avg_df_)
 `,
   TruncatedContinuousBernoulli: `import torch as ch
 import torch.distributions as D
@@ -135,6 +181,14 @@ S = population[phi(population)][:5000]
 model = truncated_continuous_bernoulli.TruncatedContinuousBernoulli(phi)
 model.fit(S)
 print(model.avg_probs_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_continuous_bernoulli.TruncatedContinuousBernoulli(None)
+unknown.fit(S)
+print(unknown.avg_probs_)
 `,
   TruncatedDirichlet: `import torch as ch
 import torch.distributions as D
@@ -156,6 +210,18 @@ S = population[phi(population)][:5000]
 model = truncated_dirichlet.TruncatedDirichlet(phi)
 model.fit(S)
 print(model.avg_concentration_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+# The set is learned at degree 1: its coordinates sum to one, so the
+# default degree-4 basis is degenerate on the sample.
+# For this family the learned set is still rough: expect the estimates
+# to be further off than with a known phi.
+unknown = truncated_dirichlet.TruncatedDirichlet(None, hyperparameters={"truncation_set_degree": 1})
+unknown.fit(S)
+print(unknown.avg_concentration_)
 `,
   TruncatedExponential: `import torch as ch
 import torch.distributions as D
@@ -177,6 +243,14 @@ S = population[phi(population)][:5000]
 model = truncated_exponential.TruncatedExponential(phi)
 model.fit(S)
 print(model.avg_rate_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_exponential.TruncatedExponential(None)
+unknown.fit(S)
+print(unknown.avg_rate_)
 `,
   TruncatedGamma: `import torch as ch
 import torch.distributions as D
@@ -198,6 +272,14 @@ S = population[phi(population)][:5000]
 model = truncated_gamma.TruncatedGamma(phi, concentration=ch.tensor([2.0]))
 model.fit(S)
 print(model.avg_rate_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_gamma.TruncatedGamma(None, concentration=ch.tensor([2.0]))
+unknown.fit(S)
+print(unknown.avg_rate_)
 `,
   TruncatedGammaUnknownConcentration: `import torch as ch
 import torch.distributions as D
@@ -220,6 +302,17 @@ model = truncated_gamma_unknown_concentration.TruncatedGammaUnknownConcentration
 model.fit(S)
 print(model.avg_concentration_)
 print(model.avg_rate_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+# For this family the learned set is still rough: expect the estimates
+# to be further off than with a known phi.
+unknown = truncated_gamma_unknown_concentration.TruncatedGammaUnknownConcentration(None)
+unknown.fit(S)
+print(unknown.avg_concentration_)
+print(unknown.avg_rate_)
 `,
   TruncatedGeometric: `import torch as ch
 import torch.distributions as D
@@ -241,6 +334,14 @@ S = population[phi(population)][:5000]
 model = truncated_geometric.TruncatedGeometric(phi)
 model.fit(S)
 print(model.avg_probs_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_geometric.TruncatedGeometric(None)
+unknown.fit(S)
+print(unknown.avg_probs_)
 `,
   TruncatedGumbel: `import torch as ch
 import torch.distributions as D
@@ -262,6 +363,15 @@ S = population[phi(population)][:5000]
 model = truncated_gumbel.TruncatedGumbel(phi, scale=ch.tensor([1.0]))
 model.fit(S)
 print(model.avg_loc_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by Constrained Regression; the default learner, "pu", is the
+# positive-unlabeled reduction.
+# For this family the learned set is still rough: expect the estimates
+# to be further off than with a known phi.
+unknown = truncated_gumbel.TruncatedGumbel(None, scale=ch.tensor([1.0]), hyperparameters={"truncation_set_learner": "constrained"})
+unknown.fit(S)
+print(unknown.avg_loc_)
 `,
   TruncatedHalfNormal: `import torch as ch
 import torch.distributions as D
@@ -283,6 +393,14 @@ S = population[phi(population)][:5000]
 model = truncated_half_normal.TruncatedHalfNormal(phi)
 model.fit(S)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_half_normal.TruncatedHalfNormal(None)
+unknown.fit(S)
+print(unknown.avg_scale_)
 `,
   TruncatedInverseGamma: `import torch as ch
 import torch.distributions as D
@@ -304,6 +422,14 @@ S = population[phi(population)][:1000]
 model = truncated_inverse_gamma.TruncatedInverseGamma(phi, concentration=ch.tensor([3.0]))
 model.fit(S)
 print(model.avg_rate_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_inverse_gamma.TruncatedInverseGamma(None, concentration=ch.tensor([3.0]))
+unknown.fit(S)
+print(unknown.avg_rate_)
 `,
   TruncatedInverseGammaUnknownConcentration: `import torch as ch
 import torch.distributions as D
@@ -326,6 +452,17 @@ model = truncated_inverse_gamma_unknown_concentration.TruncatedInverseGammaUnkno
 model.fit(S)
 print(model.avg_concentration_)
 print(model.avg_rate_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+# For this family the learned set is still rough: expect the estimates
+# to be further off than with a known phi.
+unknown = truncated_inverse_gamma_unknown_concentration.TruncatedInverseGammaUnknownConcentration(None)
+unknown.fit(S)
+print(unknown.avg_concentration_)
+print(unknown.avg_rate_)
 `,
   TruncatedInverseGaussian: `import torch as ch
 
@@ -348,6 +485,15 @@ model = truncated_inverse_gaussian.TruncatedInverseGaussian(phi)
 model.fit(S)
 print(model.avg_concentration_)
 print(model.avg_loc_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_inverse_gaussian.TruncatedInverseGaussian(None)
+unknown.fit(S)
+print(unknown.avg_concentration_)
+print(unknown.avg_loc_)
 `,
   TruncatedInverseWishart: `import torch as ch
 
@@ -370,6 +516,15 @@ model = truncated_inverse_wishart.TruncatedInverseWishart(phi)
 model.fit(S)
 print(model.avg_df_)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_inverse_wishart.TruncatedInverseWishart(None)
+unknown.fit(S)
+print(unknown.avg_df_)
+print(unknown.avg_scale_)
 `,
   TruncatedLaplace: `import torch as ch
 import torch.distributions as D
@@ -391,6 +546,13 @@ S = population[phi(population)][:5000]
 model = truncated_laplace.TruncatedLaplace(phi, loc=ch.tensor([0.0]))
 model.fit(S)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by Constrained Regression; the default learner, "pu", is the
+# positive-unlabeled reduction.
+unknown = truncated_laplace.TruncatedLaplace(None, loc=ch.tensor([0.0]), hyperparameters={"truncation_set_learner": "constrained"})
+unknown.fit(S)
+print(unknown.avg_scale_)
 `,
   TruncatedLevy: `import torch as ch
 
@@ -412,6 +574,14 @@ S = population[phi(population)][:5000]
 model = truncated_levy.TruncatedLevy(phi, loc=ch.tensor([0.0]))
 model.fit(S)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_levy.TruncatedLevy(None, loc=ch.tensor([0.0]))
+unknown.fit(S)
+print(unknown.avg_scale_)
 `,
   TruncatedLogNormal: `import torch as ch
 import torch.distributions as D
@@ -434,6 +604,15 @@ model = truncated_log_normal.TruncatedLogNormal(phi)
 model.fit(S)
 print(model.avg_loc_)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_log_normal.TruncatedLogNormal(None)
+unknown.fit(S)
+print(unknown.avg_loc_)
+print(unknown.avg_scale_)
 `,
   TruncatedLogarithmic: `import torch as ch
 
@@ -455,6 +634,14 @@ S = population[phi(population)][:5000]
 model = truncated_logarithmic.TruncatedLogarithmic(phi)
 model.fit(S)
 print(model.avg_probs_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_logarithmic.TruncatedLogarithmic(None)
+unknown.fit(S)
+print(unknown.avg_probs_)
 `,
   TruncatedMaxwell: `import torch as ch
 
@@ -476,6 +663,14 @@ S = population[phi(population)][:5000]
 model = truncated_maxwell.TruncatedMaxwell(phi)
 model.fit(S)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_maxwell.TruncatedMaxwell(None)
+unknown.fit(S)
+print(unknown.avg_scale_)
 `,
   TruncatedMultinomial: `import torch as ch
 import torch.distributions as D
@@ -497,6 +692,9 @@ S = population[phi(population)][:5000]
 model = truncated_multinomial.TruncatedMultinomial(phi, total_count=10)
 model.fit(S)
 print(model.avg_probs_)
+
+# Unknown truncation (phi=None) does not work for this family yet:
+# its counts sum to total_count, so every polynomial basis is degenerate on the sample.
 `,
   TruncatedNegativeBinomial: `import torch as ch
 import torch.distributions as D
@@ -518,6 +716,14 @@ S = population[phi(population)][:5000]
 model = truncated_negative_binomial.TruncatedNegativeBinomial(phi, total_count=ch.tensor([5.0]))
 model.fit(S)
 print(model.avg_probs_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_negative_binomial.TruncatedNegativeBinomial(None, total_count=ch.tensor([5.0]))
+unknown.fit(S)
+print(unknown.avg_probs_)
 `,
   TruncatedNormalKnownVariance: `import torch as ch
 import torch.distributions as D
@@ -539,6 +745,13 @@ S = population[phi(population)][:5000]
 model = truncated_normal_known_variance.TruncatedNormalKnownVariance(phi, covariance_matrix=ch.eye(1))
 model.fit(S)
 print(model.avg_loc_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by Constrained Regression; the default learner, "pu", is the
+# positive-unlabeled reduction.
+unknown = truncated_normal_known_variance.TruncatedNormalKnownVariance(None, covariance_matrix=ch.eye(1), hyperparameters={"truncation_set_learner": "constrained"})
+unknown.fit(S)
+print(unknown.avg_loc_)
 `,
   TruncatedPareto: `import torch as ch
 import torch.distributions as D
@@ -560,6 +773,14 @@ S = population[phi(population)][:5000]
 model = truncated_pareto.TruncatedPareto(phi, scale=ch.tensor([1.0]))
 model.fit(S)
 print(model.avg_alpha_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_pareto.TruncatedPareto(None, scale=ch.tensor([1.0]))
+unknown.fit(S)
+print(unknown.avg_alpha_)
 `,
   TruncatedPoisson: `import torch as ch
 import torch.distributions as D
@@ -581,6 +802,14 @@ S = population[phi(population)][:5000]
 model = truncated_poisson.TruncatedPoisson(phi)
 model.fit(S)
 print(model.avg_rate_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_poisson.TruncatedPoisson(None)
+unknown.fit(S)
+print(unknown.avg_rate_)
 `,
   TruncatedRayleigh: `import torch as ch
 
@@ -602,6 +831,14 @@ S = population[phi(population)][:5000]
 model = truncated_rayleigh.TruncatedRayleigh(phi)
 model.fit(S)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_rayleigh.TruncatedRayleigh(None)
+unknown.fit(S)
+print(unknown.avg_scale_)
 `,
   TruncatedVonMises: `import torch as ch
 import torch.distributions as D
@@ -624,6 +861,15 @@ model = truncated_von_mises.TruncatedVonMises(phi)
 model.fit(S)
 print(model.avg_concentration_)
 print(model.avg_loc_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_von_mises.TruncatedVonMises(None)
+unknown.fit(S)
+print(unknown.avg_concentration_)
+print(unknown.avg_loc_)
 `,
   TruncatedWeibull: `import torch as ch
 import torch.distributions as D
@@ -645,6 +891,14 @@ S = population[phi(population)][:5000]
 model = truncated_weibull.TruncatedWeibull(phi, concentration=ch.tensor([2.0]))
 model.fit(S)
 print(model.avg_scale_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_weibull.TruncatedWeibull(None, concentration=ch.tensor([2.0]))
+unknown.fit(S)
+print(unknown.avg_scale_)
 `,
   TruncatedWishart: `import torch as ch
 
@@ -667,6 +921,15 @@ model = truncated_wishart.TruncatedWishart(phi)
 model.fit(S)
 print(model.avg_covariance_matrix_)
 print(model.avg_df_)
+
+# Unknown truncation: pass None for phi, and the set is first learned
+# from S by the positive-unlabeled reduction (the default);
+# hyperparameters={"truncation_set_learner": "constrained"} learns it
+# by Constrained Regression instead.
+unknown = truncated_wishart.TruncatedWishart(None)
+unknown.fit(S)
+print(unknown.avg_covariance_matrix_)
+print(unknown.avg_df_)
 `,
   ConstrainedRegression: `import torch as ch
 
@@ -902,5 +1165,99 @@ X, y = X[kept][:5000], (z[kept][:5000] >= 0).float()
 model = truncated_logistic_regression.TruncatedLogisticRegression(phi)
 model.fit(X, y)
 print(model.avg_coef_, model.avg_intercept_)
+`,
+  TruncatedLassoRegression: `import torch as ch
+
+from delphi.stats.truncated import truncated_lasso_regression
+
+ch.manual_seed(0)
+
+w = ch.zeros(1000, 1)
+w[:5] = 1.0
+X = ch.randn(2000, 1000)
+y = X @ w + ch.randn(2000, 1)
+
+
+def phi(z):
+    return z.abs() < 4.0
+
+
+kept = phi(y).flatten()
+model = truncated_lasso_regression.TruncatedLassoRegression(
+    phi, kept.float().mean().item(), noise_var=1.0, fit_intercept=False
+)
+model.fit(X[kept][:400], y[kept][:400])
+print(model.coef_.abs().topk(5).indices)
+`,
+  TruncatedLinearRegression: `import torch as ch
+
+from delphi.stats.truncated import truncated_linear_regression
+
+ch.manual_seed(0)
+
+X = ch.randn(20000, 10)
+y = X @ ch.ones(10, 1) + 0.5 + ch.randn(20000, 1)
+
+
+def phi(z):
+    return z > 4.0
+
+
+kept = phi(y).flatten()
+model = truncated_linear_regression.TruncatedLinearRegression(
+    phi, kept.float().mean().item(), noise_var=1.0
+)
+model.fit(X[kept], y[kept])
+print(model.coef_, model.intercept_)
+intervals = model.confidence_intervals(level=0.95)
+print(intervals.coef.lower, intervals.coef.upper)
+print(model.summary())
+`,
+  TruncatedMultinomialLogisticRegression: `import torch as ch
+import torch.nn.functional
+
+from delphi.stats.truncated import truncated_multinomial_logistic_regression
+
+ch.manual_seed(0)
+
+X = ch.randn(20000, 10)
+coef = ch.randn(2, 10) / 3.0
+logits = torch.nn.functional.pad(X @ coef.T + 0.5, (1, 0))
+z = logits + ch.distributions.Gumbel(0.0, 1.0).sample(logits.shape)
+
+
+def phi(z):
+    """Keep the hard samples: those whose top two latents are close."""
+    top = z.topk(2, dim=-1).values
+    return top[..., 0] - top[..., 1] < 0.8
+
+
+kept = phi(z)
+y = z.argmax(1, keepdim=True)
+model = truncated_multinomial_logistic_regression.TruncatedMultinomialLogisticRegression(phi)
+model.fit(X[kept], y[kept])
+print(model.coef_, model.intercept_)
+print(model.predict_proba(X[:5]))
+`,
+  TruncatedProbitRegression: `import torch as ch
+
+from delphi.stats.truncated import truncated_probit_regression
+
+ch.manual_seed(0)
+
+X = ch.randn(20000, 10)
+z = X @ ch.ones(10, 1) / 3.0 + 0.5 + ch.randn(20000, 1)
+
+
+def phi(z):
+    return z > -1.0
+
+
+kept = phi(z).flatten()
+y = (z >= 0).float()
+model = truncated_probit_regression.TruncatedProbitRegression(phi)
+model.fit(X[kept], y[kept])
+print(model.coef_, model.intercept_)
+print(model.predict_proba(X[:5]))
 `,
 };

@@ -59,29 +59,27 @@ describe('Sidebar', () => {
     expect(screen.getByRole('button', {name: /Truncated/})).toBeInTheDocument();
   });
 
-  it('collapses to a rail showing the logo, remembered, and expands from it', async () => {
+  it('collapses to a rail, remembered, and expands from it', async () => {
     localStorage.clear();
     const user = userEvent.setup();
-    const brand = {name: 'delphi.ai', logoSrc: 'logo.png'};
     function Collapsible() {
       const [state, setState] = useSidebarState();
       return (
         <Sidebar
           tree={TREE}
           open={false}
-          brand={brand}
           state={state}
           onStateChange={setState}
         />
       );
     }
     const {unmount} = renderAt(<Collapsible />, 'truncated-poisson');
-    expect(screen.getByText('delphi.ai')).toBeInTheDocument();
     await user.click(screen.getByRole('button', {name: 'Collapse navigation'}));
     expect(screen.queryByText('Poisson')).toBeNull();
     expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe('collapsed');
-    const expand = screen.getByRole('button', {name: 'Expand navigation'});
-    expect(expand.querySelector('img')).toHaveAttribute('src', 'logo.png');
+    expect(
+      screen.getByRole('button', {name: 'Expand navigation'}),
+    ).toBeInTheDocument();
 
     // A later visit starts collapsed.
     unmount();

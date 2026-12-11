@@ -5,13 +5,16 @@
  * Author: pstefanou12@
  */
 
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import type {FocusEvent, KeyboardEvent} from 'react';
 import {Link} from 'react-router-dom';
 
 import {useCurrentSlug} from '../hooks/use_current_slug';
 import {firstPageOf, partOf, titlesSections} from './nav_tree';
 import type {NavPart, NavTree} from './nav_tree';
+
+/** How long a menu stays open after the pointer leaves it. */
+const CLOSE_DELAY_MS = 200;
 
 /** Props of PartTabs. */
 export interface PartTabsProps {
@@ -31,10 +34,19 @@ interface NavbarTabProps {
   menuLeft: number | undefined;
   onOpen: (partId: string, left: number) => void;
   onClose: () => void;
+  /** The pointer left the tab and its menu: close soon. */
+  onLeave: () => void;
 }
 
 /** A part's tab in the navbar, with the menu of its sections. */
-function NavbarTab({part, active, menuLeft, onOpen, onClose}: NavbarTabProps) {
+function NavbarTab({
+  part,
+  active,
+  menuLeft,
+  onOpen,
+  onClose,
+  onLeave,
+}: NavbarTabProps) {
   const sections = titlesSections(part) ? part.sections : [];
   const menuId = `part-menu-${part.id}`;
   const open = menuLeft !== undefined && sections.length > 0;
@@ -69,7 +81,7 @@ function NavbarTab({part, active, menuLeft, onOpen, onClose}: NavbarTabProps) {
       }}
       onMouseLeave={() => {
         dismissed.current = false;
-        onClose();
+        onLeave();
       }}
       onFocus={event => {
         show(event.currentTarget);
@@ -115,6 +127,10 @@ function NavbarTab({part, active, menuLeft, onOpen, onClose}: NavbarTabProps) {
 export function PartTabs({tree}: PartTabsProps) {
   const active = partOf(tree, useCurrentSlug())?.id;
   const [menu, setMenu] = useState<MenuAnchor | undefined>();
+  // Closing waits a moment, so a pointer cutting the corner from a tab to
+  // its menu does not close it on the way.
+  const closing = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(closing.current), []);
   return (
     <nav className="part-tabs" aria-label="Parts of the docs">
       {tree.parts.map(part => (
@@ -124,10 +140,18 @@ export function PartTabs({tree}: PartTabsProps) {
           active={part.id === active}
           menuLeft={menu?.partId === part.id ? menu.left : undefined}
           onOpen={(partId, left) => {
+            clearTimeout(closing.current);
             setMenu({partId, left});
           }}
           onClose={() => {
+            clearTimeout(closing.current);
             setMenu(undefined);
+          }}
+          onLeave={() => {
+            clearTimeout(closing.current);
+            closing.current = setTimeout(() => {
+              setMenu(undefined);
+            }, CLOSE_DELAY_MS);
           }}
         />
       ))}

@@ -1,37 +1,29 @@
 ## Model
 
-Multinomial logistic regression labels a sample with the largest of $K$
-latents $z_k = w_k^\top x + b_k + g_k$, $g_k \sim \mathrm{Gumbel}(0, 1)$, and
-keeps it only where `phi` admits the latent vector. Class 0 is the reference:
-its weights are zero, so `coef_` holds classes 1 to $K - 1$.
+[Multinomial logistic regression](https://en.wikipedia.org/wiki/Multinomial_logistic_regression)
+written as a latent-variable model: $K$ latents
+$z_k = w_k^\top x + b_k + g_k$, with i.i.d. standard
+[Gumbel](https://en.wikipedia.org/wiki/Gumbel_distribution) noise $g_k$, label
+the sample with the largest, $y = \arg\max_k z_k$. Without truncation this is
+exactly the softmax, $P(y = k \mid x) \propto e^{w_k^\top x + b_k}$. Here the
+pair $(x, y)$ is kept only if `phi` admits the latent vector $z$. Class 0 is
+the reference: its weights are zero, so `coef_` holds classes 1 to $K - 1$.
 
-## Example
+## Method
 
-```python
-import torch as ch
-import torch.nn.functional
+delphi.ai extends the binary framework of
+[truncated probit and logistic regression](/truncated-probit-regression#method)
+to $K$ classes: it maximizes each label's likelihood given that its sample
+was kept, a ratio of expectations over the Gumbel latents weighted by `phi`,
+estimating both by sampling each label's latents given that the label wins.
+The descent starts from the untruncated softmax fit and is refined by Newton
+steps.
 
-from delphi.stats.truncated import truncated_multinomial_logistic_regression
-
-X = ch.randn(20000, 10)
-coef = ch.randn(2, 10) / 3.0
-logits = torch.nn.functional.pad(X @ coef.T + 0.5, (1, 0))
-z = logits + ch.distributions.Gumbel(0.0, 1.0).sample(logits.shape)
-
-
-def phi(z):
-    """Keep the hard samples: those whose top two latents are close."""
-    top = z.topk(2, dim=-1).values
-    return top[..., 0] - top[..., 1] < 0.8
-
-
-kept = phi(z)
-y = z.argmax(1, keepdim=True)
-model = truncated_multinomial_logistic_regression.TruncatedMultinomialLogisticRegression(phi)
-model.fit(X[kept], y[kept])
-model.coef_, model.intercept_
-model.predict_proba(X[:5])
-```
+<Callout title="No published analysis yet">
+  This extension to $K$ classes is delphi.ai's own: the binary analysis of
+  Ilyas, Zampetakis and Daskalakis (2020) does not cover it, so the descent
+  is unconstrained and no guarantee is claimed.
+</Callout>
 
 ## Arguments in practice
 

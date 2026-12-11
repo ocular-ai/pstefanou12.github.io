@@ -34,6 +34,12 @@ export interface SiteHeaderProps {
   search?: ReactNode;
   /** A repository linked by a GitHub icon. */
   repositoryUrl?: string;
+  /**
+   * What the brand shows: its logo (or mark) and name, the default; only
+   * its name; or only its logo, as the docs do while their sidebar is
+   * collapsed.
+   */
+  brandDisplay?: 'both' | 'name' | 'logo';
 }
 
 /** The navbar; its brand links to the app's home route. */
@@ -43,17 +49,21 @@ export function SiteHeader({
   nav,
   search,
   repositoryUrl,
+  brandDisplay = 'both',
 }: SiteHeaderProps) {
+  const showLogo = brandDisplay !== 'name';
+  const showName = brandDisplay !== 'logo' || !brand.logoSrc;
   return (
     <header className="topbar">
       {leading}
-      <Link to="/" className="brand">
-        {brand.logoSrc ? (
-          <img className="brand-logo" src={brand.logoSrc} alt="" />
-        ) : (
-          brand.mark && <span className="brand-mark">{brand.mark}</span>
-        )}
-        <span className="brand-name">{brand.name}</span>
+      <Link to="/" className="brand" aria-label={brand.name}>
+        {showLogo &&
+          (brand.logoSrc ? (
+            <img className="brand-logo" src={brand.logoSrc} alt="" />
+          ) : (
+            brand.mark && <span className="brand-mark">{brand.mark}</span>
+          ))}
+        {showName && <span className="brand-name">{brand.name}</span>}
         {brand.version && (
           <span className="brand-version">{brand.version}</span>
         )}
@@ -61,6 +71,14 @@ export function SiteHeader({
       {nav}
       <div className="topbar-end">
         {search}
+        <a
+          className="icon-button"
+          href={siteAppHref(SITE_HOME)}
+          aria-label="Site home"
+          title="Site home"
+        >
+          <HomeIcon />
+        </a>
         {repositoryUrl && (
           <a
             className="icon-button"
@@ -72,14 +90,7 @@ export function SiteHeader({
             <GitHubIcon />
           </a>
         )}
-        <a
-          className="icon-button"
-          href={siteAppHref(SITE_HOME)}
-          aria-label="Site home"
-          title="Site home"
-        >
-          <HomeIcon />
-        </a>
+        <span className="topbar-divider" aria-hidden="true" />
         <ThemeControls />
       </div>
     </header>

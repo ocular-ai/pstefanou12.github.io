@@ -1,41 +1,50 @@
 /**
- * @fileoverview The landing page: what delphi.ai is, and a card per part of
- * the docs, as PyTorch's docs landing has.
+ * @fileoverview The landing page, laid out as PyTorch's docs index: what
+ * delphi.ai is, then each part of the docs as a plain list of its sections
+ * or pages.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
 
-import {firstPageOf} from 'ocular-components';
+import {firstPageOf, titlesSections} from 'ocular-components';
 import {Link} from 'react-router-dom';
 
 import {MANIFEST} from '../api';
 import {GITHUB, PARTS} from '../content/registry';
 import type {Part} from '../content/registry';
 
-interface PartCardProps {
+interface PartListProps {
   part: Part;
 }
 
-function PartCard({part}: PartCardProps) {
+// A part and, under it, its sections, or its pages when it has one section.
+function PartList({part}: PartListProps) {
+  const children = titlesSections(part)
+    ? part.sections.map(section => ({
+        key: section.id,
+        to: `/${section.pages[0].slug}`,
+        title: section.title,
+      }))
+    : part.sections.flatMap(section =>
+        section.pages.map(page => ({
+          key: page.slug,
+          to: `/${page.slug}`,
+          title: page.title,
+        })),
+      );
   return (
-    <div className="card">
-      <h3 className="card-title" id={part.id}>
+    <li>
+      <Link className="toctree-part" to={firstPageOf(part)}>
         {part.title}
-      </h3>
-      <p className="card-body">{part.summary}</p>
-      {part.sections.length > 1 && (
-        <ul className="card-links">
-          {part.sections.map(section => (
-            <li key={section.id}>
-              <Link to={`/${section.pages[0].slug}`}>{section.title}</Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      <Link className="button" to={firstPageOf(part)}>
-        View docs
       </Link>
-    </div>
+      <ul>
+        {children.map(child => (
+          <li key={child.key}>
+            <Link to={child.to}>{child.title}</Link>
+          </li>
+        ))}
+      </ul>
+    </li>
   );
 }
 
@@ -44,22 +53,24 @@ export function Home() {
   return (
     <article className="page prose home">
       <h1>delphi.ai documentation</h1>
-      <p className="lead">
-        delphi.ai is a PyTorch library for machine learning development, built
-        around one trainer that fits every model.
+      <p>
+        delphi.ai is a PyTorch library for statistics and machine learning from
+        incomplete data, such as truncated samples, built around one trainer
+        that fits every model.
       </p>
       <p>
-        Version <code>{MANIFEST.version}</code>. Source and issues are on{' '}
+        These docs are for version <code>{MANIFEST.version}</code>. Source and
+        issues are on{' '}
         <a href={GITHUB} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
         .
       </p>
-      <div className="card-grid home-parts">
+      <ul className="toctree">
         {PARTS.map(part => (
-          <PartCard key={part.id} part={part} />
+          <PartList key={part.id} part={part} />
         ))}
-      </div>
+      </ul>
     </article>
   );
 }

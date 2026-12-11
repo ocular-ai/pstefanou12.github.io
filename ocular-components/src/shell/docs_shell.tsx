@@ -56,6 +56,8 @@ export function DocsShell({
     <div className={`shell${sidebar === 'collapsed' ? ' collapsed' : ''}`}>
       <SiteHeader
         brand={brand}
+        // The open sidebar names the app; collapsed, the navbar shows the logo.
+        brandDisplay={sidebar === 'collapsed' ? 'logo' : 'name'}
         leading={
           <button
             className="icon-button menu-button"
@@ -81,7 +83,6 @@ export function DocsShell({
       <Sidebar
         tree={tree}
         open={drawerOpen}
-        brand={brand}
         state={sidebar}
         onStateChange={setSidebar}
       />

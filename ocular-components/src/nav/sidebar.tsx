@@ -12,7 +12,6 @@ import {NavLink} from 'react-router-dom';
 import {useCurrentSlug} from '../hooks/use_current_slug';
 import {useStoredState} from '../hooks/use_stored_state';
 import {SidebarIcon} from '../site/icons';
-import type {Brand} from '../site/site_header';
 import {partOf, titlesSections} from './nav_tree';
 import type {NavPart, NavSection, NavTree} from './nav_tree';
 
@@ -43,8 +42,6 @@ export interface SidebarProps {
   tree: NavTree;
   /** Whether the mobile drawer is open, which also lists every part. */
   open: boolean;
-  /** Named at the sidebar's head, and its logo shown on the rail. */
-  brand?: Brand;
   /** Whether the sidebar is collapsed to a rail; the drawer never is. */
   state?: SidebarState;
   onStateChange?: (next: SidebarState) => void;
@@ -132,28 +129,21 @@ function SidebarPart({part, slug, activeRef}: PartProps) {
 }
 
 interface RailProps {
-  brand?: Brand;
   onExpand: () => void;
 }
 
-// The collapsed sidebar: the brand's logo, which expands it.
-function SidebarRail({brand, onExpand}: RailProps) {
+// The collapsed sidebar: a rail with the button that expands it.
+function SidebarRail({onExpand}: RailProps) {
   return (
     <aside className="sidebar rail" aria-label="Navigation">
       <button
-        className="rail-button"
+        className="icon-button"
         aria-label="Expand navigation"
         aria-expanded={false}
         title="Expand navigation"
         onClick={onExpand}
       >
-        {brand?.logoSrc ? (
-          <img className="rail-logo" src={brand.logoSrc} alt="" />
-        ) : brand?.mark ? (
-          <span className="brand-mark">{brand.mark}</span>
-        ) : (
-          <SidebarIcon />
-        )}
+        <SidebarIcon />
       </button>
     </aside>
   );
@@ -163,7 +153,6 @@ function SidebarRail({brand, onExpand}: RailProps) {
 export function Sidebar({
   tree,
   open,
-  brand,
   state = 'expanded',
   onStateChange,
 }: SidebarProps) {
@@ -180,7 +169,6 @@ export function Sidebar({
   if (state === 'collapsed' && !open && onStateChange) {
     return (
       <SidebarRail
-        brand={brand}
         onExpand={() => {
           onStateChange('expanded');
         }}
@@ -192,7 +180,6 @@ export function Sidebar({
     <aside className={`sidebar${open ? ' open' : ''}`} aria-label="Navigation">
       {onStateChange && (
         <div className="sidebar-head">
-          <span className="sidebar-title">{brand?.name}</span>
           <button
             className="icon-button"
             aria-label="Collapse navigation"
