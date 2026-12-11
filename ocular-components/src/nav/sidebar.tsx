@@ -10,7 +10,7 @@ import type {RefObject} from 'react';
 import {NavLink} from 'react-router-dom';
 
 import {useCurrentSlug} from '../hooks/use_current_slug';
-import {partOf} from './nav_tree';
+import {partOf, titlesSections} from './nav_tree';
 import type {NavPart, NavSection, NavTree} from './nav_tree';
 
 /** Props of Sidebar. */
@@ -84,7 +84,7 @@ interface PartProps {
 }
 
 function SidebarPart({part, slug, activeRef}: PartProps) {
-  const titled = part.titleSections ?? part.sections.length > 1;
+  const titled = titlesSections(part);
   return (
     <div className="toc-part">
       <p className="toc-part-title">{part.title}</p>

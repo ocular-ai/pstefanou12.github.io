@@ -17,6 +17,7 @@ export {
   pageBySlug,
   partOf,
   sectionOf,
+  titlesSections,
 } from './nav/nav_tree';
 export type {
   NavPage,

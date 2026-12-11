@@ -145,7 +145,7 @@ const PART_SPECS: readonly PartSpec[] = [
   {
     id: 'concepts',
     title: 'Concepts',
-    summary: 'What delphi.ai corrects for: truncated, and soon censored, data.',
+    summary: 'What delphi.ai corrects for: truncated data.',
     guides: [
       guide(
         'concepts',
@@ -309,7 +309,9 @@ function packagePart({package: name, guides}: PackagePartSpec): Part {
     if (pages.length === 0 || !section) return [];
     // The part's own classes are shared by its subpackages' sections.
     const title =
-      sectionName === name && names.length > 0 ? 'Shared' : section.title;
+      sectionName === name && names.length > 0
+        ? 'Shared'
+        : (PACKAGE_TITLES[sectionName] ?? section.title);
     const intro: PackageEntry = {
       kind: 'package',
       slug: packageSlug(sectionName),
@@ -327,9 +329,6 @@ function packagePart({package: name, guides}: PackagePartSpec): Part {
     id: packageSlug(name),
     title: PACKAGE_TITLES[name] ?? part.title,
     summary: part.summary,
-    // Subpackages such as Truncated (and later Censored) are named even
-    // when there is one, so a part's sections read the same everywhere.
-    titleSections: names.length > 0 || lead.length > 0,
     sections: [...lead, ...sections],
   };
 }
@@ -339,7 +338,6 @@ function curatedPart(spec: CuratedPartSpec): Part {
     id: spec.id,
     title: spec.title,
     summary: spec.summary,
-    titleSections: true,
     sections: spec.sections.map(section => ({
       id: section.id,
       title: section.title,
