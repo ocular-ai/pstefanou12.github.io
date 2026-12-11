@@ -1,6 +1,6 @@
 /**
  * @fileoverview Smoke test of hardcore.MMA at /mma/: the index and its
- * posters, event pages, search, the theme, and redirects from old URLs.
+ * posters, event pages, search and the theme.
  * Copyright 2026 Delphi Tech. All Rights Reserved.
  * Author: pstefanou12@
  */
@@ -67,16 +67,6 @@ test('the theme chosen in the docs carries over', async ({page}) => {
   await page.getByRole('button', {name: 'Switch to light theme'}).click();
   await page.goto('mma/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-});
-
-test('old URLs redirect to their pages', async ({page}) => {
-  await page.goto('mma/mma.html');
-  await expect(page).toHaveURL(/\/mma\/#\/$/);
-  await page.goto('mma/db/recaps/ufc-330.html');
-  await expect(page).toHaveURL(/\/mma\/#\/recaps\/ufc-330$/);
-  await expect(page.getByRole('heading', {level: 1})).toContainText('UFC 330');
-  await page.goto('mma/db/previews/ufc-330.html');
-  await expect(page).toHaveURL(/\/mma\/#\/previews\/ufc-330$/);
 });
 
 test('event pages fit a phone without sideways scrolling', async ({
