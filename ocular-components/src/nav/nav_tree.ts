@@ -41,6 +41,15 @@ export interface Neighbours<P extends NavPage = NavPage> {
   readonly next?: P;
 }
 
+/**
+ * Whether a part names its sections, in the sidebar and in its tab's menu:
+ * when any section is titled other than the part, e.g. Distributions'
+ * Truncated, but not a part whose one section is the part itself.
+ */
+export function titlesSections(part: NavPart): boolean {
+  return part.sections.some(section => section.title !== part.title);
+}
+
 /** Returns every page in navigation order. */
 export function allPages<P extends NavPage>(tree: NavTree<P>): P[] {
   return tree.parts.flatMap(part => part.sections.flatMap(s => [...s.pages]));

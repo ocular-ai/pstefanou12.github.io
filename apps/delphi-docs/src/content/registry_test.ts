@@ -9,6 +9,7 @@
 import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
+import {titlesSections} from 'ocular-components';
 import {describe, expect, it} from 'vitest';
 
 import {MANIFEST, classDoc, packageDoc} from '../api';
@@ -44,6 +45,55 @@ describe('registry', () => {
     for (const part of PARTS) expect(part.sections.length).toBeGreaterThan(0);
     expect(PARTS.map(part => part.id)).toEqual(
       expect.arrayContaining(['distributions', 'stats', 'transformations']),
+    );
+  });
+
+  it('orders the tabs, with Concepts after Get started', () => {
+    expect(PARTS.map(part => part.title)).toEqual([
+      'Get started',
+      'Concepts',
+      'Distributions',
+      'Stats',
+      'Transformations',
+      'Learning',
+      'PU learning',
+      'Torchnomials',
+      'Core',
+      'Developer notes',
+      'Citing',
+    ]);
+  });
+
+  it('names every truncated class "Truncated <model>"', () => {
+    const titles = CLASS_PAGES.filter(page =>
+      page.className.startsWith('Truncated'),
+    ).map(page => page.title);
+    expect(titles.filter(title => !title.startsWith('Truncated '))).toEqual([]);
+    expect(classPage('TruncatedBeta')?.title).toBe('Truncated Beta');
+    expect(classPage('TruncatedLQR')?.title).toBe('Truncated LQR');
+    expect(classPage('L1Regression')?.title).toBe('L1 Regression');
+  });
+
+  it('heads the sections of parts with subpackages, such as Truncated', () => {
+    const distributions = PARTS.find(part => part.id === 'distributions');
+    expect(distributions && titlesSections(distributions)).toBe(true);
+    const learning = PARTS.find(part => part.id === 'learning');
+    expect(learning && titlesSections(learning)).toBe(false);
+    expect(distributions?.sections.map(section => section.title)).toEqual([
+      'Truncated',
+    ]);
+  });
+
+  it('opens PU learning with learning the truncation set', () => {
+    const pu = PARTS.find(part => part.id === 'pu-learning');
+    expect(pu?.sections[0].pages[0].slug).toBe('learning-the-truncation-set');
+  });
+
+  it('lists models before the bases they build on', () => {
+    const stats = PARTS.find(part => part.id === 'stats');
+    const truncated = stats?.sections[0].pages.map(page => page.slug) ?? [];
+    expect(truncated.indexOf('truncated-binary-regression')).toBeGreaterThan(
+      truncated.indexOf('truncated-probit-regression'),
     );
   });
 

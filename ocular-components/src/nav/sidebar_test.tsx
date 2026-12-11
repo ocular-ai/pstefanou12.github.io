@@ -43,4 +43,19 @@ describe('Sidebar', () => {
     renderAt(<Sidebar tree={TREE} open={false} />, 'quickstart');
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('heads a single section titled other than its part', () => {
+    const [start, distributions] = TREE.parts;
+    const tree = {
+      parts: [
+        start,
+        {
+          ...distributions,
+          sections: [distributions.sections[0]],
+        },
+      ],
+    };
+    renderAt(<Sidebar tree={tree} open={false} />, 'truncated-poisson');
+    expect(screen.getByRole('button', {name: /Truncated/})).toBeInTheDocument();
+  });
 });
